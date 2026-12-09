@@ -121,6 +121,25 @@ for c in ld('ciel','constellations.json')['constellations']:
     for seg in c['limites']+c['figure']:
         for ra,de in seg:
             if not (0<=ra<=360 and -90<=de<=90): err.append('%s : coordonnées hors bornes (%s, %s)'%(c['id'],ra,de)); break
+# essaims de météores : schéma, codes uniques, THZ renseigné, pic dans la période d'activité, couleurs distinctes pour deux essaims visibles qui se chevauchent
+schema(('ciel','essaims-meteores.json'),'essaims-meteores.schema.json')
+EM=ld('ciel','essaims-meteores.json'); EE=EM['essaims']
+for c,n in collections.Counter(e['code'] for e in EE).items():
+    if n>1: err.append('essaims-meteores.json : code « %s » en double'%c)
+def _arc(e):
+    a=e['activite']; d=a['debut_lsol']; f=a['fin_lsol']+(360 if a['fin_lsol']<a['debut_lsol'] else 0); p=a['pic_lsol']+(360 if a['pic_lsol']<d else 0); return d,f,p
+for e in EE:
+    if e['thz'] is None and not e['thz_variable']: err.append('%s : ni THZ ni THZ variable'%e['id'])
+    d,f,p=_arc(e)
+    if not d<=p<=f: err.append('%s : pic hors de la période d\'activité'%e['id'])
+vis=[e for e in EE if e['couleur'] is not None]
+for i,x in enumerate(vis):
+    for y in vis[i+1:]:
+        (a1,b1,_),(a2,b2,_)=_arc(x),_arc(y)
+        if x['couleur']==y['couleur'] and any(a1-3<=b2+k and a2+k-3<=b1 for k in (-360,0,360)): err.append('essaims %s et %s : même couleur et périodes proches'%(x['code'],y['code']))
+aver_noms=[e['nom'] for e in EE if not e['nom_verifie'] and e['couleur'] is not None]
+info.append('essaims de météores : %d (dont %d diurnes), %d avec une couleur, noms français vérifiés : %d'%(len(EE),sum(e['diurne'] for e in EE),len(vis),sum(e['nom_verifie'] for e in EE)))
+if aver_noms: avert.append('%d noms français d\'essaims visibles à confirmer : %s'%(len(aver_noms),', '.join(aver_noms)))
 # sources : complétude
 S=ld('sources.json'); LL=[l for c in S['categories'] for l in c['liens']]; sans=[l['titre'] for l in LL if not l.get('licence') and not l.get('statut')]; aver=[l for l in LL if l.get('statut')=='a-verifier']
 info.append('sources : %d liens ; statuts : %s ; licence renseignée pour %d'%(len(LL),', '.join('%s %d'%(k,v) for k,v in sorted(collections.Counter(l.get('statut','sans') for l in LL).items())),sum(1 for l in LL if l.get('licence'))))

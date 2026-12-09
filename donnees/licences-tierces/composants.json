@@ -30,6 +30,11 @@
    "id": "alegreya-sans",
    "titre": "Police Alegreya Sans (Huerta Tipográfica) — SIL Open Font License 1.1 — https://github.com/huertatipografica/Alegreya-Sans",
    "fichier": "alegreya-sans-ofl.txt"
+  },
+  {
+   "id": "stellarium-meteor-showers",
+   "titre": "Stellarium, module Meteor Showers : données des essaims de météores — GNU GPL version 2 ou ultérieure — https://github.com/Stellarium/stellarium",
+   "fichier": "stellarium-meteor-showers.txt"
   }
  ]
 }

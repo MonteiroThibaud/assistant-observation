@@ -11,7 +11,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import importlib.util
 from playwright.sync_api import sync_playwright
 SITE,GAB=sys.argv[1],sys.argv[2]; TRAV=sys.argv[3] if len(sys.argv)>3 else '/tmp/swtest'
-here=os.path.dirname(os.path.abspath(__file__)); sp=importlib.util.spec_from_file_location('msw',os.path.join(here,'manifeste_sw.py')); msw=importlib.util.module_from_spec(sp); sp.loader.exec_module(msw)
+here=os.path.dirname(os.path.abspath(__file__)); sp=importlib.util.spec_from_file_location('msw',os.path.join(here,'..','construction','manifeste_sw.py')); msw=importlib.util.module_from_spec(sp); sp.loader.exec_module(msw)
 gabarit=open(GAB,encoding='utf-8').read(); res=[]
 def check(nom,ok,detail=''):
     res.append(bool(ok)); print(('RÉUSSI ' if ok else 'ÉCHEC  ')+nom+((' : '+str(detail)) if detail!='' else ''),flush=True)

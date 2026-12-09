@@ -294,3 +294,15 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+------------------------------------------------------------------------------
+Stellarium, module Meteor Showers : données des essaims de météores — GNU GPL version 2 ou ultérieure — https://github.com/Stellarium/stellarium
+------------------------------------------------------------------------------
+
+Données des essaims de météores (nom, numéro IAU, période d'activité et pic en longitude solaire, radiant et sa dérive, taux horaire zénithal, vitesse, indice de population, corps parent) reprises du fichier plugins/MeteorShowers/resources/MeteorShowers.json de Stellarium.
+
+Copyright (C) the Stellarium developers (module Meteor Showers : Marcos Cardinot et contributeurs).
+
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+
+Ces données sont redistribuées dans l'Assistant d'observation sous la GNU GPL version 3 (texte complet dans le fichier LICENSE), comme le permet la clause « or (at your option) any later version ». Fichier d'origine et texte de la licence du module : donnees/ciel/sources-externes/ dans le dépôt.

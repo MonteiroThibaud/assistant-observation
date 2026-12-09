@@ -943,6 +943,109 @@
     ]
    ],
    "source": "Silhouette de hibou (la Chouette) dessinée par Thibaud Monteiro (licence CC BY 4.0), calée sur le catalogue d’étoiles de l’application (Hipparcos et Tycho-2, ESA) ; les deux étoiles cerclées, φ Cas et HD 7902, sont ses yeux (positions du catalogue) ; contour indicatif."
+  },
+  {
+   "id": "ast:Kemble 1",
+   "nom": "Kemble 1",
+   "etoiles": [
+    {
+     "ra_deg": 57.66169,
+     "dec_deg": 63.70711,
+     "mag": 8.1
+    },
+    {
+     "ra_deg": 57.92456,
+     "dec_deg": 63.60836,
+     "mag": 9.4
+    },
+    {
+     "ra_deg": 58.00156,
+     "dec_deg": 63.63178,
+     "mag": 9.7
+    },
+    {
+     "ra_deg": 58.30181,
+     "dec_deg": 63.48339,
+     "mag": 8.05
+    },
+    {
+     "ra_deg": 58.44,
+     "dec_deg": 63.39011,
+     "mag": 8.1
+    },
+    {
+     "ra_deg": 58.56436,
+     "dec_deg": 63.31767,
+     "mag": 8.55
+    },
+    {
+     "ra_deg": 59.03019,
+     "dec_deg": 63.2295,
+     "mag": 8.25
+    },
+    {
+     "ra_deg": 58.992,
+     "dec_deg": 63.13981,
+     "mag": 8.7
+    },
+    {
+     "ra_deg": 59.356,
+     "dec_deg": 63.07231,
+     "mag": 4.95
+    },
+    {
+     "ra_deg": 60.04322,
+     "dec_deg": 62.76667,
+     "mag": 9.1
+    },
+    {
+     "ra_deg": 60.30822,
+     "dec_deg": 62.63828,
+     "mag": 8.6
+    },
+    {
+     "ra_deg": 60.49311,
+     "dec_deg": 62.51411,
+     "mag": 8.0
+    },
+    {
+     "ra_deg": 60.72981,
+     "dec_deg": 62.42131,
+     "mag": 7.35
+    },
+    {
+     "ra_deg": 61.22231,
+     "dec_deg": 62.32233,
+     "mag": 7.75
+    },
+    {
+     "ra_deg": 61.45667,
+     "dec_deg": 62.17356,
+     "mag": 9.05
+    },
+    {
+     "ra_deg": 61.53361,
+     "dec_deg": 62.10181,
+     "mag": 6.75
+    }
+   ],
+   "source": "Cascade de Kemble : chaîne d'étoiles de la magnitude 5 à 10 qui descend du nord-ouest vers l'amas NGC 1502, avec HD 24479 (magnitude 5) près du milieu (description de l'article Wikipédia en anglais « Kemble's Cascade », lui-même d'après W. S. Houston, Sky & Telescope, 1980). Étoiles relevées dans le catalogue d'étoiles de l'application (Hipparcos et Tycho-2, ESA) : toutes celles de magnitude 10 ou plus brillantes à moins de 4′ de la droite qui passe par HD 24479 dans la direction de NGC 1502 (angle de position 132°), sur 2,4° ; tracé du nord-ouest vers NGC 1502. Relevé fait par l'application, à confirmer sur une photographie publiée.",
+   "trace": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
   }
  ]
 }

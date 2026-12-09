@@ -27,7 +27,7 @@ with sync_playwright() as p:
     c,pg,errs=ouvre(b,411,850)
     # 1. version test
     inf=pg.evaluate("({note:!!document.querySelector('.testnote'), ver:(document.querySelector('p.version')||{}).textContent||'', texte:/version test|à ne pas diffuser/i.test(document.body.textContent)})")
-    check('aucune mention « version test » dans la page, ligne de version sans parenthèses',not inf['note'] and not inf['texte'] and __import__('re').match(r'^Version \d+\.\d+ du [^()]+$',inf['ver'].strip()),inf)
+    check('aucune mention « version test » dans la page, ligne de version sans parenthèses',not inf['note'] and not inf['texte'] and __import__('re').match(r'^Version \d+(\.\d+)+ du [^()]+$',inf['ver'].strip()),inf)
     # 2. titres cachés mais présents
     for t,nom in (('deep','Ciel profond et petits corps'),('eye',"À l'oculaire")):
         tab(pg,t); r=pg.evaluate("(t)=>{const h=[...document.querySelectorAll('#tab-'+t+' h2')].find(x=>x.classList.contains('sronly')); const r=h&&h.getBoundingClientRect(); return {present:!!h, txt:h&&h.textContent, visible:r&&(r.width>2||r.height>2)}}",t)

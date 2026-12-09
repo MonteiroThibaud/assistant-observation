@@ -9,28 +9,84 @@
    "sha256": "543015b47daa14088a4c590d46c6c0263d8ee78c1ae687d856520a7857305ee2"
   },
   "RAPPORT-CONTROLES.md": {
-   "octets": 1046,
-   "sha256": "78a6c72533fbb6dcb9b3ec6a2b08956d94ae2bb9fb2d3f5ec705de457a9cb417"
+   "octets": 1648,
+   "sha256": "73ac27456a48593d6358a034dc8c6d95c9a8811a687beaec81e59cfd5df6ca23"
   },
   "sources.json": {
-   "octets": 27292,
-   "sha256": "78cd32c0a79dc1bd11f742979162b0d4c050cc8979ccc1d1e042ca819404bfa7"
+   "octets": 28427,
+   "sha256": "18cba16c926a01f1d496d4d7616506c49db20bbe5eb960249322240ca9a550eb"
   },
   "version.json": {
-   "octets": 49,
-   "sha256": "e56710fc593ff72dc94d9add407cf9a8251360a582de20db678783e5d007928a"
+   "octets": 51,
+   "sha256": "41479bbd46747721b40eabb64fd53bbdaac760cf96ce2fe870835f866726ed82"
+  },
+  "_reference-1.0.1/ASTERISMS.json": {
+   "octets": 5012,
+   "sha256": "f100e5d5e5c2b8ee8ca3c07f709623d87157f4672bc8d93e05e2f2510f754d92"
+  },
+  "_reference-1.0.1/CONST.json": {
+   "octets": 591,
+   "sha256": "585c7f7af4a98f3f61e25e2b49b6a5874155443f7b7683377e027f1eacd6c328"
+  },
+  "_reference-1.0.1/DESC.json": {
+   "octets": 267393,
+   "sha256": "f9b88504f258d0a2d32c91d0c5ed0a081fea671b445f01e63866aa7680d07761"
+  },
+  "_reference-1.0.1/DOUBLE_INFO.json": {
+   "octets": 2532,
+   "sha256": "889aa042d0853fa0925fb0ad09a9fbaf337ea5990f2ba9abc02aaec55ae898a0"
+  },
+  "_reference-1.0.1/DSO_DOUBLE.json": {
+   "octets": 4296,
+   "sha256": "98dc56d49463ff74c5927a2ba8716a057aaa5ccd136e1e9d079a1fcbed7227bd"
+  },
+  "_reference-1.0.1/DSO_EXTRA.json": {
+   "octets": 9851,
+   "sha256": "96a077ce59c3857771db0924a30cf6b4a7f9a564297954904f2c68075e037f2a"
+  },
+  "_reference-1.0.1/DSO_TYPE.json": {
+   "octets": 450,
+   "sha256": "51c0ae5b097f2a1c783b7087f98748e738ea7e65f0d9c13418e4570d3450e6f4"
+  },
+  "_reference-1.0.1/FEATURES.json": {
+   "octets": 32602,
+   "sha256": "f958f35975532c33f36689c62cd5a62f9605a6b89c8a97b584ff1abc9f5af3a2"
+  },
+  "_reference-1.0.1/FEAT_M.json": {
+   "octets": 60616,
+   "sha256": "bca043088f839f2714d70d5ec21bbe61b40e02aba20a7e7e0068ae3056d9be80"
+  },
+  "_reference-1.0.1/MANIFESTE.json": {
+   "octets": 1992,
+   "sha256": "6b742ebd382ad2bc6ce34b2cc28c641b2114d33cef6aa54c51064c366e121428"
+  },
+  "_reference-1.0.1/MESSIER.json": {
+   "octets": 5153,
+   "sha256": "444e20fb2473fe3819680e657830635be026238ff4811bff407d04f61e9a725a"
+  },
+  "_reference-1.0.1/MOON_FILTERS.json": {
+   "octets": 213,
+   "sha256": "a0fc75761b7cdc2f8d430bb9456083a65af471e392d04ef41a3349c7e9991ce9"
+  },
+  "_reference-1.0.1/SKY_CONS.json": {
+   "octets": 29872,
+   "sha256": "427360cea4cd7e5ff975f116117ca772a305427fb3e6fa6b5255d1e3dfe60659"
+  },
+  "_reference-1.0.1/SKY_STARS.json": {
+   "octets": 78516,
+   "sha256": "9d652d3747f606d3d83989e027c600e9310c0d385b97d3420f0b50c73698e10c"
   },
   "ciel-profond/LISEZ-MOI-photos.md": {
    "octets": 1304,
    "sha256": "786ef71d671d38e71b4ace6d8e2168ad201db3ba6a46962e9d6e972908d8bc33"
   },
   "ciel-profond/asterismes.json": {
-   "octets": 14713,
-   "sha256": "9003089169a1ac22abf3d2d069d00265a2acf83af08f7fbe2597eaf8ad55f194"
+   "octets": 16871,
+   "sha256": "52c0af61d5323976ad087ba179c1c8563671734e8b264e1f2083a747b7e363df"
   },
   "ciel-profond/classiques.json": {
-   "octets": 37908,
-   "sha256": "626e331f2ff33b0c7d465079225c8ec34bd35071f53685cbb17e0017f0ca4bc1"
+   "octets": 38152,
+   "sha256": "605aaeccfd6582f0b947a1ab1c13abb20a636fa3d527c309705c2d2ec9306446"
   },
   "ciel-profond/doubles.json": {
    "octets": 21836,
@@ -45,16 +101,16 @@
    "sha256": "d71a4af878d303ca43e45e7830e63d5010e14de15fb8d4e08fc46ccc45ac2a15"
   },
   "ciel-profond/messier.json": {
-   "octets": 23119,
-   "sha256": "40fce0d67d75abd9955d04bb9ce098cad4983af9c67198447ff93f789d9f74a1"
+   "octets": 23121,
+   "sha256": "c1b4b4ad63d95c9267035a3c5b407ba49f73858072adf1816271a1d34de15479"
   },
   "ciel-profond/photos.json": {
    "octets": 6831,
    "sha256": "7f0fec8060f1db361079c9597ade202bb8dc6a935906e97b407bc633ffe03d56"
   },
   "ciel-profond/types.json": {
-   "octets": 632,
-   "sha256": "48489b4db777cfbb2a03458873c2b40ba196766d2f4111883e4346ab664f62e9"
+   "octets": 655,
+   "sha256": "a5a317e7ea543acd1ffd4cd7a4ef31a1c716e1582ef7f233bf2475f535a81251"
   },
   "ciel-profond/_archives/images-installee-lignes-0.88.json": {
    "octets": 4011,
@@ -196,6 +252,10 @@
    "octets": 1410,
    "sha256": "6d4a1817ad74f04466577429eb3ac27d33d454bba35fac234789da8fdc04240d"
   },
+  "schemas/essaims-meteores.schema.json": {
+   "octets": 3151,
+   "sha256": "1112738a1d76f52711404ecdd47f30937b3dbf7985498bf2f4822c7d7c656b9e"
+  },
   "schemas/formations.schema.json": {
    "octets": 1826,
    "sha256": "604875af8b5fbf2e455c806f9c1538ebe792fd451a09957ba7fb9dad87d75896"
@@ -293,8 +353,8 @@
    "sha256": "a76df666a7db8a06f599d08e07c3ff74c4b250b50b49c43353af2bd5bb34604e"
   },
   "licences-tierces/composants.json": {
-   "octets": 1739,
-   "sha256": "81fbfbd58cb9d39ea1e06af5e7535008873ec116872f0f32a45566abdc5a6331"
+   "octets": 2000,
+   "sha256": "44cebbe3a3bf03bf3dd304cad1390ecc291f855a71f30dca6736244bcc3ad2e8"
   },
   "licences-tierces/d3-celestial.txt": {
    "octets": 1481,
@@ -303,6 +363,66 @@
   "licences-tierces/satellite-js.txt": {
    "octets": 1114,
    "sha256": "68f09159260abc93ae30985052af180e38cc62d16b4ba1f58a98d576fbaa0859"
+  },
+  "licences-tierces/stellarium-meteor-showers.txt": {
+   "octets": 928,
+   "sha256": "87274d40a86b8324a4d338c2fad465dd5c16370b2258e989c0c3104611c71a54"
+  },
+  "_reference-1.0/ASTERISMS.json": {
+   "octets": 4564,
+   "sha256": "d712201b11f8c993e4502e465220ff97b1e9a7f941a7a6411e0b9fb20ba64787"
+  },
+  "_reference-1.0/CONST.json": {
+   "octets": 591,
+   "sha256": "585c7f7af4a98f3f61e25e2b49b6a5874155443f7b7683377e027f1eacd6c328"
+  },
+  "_reference-1.0/DESC.json": {
+   "octets": 267393,
+   "sha256": "f9b88504f258d0a2d32c91d0c5ed0a081fea671b445f01e63866aa7680d07761"
+  },
+  "_reference-1.0/DOUBLE_INFO.json": {
+   "octets": 2532,
+   "sha256": "889aa042d0853fa0925fb0ad09a9fbaf337ea5990f2ba9abc02aaec55ae898a0"
+  },
+  "_reference-1.0/DSO_DOUBLE.json": {
+   "octets": 4296,
+   "sha256": "98dc56d49463ff74c5927a2ba8716a057aaa5ccd136e1e9d079a1fcbed7227bd"
+  },
+  "_reference-1.0/DSO_EXTRA.json": {
+   "octets": 9776,
+   "sha256": "c5afb26939cd8f91aca2267be8c4abc8f05719dc85aedb1a330a508f396cb33b"
+  },
+  "_reference-1.0/DSO_TYPE.json": {
+   "octets": 431,
+   "sha256": "3d4e1c5343299795d32e4864b00bd12f634b4629504ba3f1b384cd0698471eb1"
+  },
+  "_reference-1.0/FEATURES.json": {
+   "octets": 32602,
+   "sha256": "f958f35975532c33f36689c62cd5a62f9605a6b89c8a97b584ff1abc9f5af3a2"
+  },
+  "_reference-1.0/FEAT_M.json": {
+   "octets": 60616,
+   "sha256": "bca043088f839f2714d70d5ec21bbe61b40e02aba20a7e7e0068ae3056d9be80"
+  },
+  "_reference-1.0/MANIFESTE.json": {
+   "octets": 1992,
+   "sha256": "05ad89df87793eea64ea44e89edcd98ffa8b05d70e7e0b7f7d494ec4e63b8d71"
+  },
+  "_reference-1.0/MESSIER.json": {
+   "octets": 5151,
+   "sha256": "0e4548421e30f93ff8b7c0600ca27762bd6dce7d611625ec3f726f5a62f45c26"
+  },
+  "_reference-1.0/MOON_FILTERS.json": {
+   "octets": 213,
+   "sha256": "a0fc75761b7cdc2f8d430bb9456083a65af471e392d04ef41a3349c7e9991ce9"
+  },
+  "_reference-1.0/SKY_CONS.json": {
+   "octets": 29872,
+   "sha256": "427360cea4cd7e5ff975f116117ca772a305427fb3e6fa6b5255d1e3dfe60659"
+  },
+  "_reference-1.0/SKY_STARS.json": {
+   "octets": 78516,
+   "sha256": "9d652d3747f606d3d83989e027c600e9310c0d385b97d3420f0b50c73698e10c"
   },
   "_reference-0.87/ASTERISMS.json": {
    "octets": 1950,
@@ -537,12 +657,16 @@
    "sha256": "52511fca1f5f43651f37d4fb7e5a280b379e2fcb3765c8d3a77cfd81ddae896d"
   },
   "textes/fr/informations.json": {
-   "octets": 63015,
-   "sha256": "a00a7943c592cb7a7d06f4edd0aaafd5c6f61eb8b992067e7a3299b25f8dba33"
+   "octets": 72654,
+   "sha256": "21c836f27bb0314e1aee4bf981e92447d05035bcd6454843e5003790157e28c4"
   },
   "ciel/constellations.json": {
    "octets": 122307,
    "sha256": "d9919bfa53a11255e9da5d0952f8e6daff2921ed4d660d6dea4592d8cfc25896"
+  },
+  "ciel/essaims-meteores.json": {
+   "octets": 27075,
+   "sha256": "1ba3a5e289ea1ad3a6ab666683b276be9dc278e58fa714221fbe084c4c345787"
   },
   "ciel/etoiles-reperes.json": {
    "octets": 190915,
@@ -551,6 +675,14 @@
   "ciel/noms-francais-constellations.json": {
    "octets": 857,
    "sha256": "391ced41d245002499cdc5bb704d705ea7b00858d1b7b62a734858815e039c39"
+  },
+  "ciel/sources-externes/stellarium-MeteorShowers-COPYING.txt": {
+   "octets": 17992,
+   "sha256": "3aeeb5bb98bf7041ab82cffe15efa28ac58ee2bdf162b71301f5c192be631259"
+  },
+  "ciel/sources-externes/stellarium-MeteorShowers.json": {
+   "octets": 23097,
+   "sha256": "75354ae02ede3b9ef481204ddf1b9362893392755ef9fc209573c788311b36da"
   }
  }
 }

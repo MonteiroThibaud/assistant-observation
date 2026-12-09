@@ -1,0 +1,1399 @@
+{
+ "schema": "essaims-meteores.schema.json",
+ "description": "Essaims de météores (étoiles filantes). Dates en longitude solaire (degrés) : l'application calcule les dates de chaque année. Visibilité : radiant à plus de 10° au-dessus de l'horizon au cours de la nuit, à la latitude du lieu. Couleur : indice dans « palette », fixe toute l'année (calculée pour 46° N).",
+ "source": {
+  "id": "stellarium-meteor-showers",
+  "titre": "Stellarium, module Meteor Showers (fichier MeteorShowers.json)",
+  "url": "https://github.com/Stellarium/stellarium/blob/master/plugins/MeteorShowers/resources/MeteorShowers.json",
+  "licence": "GPL-2.0-or-later",
+  "reprise": "GNU GPL version 3 (licence de l'application)",
+  "recupere_le": "2026-11-28",
+  "sha256_fichier_source": "75354ae02ede3b9ef481204ddf1b9362893392755ef9fc209573c788311b36da"
+ },
+ "palette": [
+  "#d6d39a",
+  "#7aa7dc",
+  "#e9a07f",
+  "#c9a6ea",
+  "#dcb68e",
+  "#a9d98a",
+  "#b88596"
+ ],
+ "essaims": [
+  {
+   "id": "essaim:LYR",
+   "code": "LYR",
+   "iau": 6,
+   "nom": "Lyrides",
+   "nom_verifie": true,
+   "nom_stellarium": "April Lyrids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 23,
+    "pic_lsol": 32.32,
+    "fin_lsol": 40
+   },
+   "thz": null,
+   "thz_variable": [
+    0,
+    90
+   ],
+   "radiant": {
+    "ad_deg": 271,
+    "dec_deg": 34,
+    "derive_ad_deg_jour": 0.66,
+    "derive_dec_deg_jour": 0.02
+   },
+   "vitesse_km_s": 49,
+   "indice_population": 2.1,
+   "corps_parent": "Comet C/1861 G1 (Thatcher)",
+   "profil": {
+    "type": 0,
+    "b1": 0.22,
+    "b2": 0.22
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:PPU",
+   "code": "PPU",
+   "iau": 137,
+   "nom": "π-Puppides",
+   "nom_verifie": false,
+   "nom_stellarium": "π-Puppids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 24,
+    "pic_lsol": 33.5,
+    "fin_lsol": 38
+   },
+   "thz": null,
+   "thz_variable": [
+    0,
+    40
+   ],
+   "radiant": {
+    "ad_deg": 110,
+    "dec_deg": -45,
+    "derive_ad_deg_jour": 0.4,
+    "derive_dec_deg_jour": -0.1
+   },
+   "vitesse_km_s": 18,
+   "indice_population": 2.0,
+   "corps_parent": "Comet 26P/Grigg-Skjellerup",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": null
+  },
+  {
+   "id": "essaim:ETA",
+   "code": "ETA",
+   "iau": 31,
+   "nom": "η-Aquarides",
+   "nom_verifie": true,
+   "nom_stellarium": "η-Aquariids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 28,
+    "pic_lsol": 45.5,
+    "fin_lsol": 66
+   },
+   "thz": null,
+   "thz_variable": [
+    40,
+    85
+   ],
+   "radiant": {
+    "ad_deg": 338,
+    "dec_deg": -1,
+    "derive_ad_deg_jour": 0.92,
+    "derive_dec_deg_jour": 0.37
+   },
+   "vitesse_km_s": 66,
+   "indice_population": 2.4,
+   "corps_parent": "Comet 1P/Halley",
+   "profil": {
+    "type": 0,
+    "b1": 0.08,
+    "b2": 0.08
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:ELY",
+   "code": "ELY",
+   "iau": 145,
+   "nom": "η-Lyrides",
+   "nom_verifie": false,
+   "nom_stellarium": "η-Lyrids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 42,
+    "pic_lsol": 50,
+    "fin_lsol": 53
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 291,
+    "dec_deg": 43,
+    "derive_ad_deg_jour": 0.56,
+    "derive_dec_deg_jour": 0.14
+   },
+   "vitesse_km_s": 43,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 1
+  },
+  {
+   "id": "essaim:TAH",
+   "code": "TAH",
+   "iau": 61,
+   "nom": "τ-Herculides",
+   "nom_verifie": false,
+   "nom_stellarium": "τ-Herculids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 59,
+    "pic_lsol": 72.0,
+    "fin_lsol": 81
+   },
+   "thz": null,
+   "thz_variable": [
+    1,
+    72
+   ],
+   "radiant": {
+    "ad_deg": 209,
+    "dec_deg": 28,
+    "derive_ad_deg_jour": -0.1,
+    "derive_dec_deg_jour": 0.9
+   },
+   "vitesse_km_s": 15,
+   "indice_population": 3.0,
+   "corps_parent": "Comet 73P/Schwassmann-Wachmann 3",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 1
+  },
+  {
+   "id": "essaim:ARI",
+   "code": "ARI",
+   "iau": 171,
+   "nom": "Arietides (de jour)",
+   "nom_verifie": false,
+   "nom_stellarium": "Daytime Arietids",
+   "diurne": true,
+   "activite": {
+    "debut_lsol": 52,
+    "pic_lsol": 76.7,
+    "fin_lsol": 93
+   },
+   "thz": 30,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 44,
+    "dec_deg": 24,
+    "derive_ad_deg_jour": 1.05,
+    "derive_dec_deg_jour": 0.28
+   },
+   "vitesse_km_s": 38,
+   "indice_population": 2.8,
+   "corps_parent": "Comet 96P/Machholz",
+   "profil": {
+    "type": 0,
+    "b1": 0.1,
+    "b2": 0.1
+   },
+   "couleur": null
+  },
+  {
+   "id": "essaim:JBO",
+   "code": "JBO",
+   "iau": 170,
+   "nom": "Bootides de juin",
+   "nom_verifie": true,
+   "nom_stellarium": "June Bootids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 90,
+    "pic_lsol": 95.7,
+    "fin_lsol": 100
+   },
+   "thz": null,
+   "thz_variable": [
+    0,
+    100
+   ],
+   "radiant": {
+    "ad_deg": 224,
+    "dec_deg": 48,
+    "derive_ad_deg_jour": 0.4,
+    "derive_dec_deg_jour": -0.2
+   },
+   "vitesse_km_s": 18,
+   "indice_population": 2.2,
+   "corps_parent": "Comet 7P/Pons-Winnecke",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:JPE",
+   "code": "JPE",
+   "iau": 175,
+   "nom": "Pégasides de juillet",
+   "nom_verifie": false,
+   "nom_stellarium": "July Pegasids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 101,
+    "pic_lsol": 107.5,
+    "fin_lsol": 112
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 340,
+    "dec_deg": 15,
+    "derive_ad_deg_jour": 0.9,
+    "derive_dec_deg_jour": 0.39
+   },
+   "vitesse_km_s": 61,
+   "indice_population": 3.0,
+   "corps_parent": "Comet C/1979 Y1 (Bradfield)",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:PAU",
+   "code": "PAU",
+   "iau": 183,
+   "nom": "Piscis Austrinides",
+   "nom_verifie": false,
+   "nom_stellarium": "Piscis Austrinids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 112,
+    "pic_lsol": 125,
+    "fin_lsol": 138
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 341,
+    "dec_deg": -30,
+    "derive_ad_deg_jour": 0.94,
+    "derive_dec_deg_jour": 0.4
+   },
+   "vitesse_km_s": 35,
+   "indice_population": 3.2,
+   "corps_parent": null,
+   "profil": {
+    "type": 0,
+    "b1": 0.26,
+    "b2": 0.26
+   },
+   "couleur": 5
+  },
+  {
+   "id": "essaim:GDR",
+   "code": "GDR",
+   "iau": 184,
+   "nom": "γ-Draconides de juillet",
+   "nom_verifie": false,
+   "nom_stellarium": "July γ-Draconids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 121,
+    "pic_lsol": 125.3,
+    "fin_lsol": 128
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 280,
+    "dec_deg": 51,
+    "derive_ad_deg_jour": 0.45,
+    "derive_dec_deg_jour": 0.07
+   },
+   "vitesse_km_s": 27,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 4
+  },
+  {
+   "id": "essaim:CAP",
+   "code": "CAP",
+   "iau": 1,
+   "nom": "α-Capricornides",
+   "nom_verifie": true,
+   "nom_stellarium": "α-Capricornids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 101,
+    "pic_lsol": 127.0,
+    "fin_lsol": 142
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 307,
+    "dec_deg": -10,
+    "derive_ad_deg_jour": 0.97,
+    "derive_dec_deg_jour": 0.24
+   },
+   "vitesse_km_s": 23,
+   "indice_population": 2.5,
+   "corps_parent": "Comet 169P/NEAT",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 1
+  },
+  {
+   "id": "essaim:SDA",
+   "code": "SDA",
+   "iau": 5,
+   "nom": "δ-Aquarides du Sud",
+   "nom_verifie": true,
+   "nom_stellarium": "Southern δ-Aquariids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 109,
+    "pic_lsol": 127,
+    "fin_lsol": 150
+   },
+   "thz": 25,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 340,
+    "dec_deg": -16,
+    "derive_ad_deg_jour": 0.75,
+    "derive_dec_deg_jour": 0.21
+   },
+   "vitesse_km_s": 41,
+   "indice_population": 3.2,
+   "corps_parent": "Comet 96P/Machholz",
+   "profil": {
+    "type": 0,
+    "b1": 0.091,
+    "b2": 0.091
+   },
+   "couleur": 3
+  },
+  {
+   "id": "essaim:ERI",
+   "code": "ERI",
+   "iau": 191,
+   "nom": "η-Éridanides",
+   "nom_verifie": false,
+   "nom_stellarium": "η-Eridanids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 118,
+    "pic_lsol": 135,
+    "fin_lsol": 174
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 43.7,
+    "dec_deg": -11.9,
+    "derive_ad_deg_jour": 0.86,
+    "derive_dec_deg_jour": 0.29
+   },
+   "vitesse_km_s": 64.5,
+   "indice_population": 3.0,
+   "corps_parent": "Comet C/1852 K1 (Chacornac)?",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:PER",
+   "code": "PER",
+   "iau": 7,
+   "nom": "Perséides",
+   "nom_verifie": true,
+   "nom_stellarium": "Perseids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 114,
+    "pic_lsol": 140.0,
+    "fin_lsol": 151
+   },
+   "thz": 100,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 48,
+    "dec_deg": 58,
+    "derive_ad_deg_jour": 1.4,
+    "derive_dec_deg_jour": 0.26
+   },
+   "vitesse_km_s": 59,
+   "indice_population": 2.2,
+   "corps_parent": "Comet 109P/Swift-Tuttle",
+   "profil": {
+    "type": 0,
+    "b1": 0.2,
+    "b2": 0.2
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:KCG",
+   "code": "KCG",
+   "iau": 12,
+   "nom": "κ-Cygnides",
+   "nom_verifie": true,
+   "nom_stellarium": "κ-Cygnids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 130,
+    "pic_lsol": 145,
+    "fin_lsol": 152
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 286,
+    "dec_deg": 59,
+    "derive_ad_deg_jour": 0.4,
+    "derive_dec_deg_jour": 0.05
+   },
+   "vitesse_km_s": 25,
+   "indice_population": 3.0,
+   "corps_parent": "Minor planet 2008 ED69",
+   "profil": {
+    "type": 0,
+    "b1": 0.069,
+    "b2": 0.069
+   },
+   "couleur": 6
+  },
+  {
+   "id": "essaim:NIA",
+   "code": "NIA",
+   "iau": 33,
+   "nom": "ι-Aquarides du Nord",
+   "nom_verifie": false,
+   "nom_stellarium": "Northern ι-Aquariids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 133,
+    "pic_lsol": 148.0,
+    "fin_lsol": 160
+   },
+   "thz": null,
+   "thz_variable": [
+    5,
+    10
+   ],
+   "radiant": {
+    "ad_deg": 350,
+    "dec_deg": 0,
+    "derive_ad_deg_jour": 1.03,
+    "derive_dec_deg_jour": 0.13
+   },
+   "vitesse_km_s": null,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 4
+  },
+  {
+   "id": "essaim:AUR",
+   "code": "AUR",
+   "iau": 206,
+   "nom": "Aurigides",
+   "nom_verifie": true,
+   "nom_stellarium": "Aurigids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 154,
+    "pic_lsol": 158.6,
+    "fin_lsol": 163
+   },
+   "thz": 10,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 91,
+    "dec_deg": 39,
+    "derive_ad_deg_jour": 1.24,
+    "derive_dec_deg_jour": -0.01
+   },
+   "vitesse_km_s": 66,
+   "indice_population": 2.5,
+   "corps_parent": "Comet C/1911 N1 (Kiess)",
+   "profil": {
+    "type": 0,
+    "b1": 0.19,
+    "b2": 0.19
+   },
+   "couleur": 5
+  },
+  {
+   "id": "essaim:SPE",
+   "code": "SPE",
+   "iau": 208,
+   "nom": "ε-Perséides de septembre",
+   "nom_verifie": false,
+   "nom_stellarium": "September ε-Perseids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 161,
+    "pic_lsol": 166.7,
+    "fin_lsol": 178
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 47,
+    "dec_deg": 40,
+    "derive_ad_deg_jour": 1.17,
+    "derive_dec_deg_jour": 0.26
+   },
+   "vitesse_km_s": 64,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:DSX",
+   "code": "DSX",
+   "iau": 221,
+   "nom": "Sextantides (de jour)",
+   "nom_verifie": false,
+   "nom_stellarium": "Daytime Sextantids",
+   "diurne": true,
+   "activite": {
+    "debut_lsol": 165,
+    "pic_lsol": 184.3,
+    "fin_lsol": 196
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 152,
+    "dec_deg": 0,
+    "derive_ad_deg_jour": 0.91,
+    "derive_dec_deg_jour": -0.37
+   },
+   "vitesse_km_s": 32,
+   "indice_population": 2.5,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": null
+  },
+  {
+   "id": "essaim:OCT",
+   "code": "OCT",
+   "iau": 281,
+   "nom": "Camelopardalides d’octobre",
+   "nom_verifie": false,
+   "nom_stellarium": "October Camelopardalids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 191,
+    "pic_lsol": 192.58,
+    "fin_lsol": 193
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 164,
+    "dec_deg": 79,
+    "derive_ad_deg_jour": -0.93,
+    "derive_dec_deg_jour": -0.13
+   },
+   "vitesse_km_s": 47,
+   "indice_population": 2.5,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 4
+  },
+  {
+   "id": "essaim:DRA",
+   "code": "DRA",
+   "iau": 9,
+   "nom": "Draconides",
+   "nom_verifie": true,
+   "nom_stellarium": "Draconids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 192,
+    "pic_lsol": 195.4,
+    "fin_lsol": 197
+   },
+   "thz": null,
+   "thz_variable": [
+    20,
+    700
+   ],
+   "radiant": {
+    "ad_deg": 262,
+    "dec_deg": 54,
+    "derive_ad_deg_jour": 0.34,
+    "derive_dec_deg_jour": -0.05
+   },
+   "vitesse_km_s": 20,
+   "indice_population": 2.6,
+   "corps_parent": "Comet 21P/Giacobini-Zinner",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:STA",
+   "code": "STA",
+   "iau": 2,
+   "nom": "Taurides du Sud",
+   "nom_verifie": true,
+   "nom_stellarium": "Southern Taurids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 166,
+    "pic_lsol": 197,
+    "fin_lsol": 238
+   },
+   "thz": null,
+   "thz_variable": [
+    5,
+    10
+   ],
+   "radiant": {
+    "ad_deg": 52,
+    "dec_deg": 15,
+    "derive_ad_deg_jour": 0.82,
+    "derive_dec_deg_jour": 0.29
+   },
+   "vitesse_km_s": 27,
+   "indice_population": 2.3,
+   "corps_parent": "Comet 2P/Encke",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 1
+  },
+  {
+   "id": "essaim:DAU",
+   "code": "DAU",
+   "iau": 224,
+   "nom": "δ-Aurigides d’octobre",
+   "nom_verifie": false,
+   "nom_stellarium": "October δ-Aurigids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 196,
+    "pic_lsol": 198,
+    "fin_lsol": 205
+   },
+   "thz": 2,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 84,
+    "dec_deg": 44,
+    "derive_ad_deg_jour": 1.1,
+    "derive_dec_deg_jour": 0.1
+   },
+   "vitesse_km_s": 64,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 6
+  },
+  {
+   "id": "essaim:EGE",
+   "code": "EGE",
+   "iau": 23,
+   "nom": "ε-Géminides",
+   "nom_verifie": false,
+   "nom_stellarium": "ε-Geminids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 200,
+    "pic_lsol": 205,
+    "fin_lsol": 214
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 102,
+    "dec_deg": 27,
+    "derive_ad_deg_jour": 1.13,
+    "derive_dec_deg_jour": -0.03
+   },
+   "vitesse_km_s": 70,
+   "indice_population": 3.0,
+   "corps_parent": "Comet C/1964 N1 (Ikeya)",
+   "profil": {
+    "type": 0,
+    "b1": 0.082,
+    "b2": 0.082
+   },
+   "couleur": 4
+  },
+  {
+   "id": "essaim:ORI",
+   "code": "ORI",
+   "iau": 8,
+   "nom": "Orionides",
+   "nom_verifie": true,
+   "nom_stellarium": "Orionids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 188,
+    "pic_lsol": 208.0,
+    "fin_lsol": 225
+   },
+   "thz": 20,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 95,
+    "dec_deg": 16,
+    "derive_ad_deg_jour": 1.03,
+    "derive_dec_deg_jour": -0.05
+   },
+   "vitesse_km_s": 66,
+   "indice_population": 2.5,
+   "corps_parent": null,
+   "profil": {
+    "type": 0,
+    "b1": 0.12,
+    "b2": 0.12
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:LMI",
+   "code": "LMI",
+   "iau": 22,
+   "nom": "Leonis Minorides",
+   "nom_verifie": false,
+   "nom_stellarium": "Leonis Minorids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 205,
+    "pic_lsol": 211,
+    "fin_lsol": 214
+   },
+   "thz": 2,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 162,
+    "dec_deg": 37,
+    "derive_ad_deg_jour": 1.02,
+    "derive_dec_deg_jour": -0.38
+   },
+   "vitesse_km_s": 62,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": 0,
+    "b1": 0.14,
+    "b2": 0.14
+   },
+   "couleur": 5
+  },
+  {
+   "id": "essaim:AND",
+   "code": "AND",
+   "iau": 18,
+   "nom": "Andromédides",
+   "nom_verifie": true,
+   "nom_stellarium": "Andromedids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 213,
+    "pic_lsol": 223.0,
+    "fin_lsol": 235
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 26,
+    "dec_deg": 37,
+    "derive_ad_deg_jour": 1.0,
+    "derive_dec_deg_jour": 0.37
+   },
+   "vitesse_km_s": 19,
+   "indice_population": 2.3,
+   "corps_parent": "Comet 3D/Biela",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 6
+  },
+  {
+   "id": "essaim:NTA",
+   "code": "NTA",
+   "iau": 17,
+   "nom": "Taurides du Nord",
+   "nom_verifie": true,
+   "nom_stellarium": "Northern Taurids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 206,
+    "pic_lsol": 230,
+    "fin_lsol": 258
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 58,
+    "dec_deg": 22,
+    "derive_ad_deg_jour": 1.03,
+    "derive_dec_deg_jour": 0.26
+   },
+   "vitesse_km_s": 29,
+   "indice_population": 2.3,
+   "corps_parent": "Comet 2P/Encke",
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:LEO",
+   "code": "LEO",
+   "iau": 13,
+   "nom": "Léonides",
+   "nom_verifie": true,
+   "nom_stellarium": "Leonids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 223,
+    "pic_lsol": 235.27,
+    "fin_lsol": 248
+   },
+   "thz": null,
+   "thz_variable": [
+    5,
+    20
+   ],
+   "radiant": {
+    "ad_deg": 152,
+    "dec_deg": 22,
+    "derive_ad_deg_jour": 0.99,
+    "derive_dec_deg_jour": -0.36
+   },
+   "vitesse_km_s": 71,
+   "indice_population": 2.5,
+   "corps_parent": "Comet 55P/Tempel-Tuttle",
+   "profil": {
+    "type": 0,
+    "b1": 0.39,
+    "b2": 0.39
+   },
+   "couleur": 5
+  },
+  {
+   "id": "essaim:AMO",
+   "code": "AMO",
+   "iau": 246,
+   "nom": "α-Monocérotides",
+   "nom_verifie": false,
+   "nom_stellarium": "α-Monocerotids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 232,
+    "pic_lsol": 239.32,
+    "fin_lsol": 243
+   },
+   "thz": null,
+   "thz_variable": [
+    5,
+    400
+   ],
+   "radiant": {
+    "ad_deg": 117,
+    "dec_deg": 1,
+    "derive_ad_deg_jour": 0.97,
+    "derive_dec_deg_jour": -0.09
+   },
+   "vitesse_km_s": 65,
+   "indice_population": 2.4,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 4
+  },
+  {
+   "id": "essaim:NOO",
+   "code": "NOO",
+   "iau": 250,
+   "nom": "Orionides de novembre",
+   "nom_verifie": false,
+   "nom_stellarium": "November Orionids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 231,
+    "pic_lsol": 246,
+    "fin_lsol": 254
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 91,
+    "dec_deg": 16,
+    "derive_ad_deg_jour": 1.03,
+    "derive_dec_deg_jour": -0.01
+   },
+   "vitesse_km_s": 41,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:PHO",
+   "code": "PHO",
+   "iau": 254,
+   "nom": "Phénicides",
+   "nom_verifie": false,
+   "nom_stellarium": "Phoenicids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 245,
+    "pic_lsol": 250,
+    "fin_lsol": 257
+   },
+   "thz": null,
+   "thz_variable": [
+    0,
+    100
+   ],
+   "radiant": {
+    "ad_deg": 18,
+    "dec_deg": -53,
+    "derive_ad_deg_jour": 0.8,
+    "derive_dec_deg_jour": -0.2
+   },
+   "vitesse_km_s": 18,
+   "indice_population": 2.8,
+   "corps_parent": "Comet 289P/Blanpain",
+   "profil": {
+    "type": 0,
+    "b1": 0.3,
+    "b2": 0.3
+   },
+   "couleur": null
+  },
+  {
+   "id": "essaim:PUP",
+   "code": "PUP",
+   "iau": 301,
+   "nom": "Puppides-Vélides",
+   "nom_verifie": false,
+   "nom_stellarium": "Puppid-Velids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 248,
+    "pic_lsol": 255,
+    "fin_lsol": 263
+   },
+   "thz": 10,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 123,
+    "dec_deg": -45,
+    "derive_ad_deg_jour": 0.6,
+    "derive_dec_deg_jour": 0
+   },
+   "vitesse_km_s": 40,
+   "indice_population": 2.9,
+   "corps_parent": null,
+   "profil": {
+    "type": 0,
+    "b1": 0.034,
+    "b2": 0.034
+   },
+   "couleur": null
+  },
+  {
+   "id": "essaim:HYD",
+   "code": "HYD",
+   "iau": 16,
+   "nom": "σ-Hydrides",
+   "nom_verifie": false,
+   "nom_stellarium": "σ-Hydrids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 250,
+    "pic_lsol": 257,
+    "fin_lsol": 268
+   },
+   "thz": 7,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 125,
+    "dec_deg": 2,
+    "derive_ad_deg_jour": 0.92,
+    "derive_dec_deg_jour": -0.28
+   },
+   "vitesse_km_s": 58,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 4
+  },
+  {
+   "id": "essaim:MON",
+   "code": "MON",
+   "iau": 19,
+   "nom": "Monocérotides de décembre",
+   "nom_verifie": false,
+   "nom_stellarium": "December Monocerotids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 252,
+    "pic_lsol": 257,
+    "fin_lsol": 268
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 100,
+    "dec_deg": 8,
+    "derive_ad_deg_jour": 0.97,
+    "derive_dec_deg_jour": -0.09
+   },
+   "vitesse_km_s": 41,
+   "indice_population": 3.0,
+   "corps_parent": "Minor planet 2004 TG10",
+   "profil": {
+    "type": 0,
+    "b1": 0.25,
+    "b2": 0.25
+   },
+   "couleur": 5
+  },
+  {
+   "id": "essaim:GEM",
+   "code": "GEM",
+   "iau": 4,
+   "nom": "Géminides",
+   "nom_verifie": true,
+   "nom_stellarium": "Geminids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 251,
+    "pic_lsol": 262.2,
+    "fin_lsol": 268
+   },
+   "thz": 120,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 112,
+    "dec_deg": 33,
+    "derive_ad_deg_jour": 1.15,
+    "derive_dec_deg_jour": -0.16
+   },
+   "vitesse_km_s": 35,
+   "indice_population": 2.6,
+   "corps_parent": "Minor planet (3200) Phaethon",
+   "profil": {
+    "type": 0,
+    "b1": 0.39,
+    "b2": 0.72
+   },
+   "couleur": 6
+  },
+  {
+   "id": "essaim:COM",
+   "code": "COM",
+   "iau": 20,
+   "nom": "Comae Bérénicides",
+   "nom_verifie": false,
+   "nom_stellarium": "Comae Berenicids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 259,
+    "pic_lsol": 264,
+    "fin_lsol": 271
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 175,
+    "dec_deg": 18,
+    "derive_ad_deg_jour": 0.96,
+    "derive_dec_deg_jour": -0.39
+   },
+   "vitesse_km_s": 65,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:DLM",
+   "code": "DLM",
+   "iau": 32,
+   "nom": "Leonis Minorides de décembre",
+   "nom_verifie": false,
+   "nom_stellarium": "December Leonis Minorids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 252,
+    "pic_lsol": 268,
+    "fin_lsol": 315
+   },
+   "thz": 5,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 161,
+    "dec_deg": 30,
+    "derive_ad_deg_jour": 0.86,
+    "derive_dec_deg_jour": 0.43
+   },
+   "vitesse_km_s": 64,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 1
+  },
+  {
+   "id": "essaim:URS",
+   "code": "URS",
+   "iau": 15,
+   "nom": "Ursides",
+   "nom_verifie": true,
+   "nom_stellarium": "Ursids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 264,
+    "pic_lsol": 270.7,
+    "fin_lsol": 274
+   },
+   "thz": null,
+   "thz_variable": [
+    10,
+    50
+   ],
+   "radiant": {
+    "ad_deg": 217,
+    "dec_deg": 76,
+    "derive_ad_deg_jour": 0.05,
+    "derive_dec_deg_jour": -0.31
+   },
+   "vitesse_km_s": 33,
+   "indice_population": 2.8,
+   "corps_parent": "Comet 8P/Tuttle",
+   "profil": {
+    "type": 0,
+    "b1": 0.61,
+    "b2": 0.61
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:QUA",
+   "code": "QUA",
+   "iau": 10,
+   "nom": "Quadrantides",
+   "nom_verifie": true,
+   "nom_stellarium": "Quadrantids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 275,
+    "pic_lsol": 283.15,
+    "fin_lsol": 292
+   },
+   "thz": null,
+   "thz_variable": [
+    60,
+    200
+   ],
+   "radiant": {
+    "ad_deg": 230,
+    "dec_deg": 49,
+    "derive_ad_deg_jour": 0.56,
+    "derive_dec_deg_jour": -0.25
+   },
+   "vitesse_km_s": 41,
+   "indice_population": 2.1,
+   "corps_parent": "Minor planet 2003 EH1 and Comet C/1490 Y1",
+   "profil": {
+    "type": 0,
+    "b1": 1.8,
+    "b2": 1.8
+   },
+   "couleur": 2
+  },
+  {
+   "id": "essaim:GUM",
+   "code": "GUM",
+   "iau": 404,
+   "nom": "γ-Ursae Minorides",
+   "nom_verifie": false,
+   "nom_stellarium": "γ-Ursae Minorids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 289,
+    "pic_lsol": 298,
+    "fin_lsol": 302
+   },
+   "thz": 3,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 228,
+    "dec_deg": 67,
+    "derive_ad_deg_jour": 0.97,
+    "derive_dec_deg_jour": -0.09
+   },
+   "vitesse_km_s": 31,
+   "indice_population": 3.0,
+   "corps_parent": null,
+   "profil": {
+    "type": null,
+    "b1": null,
+    "b2": null
+   },
+   "couleur": 0
+  },
+  {
+   "id": "essaim:ACE",
+   "code": "ACE",
+   "iau": 102,
+   "nom": "α-Centaurides",
+   "nom_verifie": false,
+   "nom_stellarium": "α-Centaurids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 310,
+    "pic_lsol": 319.2,
+    "fin_lsol": 331
+   },
+   "thz": null,
+   "thz_variable": [
+    5,
+    20
+   ],
+   "radiant": {
+    "ad_deg": 210,
+    "dec_deg": -59,
+    "derive_ad_deg_jour": 1.9,
+    "derive_dec_deg_jour": -0.5
+   },
+   "vitesse_km_s": 56,
+   "indice_population": 2.0,
+   "corps_parent": null,
+   "profil": {
+    "type": 0,
+    "b1": 0.18,
+    "b2": 0.18
+   },
+   "couleur": null
+  },
+  {
+   "id": "essaim:GNO",
+   "code": "GNO",
+   "iau": 118,
+   "nom": "γ-Normides",
+   "nom_verifie": false,
+   "nom_stellarium": "γ-Normids",
+   "diurne": false,
+   "activite": {
+    "debut_lsol": 335,
+    "pic_lsol": 354,
+    "fin_lsol": 8
+   },
+   "thz": 6,
+   "thz_variable": null,
+   "radiant": {
+    "ad_deg": 239,
+    "dec_deg": -50,
+    "derive_ad_deg_jour": 1.3,
+    "derive_dec_deg_jour": -0.1
+   },
+   "vitesse_km_s": 56,
+   "indice_population": 2.4,
+   "corps_parent": null,
+   "profil": {
+    "type": 0,
+    "b1": 0.19,
+    "b2": 0.19
+   },
+   "couleur": null
+  }
+ ]
+}

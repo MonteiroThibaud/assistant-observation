@@ -1,0 +1,186 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Essaims de météores",
+ "type": "object",
+ "required": [
+  "source",
+  "palette",
+  "essaims"
+ ],
+ "properties": {
+  "palette": {
+   "type": "array",
+   "minItems": 7,
+   "maxItems": 7,
+   "items": {
+    "type": "string",
+    "pattern": "^#[0-9a-f]{6}$"
+   }
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "id",
+    "url",
+    "licence",
+    "sha256_fichier_source"
+   ]
+  },
+  "essaims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "code",
+     "nom",
+     "nom_verifie",
+     "nom_stellarium",
+     "diurne",
+     "activite",
+     "radiant",
+     "vitesse_km_s",
+     "couleur"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^essaim:[A-Z]{3}$"
+     },
+     "code": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "iau": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1
+     },
+     "nom": {
+      "type": "string",
+      "minLength": 3
+     },
+     "nom_verifie": {
+      "type": "boolean"
+     },
+     "nom_stellarium": {
+      "type": "string"
+     },
+     "diurne": {
+      "type": "boolean"
+     },
+     "activite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "debut_lsol",
+       "pic_lsol",
+       "fin_lsol"
+      ],
+      "properties": {
+       "debut_lsol": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMaximum": 360
+       },
+       "pic_lsol": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMaximum": 360
+       },
+       "fin_lsol": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMaximum": 360
+       }
+      }
+     },
+     "thz": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "thz_variable": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "radiant": {
+      "type": "object",
+      "required": [
+       "ad_deg",
+       "dec_deg"
+      ],
+      "properties": {
+       "ad_deg": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMaximum": 360
+       },
+       "dec_deg": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+       },
+       "derive_ad_deg_jour": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "derive_dec_deg_jour": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     "vitesse_km_s": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 10,
+      "maximum": 75
+     },
+     "indice_population": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "corps_parent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "profil": {
+      "type": "object"
+     },
+     "couleur": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 6
+     }
+    }
+   }
+  }
+ }
+}

@@ -9,7 +9,7 @@ def mod(nom):
     sp=importlib.util.spec_from_file_location(nom,os.path.join(ICI,nom+'.py')); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 don,modele,sortie=sys.argv[1:4]; s=open(modele,encoding='utf-8').read()
 cp,dc,dl,di,ct=mod('construit_ciel_profond'),mod('donnees_ciel'),mod('donnees_lune_final'),mod('donnees_images_dss'),mod('construit_textes')
-tables={}; tables.update(cp.charge(don)); tables.update(dc.charge(don)); tables.update(dl.charge(don))
+tables={}; tables.update(cp.charge(don)); tables.update(dc.charge(don)); tables.update(dl.charge(don)); tables.update(mod('donnees_essaims').charge(don))
 js=lambda v: json.dumps(v,ensure_ascii=False,separators=(',',':'))
 dli=mod('donnees_listes'); L_nl,L_lib=dli.genere(don); s=s.replace('@@LISTES:non-libres@@','\n'+L_nl).replace('@@LISTES:libres@@','\n'+L_lib)
 s=re.sub(r"@@DATA:(\w+)@@",lambda m: js(tables[m.group(1)]),s)

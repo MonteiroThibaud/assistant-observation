@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Thibaud Monteiro
-"""Test des ajustements 0.97 (étape 6) : ligne « Vue depuis » avec le nom du lieu ou de la commune, libellé du bouton de cadrage de la Lune = état actuel (et bouton d'orientation), menu « Mes oculaires et barlows » avec aides visibles, profils du relief à taille constante.
+"""Test des ajustements 0.97 (étape 6) ; 1.0.1 : « Vue depuis » supprimé, la ligne du lieu garde le même texte. Ligne du lieu avec le nom du lieu ou de la commune, libellé du bouton de cadrage de la Lune = état actuel (et bouton d'orientation), menu « Mes oculaires et barlows » avec aides visibles, profils du relief à taille constante.
 Usage : python3 test_ajustements_vue_cadrage_profils.py DOSSIER_DU_SITE_INSTALLE   (le serveur est démarré par le test ; durée : environ 2 minutes)"""
 import sys, os, re, json, shutil, tempfile, threading, http.server, socketserver, datetime
 from playwright.sync_api import sync_playwright
@@ -31,15 +31,15 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     # 1. Vue depuis
     c,pg,errs=ouvre(b,411,850,GEO_OFF); t=sky(pg)
-    check('position par défaut : « Vue depuis Roanne, position par défaut (46,03° N, 4,07° E) »',re.fullmatch(r'Vue depuis Roanne, position par défaut \(46,03° N, 4,07° E\)',t),t); c.close()
+    check('position par défaut : « Vue depuis Roanne, position par défaut (46,03° N, 4,07° E) »',re.fullmatch(r'Roanne, position par défaut \(46,03° N, 4,07° E\)',t),t); c.close()
     sites=[{'id':'sA','name':'Site de test','lat':45.4397,'lon':4.3872,'kind':'coord','on':True,'alt':372}]
     c,pg,errs=ouvre(b,411,850,GEO_OFF+"localStorage.setItem('issSites',%s); localStorage.setItem('activeLoc','\"sA\"'); localStorage.setItem('placesV','1');"%json.dumps(json.dumps(sites))); t=sky(pg)
-    check('lieu mémorisé : « Vue depuis Site de test (45,44° N, 4,39° E) »',re.fullmatch(r'Vue depuis Site de test \(45,44° N, 4,39° E\)',t),t); c.close()
+    check('lieu mémorisé : « Vue depuis Site de test (45,44° N, 4,39° E) »',re.fullmatch(r'Site de test \(45,44° N, 4,39° E\)',t),t); c.close()
     c,pg,errs=ouvre(b,411,850,'',{'latitude':46.0345,'longitude':4.0720}); t=sky(pg)
-    check('position du téléphone (application installée) : nom de la commune devant les coordonnées',re.fullmatch(r'Vue depuis (près de )?Roanne \(46,03° N, 4,07° E\)',t),t)
+    check('position du téléphone (application installée) : nom de la commune devant les coordonnées',re.fullmatch(r'(près de )?Roanne \(46,03° N, 4,07° E\)',t),t)
     check('aucune erreur JavaScript (Vue depuis)',not errs,errs[:1]); c.close()
     c,pg,errs=ouvre(b,411,850,"Object.defineProperty(window,'PLACES_URL',{get(){return ''},set(){}});",{'latitude':46.0345,'longitude':4.0720}); t=sky(pg)
-    check('sans base des communes (page en ligne) : coordonnées seules, comme avant',re.fullmatch(r'Vue depuis 46,03° N, 4,07° E',t),t); c.close()
+    check('sans base des communes (page en ligne) : coordonnées seules, comme avant',re.fullmatch(r'46,03° N, 4,07° E',t),t); c.close()
     # 2. cadrage de la carte de la Lune
     for W,H in ((1280,800),(891,411)):
         c,pg,errs=ouvre(b,W,H); tab(pg,'moon'); pg.wait_for_timeout(2500)

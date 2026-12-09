@@ -2,16 +2,17 @@
 
 Application gratuite et libre d’aide à l’observation de la Lune, des planètes et du ciel profond au télescope. Pour une date et un lieu, elle indique quand observer chaque objet, où le trouver dans le ciel et à quoi il ressemble dans le télescope. Elle fonctionne sans réseau.
 
-**Version 1.0** · [Application en ligne](https://assistant-observation-thibaud.netlify.app/) · [Journal des changements](CHANGELOG.md) · [Licence GPL v3](LICENSE)
+**Version 1.0.2** · [Application en ligne](https://assistant-observation-thibaud.netlify.app/) · [Journal des changements](CHANGELOG.md) · [Licence GPL v3](LICENSE)
 
 *English: a free, offline-first web app (installable on Android) that helps amateur astronomers plan telescope sessions: Moon atlas with relief and shadows, planets, deep-sky objects, double stars, asterisms, observing log. GPL-3.0-or-later, French interface.*
 
 ## Ce que fait l’application
 
-- **Système solaire** : le tableau de la nuit (Lune, planètes), qualité de la nuit, phénomènes (satellites de Jupiter, occultations, rapprochements, X lunaire, transits de l’ISS).
+- **Système solaire** : le tableau de la nuit (Lune, planètes), qualité de la nuit, phénomènes (satellites de Jupiter, occultations, rapprochements, éclipses, X lunaire, transits de l’ISS).
+- **Vue mois** : calendrier du mois en quatre onglets (phénomènes du mois, lever et coucher du Soleil et de la Lune avec les crépuscules, phases lunaires, essaims d’étoiles filantes avec leur fiche).
 - **Détail planète** et **Lune** : carte de la Lune avec relief et ombres calculés, plus de 1 100 formations avec fiche (hauteur de rempart, profondeur, éclairage, grossissement conseillé), listes d’observation.
-- **Ciel profond et petits corps** : 110 objets de Messier, 70 objets classiques, 34 étoiles doubles, comètes et petites planètes (éléments d’orbite importés), plans de recherche.
-- **À l’oculaire** : vue à l’échelle exacte du champ pour ton instrument, avec les étoiles jusqu’à la magnitude 10,5, des astérismes tracés étoile par étoile, et le mode Dobson (orientation de l’image).
+- **Ciel profond et petits corps** : 110 objets de Messier, 168 objets classiques, 34 étoiles doubles, comètes et petites planètes (éléments d’orbite importés), plans de recherche.
+- **À l’oculaire** : vue à l’échelle exacte du champ pour ton instrument, avec les étoiles jusqu’à la magnitude 10,5, des astérismes tracés étoile par étoile, le mode Dobson (orientation de l’image) et un bandeau des directions sous le Telrad.
 - **Carnet d’observation** gardé sur l’appareil, avec, au choix, la commune et le pays de ta position (calcul sur le téléphone, rien n’est envoyé).
 - **Mode rouge** pour préserver la vision nocturne.
 

@@ -224,6 +224,14 @@
      "url": "https://fr.wikipedia.org/wiki/NGC_7008",
      "licence": "CC-BY-SA-4.0",
      "statut": "verifiee"
+    },
+    {
+     "id": "stellarium-meteor-showers",
+     "titre": "Stellarium : essaims de météores (module Meteor Showers)",
+     "url": "https://github.com/Stellarium/stellarium/tree/master/plugins/MeteorShowers",
+     "licence": "GPL-2.0-or-later",
+     "statut": "verifiee",
+     "verification": "En-tête des sources du module et fichier COPYING : GNU GPL version 2 ou ultérieure, compatible avec la GPL v3 de l'application ; valeurs génériques reprises (longitudes solaires, radiant, THZ, vitesse, corps parent) ; origine des valeurs non indiquée dans le fichier (vraisemblablement l'Organisation internationale des météores)."
     }
    ]
   },
@@ -260,6 +268,14 @@
      "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "licence": "CC0-1.0",
      "statut": "verifiee"
+    },
+    {
+     "id": "wikipedia-kemble-s-cascade",
+     "titre": "Wikipédia (en anglais) : Kemble's Cascade",
+     "url": "https://en.wikipedia.org/wiki/Kemble%27s_Cascade",
+     "licence": "CC-BY-SA-4.0",
+     "statut": "verifiee",
+     "verification": "Description seulement (chaîne de plus de 20 étoiles de magnitude 5 à 10 sur environ 3°, vers NGC 1502, HD 24479 près du milieu) ; aucun texte repris ; étoiles relevées dans le catalogue Hipparcos et Tycho-2 de l'application."
     }
    ]
   },

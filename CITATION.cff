@@ -7,8 +7,8 @@ authors:
     given-names: Thibaud
     email: contact.assistantobservation@laposte.net
 license: GPL-3.0-or-later
-version: "1.0.0"          # à mettre à jour à chaque version diffusée
-date-released: "2026-11-25"   # à mettre à jour à chaque version diffusée
+version: "1.0.2"          # à mettre à jour à chaque version diffusée
+date-released: "2026-12-08"   # à mettre à jour à chaque version diffusée
 abstract: >-
   Application web gratuite et libre, utilisable sans réseau, d'aide à l'observation de la Lune, des planètes et du ciel profond au télescope : tableau de la nuit, atlas lunaire avec relief et ombres calculés, objets de Messier et classiques, étoiles doubles, vue à l'oculaire à l'échelle, transits de l'ISS, carnet d'observation. Interface en français.
 keywords:

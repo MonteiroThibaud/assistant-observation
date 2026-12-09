@@ -32,7 +32,7 @@ with sync_playwright() as p:
         pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); d=datetime.datetime.fromisoformat(t.replace('Z','+00:00')); pg.clock.install(time=d); pg.clock.set_fixed_time(d)
         pg.goto('http://localhost:8884/index.html'); pg.wait_for_function("document.querySelectorAll('.tabbar button').length===6",timeout=60000); pg.wait_for_timeout(9000)
         info=pg.evaluate("window.__demInfo()")
-        pg.evaluate("delete document.documentElement.dataset.night"); pg.evaluate("document.querySelector('.tabbar [data-tab=moon]').click()"); pg.wait_for_timeout(2500); pg.click('#mapNow'); pg.wait_for_timeout(1500)
+        pg.evaluate("delete document.documentElement.dataset.night"); pg.evaluate("document.querySelector('.tabbar [data-tab=moon]').click()"); pg.wait_for_timeout(2500); pg.click('#tab-moon .nowall'); pg.wait_for_timeout(1500)
         if reg:
             pg.evaluate("(n)=>window.__go(n)",reg); pg.wait_for_timeout(1500)
             if plan=='x3':

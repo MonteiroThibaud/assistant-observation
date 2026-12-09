@@ -24,7 +24,7 @@ tz=datetime.timezone(datetime.timedelta(hours=1))
 def ouvre(p,heure=(2026,11,15,16,0)):
     b=p.chromium.launch(); c=b.new_context(viewport={'width':411,'height':850},device_scale_factor=2.625,is_mobile=True,has_touch=True,timezone_id='Europe/Paris',locale='fr-FR',geolocation={'latitude':46.0345,'longitude':4.072},permissions=['geolocation'])
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.clock.install(time=datetime.datetime(*heure,tzinfo=tz)); pg.goto('http://localhost:8879/index.html'); pg.wait_for_timeout(8000)
-    pg.evaluate("document.querySelector('.tabbar [data-tab=moon]').click()"); pg.wait_for_timeout(3000); pg.click('#mapNow'); pg.wait_for_timeout(2500); return b,pg,errs
+    pg.evaluate("document.querySelector('.tabbar [data-tab=moon]').click()"); pg.wait_for_timeout(3000); pg.click('#tab-moon .nowall'); pg.wait_for_timeout(2500); return b,pg,errs
 def zoome(pg,nom='Al-Bakri',clics=3):
     pg.evaluate("(n)=>window.__go(n)",nom); pg.wait_for_timeout(2500)
     for _ in range(clics): pg.click('#zoomIn'); pg.wait_for_timeout(600)

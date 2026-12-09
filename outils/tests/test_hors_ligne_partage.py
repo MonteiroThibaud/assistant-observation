@@ -31,9 +31,9 @@ with sync_playwright() as p:
     import time; t0=time.time(); e={}
     while time.time()-t0<240:
         e=info()
-        if e.get('assistant-observation-donnees')==npers and any(re.match(r'assistant-observation-\d+\.\d+-',k) and v==nver+1 for k,v in e.items()): break
+        if e.get('assistant-observation-donnees')==npers and any(re.match(r'assistant-observation-\d+(\.\d+)+-',k) and v==nver+1 for k,v in e.items()): break
         pg.wait_for_timeout(1000)
-    check('installation : cache de version (%d) et stockage commun (%d) complets'%(nver+1,npers),e.get('assistant-observation-donnees')==npers and any(re.match(r'assistant-observation-\d+\.\d+-',k) and v==nver+1 for k,v in e.items()),e)
+    check('installation : cache de version (%d) et stockage commun (%d) complets'%(nver+1,npers),e.get('assistant-observation-donnees')==npers and any(re.match(r'assistant-observation-\d+(\.\d+)+-',k) and v==nver+1 for k,v in e.items()),e)
     pg.reload(); pg.wait_for_timeout(3000); c.set_offline(True)
     pg.reload(); pg.wait_for_timeout(9000)
     check('hors ligne : la page s\'ouvre',pg.title()!='' and pg.evaluate("document.querySelectorAll('.tabbar button').length")==6,pg.title())
@@ -43,7 +43,7 @@ with sync_playwright() as p:
     tuile=next(u for u in man if '/tuiles/t_' in u); dss=next(u for u in man if u.startswith('./img/') and u.endswith('.jpg') and '/tuiles/' not in u)
     for u in (tuile,dss):
         n=pg.evaluate("(u)=>fetch(u).then(r=>r.ok?r.arrayBuffer().then(b=>b.byteLength):-1).catch(()=>-2)",u[2:]); check('hors ligne : %s servi (%d octets)'%(u,man[u]['t']),n==man[u]['t'],(n,man[u]['t']))
-    pg.evaluate("document.querySelector('.tabbar [data-tab=moon]').click()"); pg.wait_for_timeout(4000); pg.click('#mapNow'); pg.wait_for_timeout(2000)
+    pg.evaluate("document.querySelector('.tabbar [data-tab=moon]').click()"); pg.wait_for_timeout(4000); pg.click('#tab-moon .nowall'); pg.wait_for_timeout(2000)
     pg.evaluate("window.__go('Copernic')"); pg.wait_for_timeout(3000)
     for _ in range(3): pg.click('#zoomIn'); pg.wait_for_timeout(700)
     pg.wait_for_timeout(8000)

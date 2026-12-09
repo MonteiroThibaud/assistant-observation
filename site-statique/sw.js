@@ -6,7 +6,8 @@
 //  - un stockage COMMUN à toutes les versions (assistant-observation-donnees) : les fichiers de données (cartes, relief, étoiles, images : dossier img/), marqués « p » dans le
 //    manifeste. Chacun est rangé sous une adresse qui contient son empreinte : une nouvelle version ne télécharge que les fichiers dont l'empreinte a changé, et ne recopie
 //    jamais les gros fichiers (le relief fin pèse 31 Mo). L'ancienne version garde ses fichiers jusqu'à l'activation de la nouvelle : une installation interrompue la laisse intacte.
-// La première installation (ou le passage d'une version sans manifeste) télécharge tout. Une installation interrompue laisse la version précédente en service ; la suivante
+// La première installation (ou le passage d'une version sans manifeste) télécharge tout, une seule fois : chaque fichier est revalidé (cache: 'no-cache') auprès du cache
+// du navigateur, et les fichiers déjà chargés par la page (page, texture, relief, relief fin) reviennent « non modifiés » au lieu d'être retéléchargés (1.0.1). Une installation interrompue laisse la version précédente en service ; la suivante
 // reprend sans retélécharger ce qui est déjà arrivé. Au premier passage depuis une version sans stockage commun (0.90 à 0.94), les petits fichiers de données inchangés sont copiés
 // depuis l'ancien cache et les gros (1,5 Mo et plus : relief fin, carte de base, relief, lieux, étoiles) sont téléchargés une fois.
 const VERSION = '@@VERSION@@', BUILD = '@@BUILD@@';   // remplacés à la construction ; BUILD change dès qu'un fichier change : le navigateur voit un nouveau sw.js et lance la mise à jour
@@ -43,7 +44,7 @@ async function installer() {
   const ouvrier = async () => {
     while (i < aTelecharger.length && !erreur) {
       const [u, f, dest, k] = aTelecharger[i++];
-      try { const r = await fetch(u, {cache: 'reload'}); if (!r.ok) throw new Error(u + ' : ' + r.status); await dest.put(k, r) }
+      try { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error(u + ' : ' + r.status); await dest.put(k, r) }
       catch (x) { if (!f.o) erreur = x }                                                   // les fichiers facultatifs (relief fin, grand catalogue d'étoiles) ne bloquent pas l'installation
     }
   };

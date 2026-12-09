@@ -86,6 +86,146 @@ main{max-width:44rem;margin:0 auto;padding:.9rem 1rem 5.5rem}
 .events{margin:0;padding:0;list-style:none}
 .events li{padding:.35rem 0;border-top:1px solid var(--line);font-size:.93rem}
 .events li b{color:var(--accent);margin-right:.35rem;font-variant-numeric:tabular-nums}
+.calopen,.calback{display:flex;margin:-.4rem 0 .8rem}
+.calback[hidden]{display:none}
+.calside.calreparti{display:flex;flex-direction:column}
+.calside.calreparti>.callegend{flex:1;justify-content:space-between;flex-wrap:nowrap;gap:0}
+.calside.calreparti>.calphases{flex:1;justify-content:space-between}
+.calside.calreparti>.calhint{margin:.6rem 0 0}
+.calside.calreparti>.calaps{margin:.5rem 0 0}
+.calcard.calreparti{display:flex;flex-direction:column;justify-content:space-between}
+.moonph{flex:none;margin-left:auto;white-space:nowrap;min-height:0;padding:.35rem .7rem;font-size:.85rem;line-height:1.2}   /* à droite de « J+ », mêmes caractéristiques que l'ancien « Maintenant » */
+.moonph .phc{display:none}
+.detph{display:flex;justify-content:flex-start;margin:-.2rem 0 .4rem}
+.detph .moonph{margin-left:0}   /* calé à gauche (le bouton de l'onglet Lune, lui, est calé à droite de « J+ ») */
+@media (max-width:400px){.moonph{padding:.3rem .5rem;font-size:.76rem}}
+@media (max-width:359px){.moonph .phl{display:none}.moonph .phc{display:inline}}   /* « ‹ Phases lunaires » de l'onglet Lune n'apparaît qu'en venant du calendrier */
+.calopen{justify-content:flex-end}
+.calopen .chip,.calback .chip{flex:none;min-height:2.3rem}
+.caltabs{display:flex;gap:.3rem;margin:0 0 .8rem}
+.caltabs .chip{flex:1 1 auto;min-width:0;padding:.3rem .3rem;font-size:.8rem;white-space:nowrap}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.calhd{text-align:center;font-size:.8rem;color:var(--muted);font-weight:700}
+.calcell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;width:100%;min-width:0;min-height:3.9rem;margin:0;padding:3px 1px 4px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.calcell.sel{border:2px solid var(--accent)}
+.calnum{font-size:.8rem;font-weight:700;line-height:1.1}
+.calmarks{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:center;min-height:16px}
+.calmarks svg{display:block}
+.calpill{font-size:.6rem;font-weight:700;color:var(--bg);border-radius:6px;padding:0 3px;line-height:1.35;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.caljauge{width:80%;height:4px;margin-top:auto;border-radius:2px;background:var(--sky3)}
+.caljauge i{display:block;height:4px;border-radius:2px;background:var(--accent)}
+.calap{font-size:.6rem;font-weight:700;color:var(--sky0);border:1px solid var(--sky0);border-radius:4px;padding:0 2px;line-height:1.2}
+.callegend{display:flex;flex-wrap:wrap;gap:.35rem .7rem;margin:.7rem 0;font-size:.78rem;color:var(--muted);align-items:center}
+.callegend span{display:flex;gap:.3rem;align-items:center}
+.calhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .8rem}
+.caldim{opacity:.45}
+.efsem{display:flex;flex-direction:column;gap:3px;margin-top:3px}
+.efrow{position:relative}
+.efcase{position:absolute;top:0;width:calc((100% - 18px) / 7);box-sizing:border-box;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:.75rem;font-weight:700;padding:2px 0 0 5px;color:var(--ink)}
+.efcase.vide{background:transparent;border-color:transparent}
+.efbande{position:absolute;height:10px;margin:0;padding:0 6px;min-height:0;border:0;border-radius:5px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.efbande span{font-size:9.5px;line-height:1;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.efbande.fort span{font-weight:700;color:var(--bg)}
+.efbande.fort{height:13px;margin-top:-1.5px;box-shadow:0 0 0 1.2px var(--ink)}   /* essaim fort : bande plus épaisse (13 points au lieu de 10, centrée dans sa voie) et fine bordure claire */
+.efpic{position:absolute;display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--accent);border:1.5px solid var(--bg);box-sizing:border-box;pointer-events:none}
+.efech{display:inline-block;width:1.4rem;height:.5rem;border-radius:.25rem;background:color-mix(in srgb,var(--muted) 35%,transparent)}
+.efech.fort{background:var(--muted);height:.75rem;box-shadow:0 0 0 1.2px var(--ink)}
+.efcarte{display:flex;gap:.6rem;align-items:stretch;width:100%;margin:0 0 .5rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.efcoul{flex:none;width:.5rem;border-radius:.25rem}
+.eftxt{display:flex;flex-direction:column;gap:.15rem;font-size:.86rem;min-width:0}
+.eftit{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.eftit b{font-family:var(--serif);font-size:1rem}
+.eftit span{color:var(--accent);font-size:.82rem;white-space:nowrap}
+.efsub{color:var(--muted);font-size:.8rem}
+.eftitre{margin:.2rem 0 .1rem;font-size:1.4rem}
+.efid{font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--muted);white-space:nowrap}
+.efpicc{margin:.4rem 0 .7rem;padding:.6rem .75rem;border:1px solid var(--accent);border-radius:12px;background:var(--surface);font-size:.9rem}
+.efkvs{padding:.2rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.efkv{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.38rem 0;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.efkv:first-child{border-top:0}
+.efkv b{color:var(--ink);font-size:.86rem;font-weight:700;text-align:right}
+.efvue{display:block;width:100%;height:auto;font-family:var(--sans)}
+.efsol{fill:#05070f}
+[data-night="red"] .efsol{fill:#0a0202}
+.efbars{display:flex;gap:3px;align-items:flex-end;max-width:520px}   /* écart fixe et faible entre les barres ; largeur limitée sur grand écran */
+.efbar{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.efbar div{height:88px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.efbar i{display:block;width:100%;border-radius:3px 3px 0 0}
+.efbar span{font-size:.68rem;color:var(--muted)}
+[data-night="red"] .efbande{background:color-mix(in srgb,var(--accent) 45%,transparent)!important}
+[data-night="red"] .efbande.fort{background:var(--accent)!important}
+[data-night="red"] .efcoul{background:var(--accent)!important}
+.callune{min-height:4.1rem;gap:0;padding-top:2px;padding-bottom:3px}
+.calnumg{align-self:flex-start;padding-left:4px;font-size:.72rem;color:var(--muted)}
+.calphase svg{display:block;border-radius:50%;box-shadow:0 0 0 2px var(--accent)}
+.callune svg{display:block}
+.calill{font-size:.66rem;color:var(--muted);line-height:1;margin-top:5px}   /* sous le disque, sans toucher le cercle doré des phases principales */
+.calphases{display:flex;gap:.25rem;margin:.3rem 0 .6rem;padding:.6rem .3rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.calphases div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.15}
+.calphases b{color:var(--ink);font-size:.8rem}
+.calaps{display:flex;gap:.5rem;margin-bottom:.5rem}
+.calaps div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.78rem;color:var(--muted)}
+.calaps b{color:var(--ink);font-size:.86rem}
+.callcsvg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.callc{cursor:pointer}
+.calsw{display:inline-block;flex:none;width:.75rem;height:.75rem;border-radius:3px;border:1px solid var(--line)}
+.calcard{margin-top:.4rem;padding:.7rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.calcard .evtitle{margin-top:0}
+.calrow{display:grid;grid-template-columns:auto minmax(0,1fr) 3.9rem 3.9rem;gap:.45rem;align-items:center;padding:.35rem 0;border-top:1px solid var(--line);font-size:.86rem}
+.calrow.calth{border-top:0;padding:0 0 .2rem;font-size:.75rem;color:var(--muted)}
+.callab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:370px){.callab{white-space:normal;overflow:visible;line-height:1.2}.calrow{grid-template-columns:auto minmax(0,1fr) 3.3rem 3.3rem}}
+.calt{text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}
+.calt small{display:block;font-size:.7rem;color:var(--muted)}
+.calnoir{display:flex;gap:.5rem;align-items:flex-start;margin:.6rem 0 0;padding:.5rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--sky4);font-size:.86rem}
+#sky[hidden],#cal[hidden]{display:none!important}   /* la mise en page large donne à #sky un display propre */
+.efvue{max-width:560px;margin:0 auto}
+.callcsvg{max-width:760px;margin:0 auto}
+#calTitle{margin:0 0 .2rem}
+/* Tablette et grand écran (1000 points et plus) : colonnes côte à côte ; sinon les blocs se suivent */
+@media (min-width:1500px){ .efcols{grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr) minmax(280px,.9fr);grid-template-areas:"m d h"} }
+@media (min-width:1000px){
+  .calcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.2rem;align-items:start}
+  .calside .callegend{flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:0}
+  .calside .calphases{flex-direction:column;gap:.1rem;padding:.4rem .9rem;margin-top:0}
+  .calside .calphases div{flex-direction:row;justify-content:flex-start;align-items:center;gap:.6rem;text-align:left;padding:.25rem 0;border-top:1px solid var(--line)}
+  .calside .calphases div:first-child{border-top:0}
+  .calside .calphases div>*{line-height:1;display:block}   /* centres alignés dans la ligne */
+  .calside .calphases div>b{position:relative;top:.8px}   /* correction optique du gras (centre du texte 0,9 point trop haut) */
+  .calside .calaps{flex-direction:column;gap:.4rem}
+  .calside .calaps div{flex-direction:row;align-items:baseline;gap:.6rem}
+  .lcwrap{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);grid-template-areas:"t g" "l g" "h g";gap:.5rem 1.4rem;align-items:start}
+  .lcwrap #calLCnuit{grid-area:t}.lcwrap .lcg{grid-area:g}.lcwrap .callegend{grid-area:l;margin:.2rem 0}.lcwrap .lch{grid-area:h}
+  .lcwrap .callcsvg{max-width:min(100%, calc(62vh * 346 / 252))}   /* le graphique tient dans la hauteur de l'écran (rapport largeur/hauteur gardé : le glissement du doigt reste juste) */
+  .efcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-areas:"m d" "m h";gap:.4rem 1.4rem;align-items:start}
+  .efc1{grid-area:m}.efc2{grid-area:d}.efc3{grid-area:h}
+  .efcols .efvue{max-width:none}
+  .efc1 .evtitle,.efc3 .evtitle{margin-top:0}
+  .efcols .eftitre{margin-top:0}
+  .calcols.efcal{grid-template-columns:minmax(0,1fr) 380px}   /* étoiles filantes : grille un peu plus étroite, « À ne pas manquer » plus large */
+}
+.nowall{flex:none;display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.75rem;padding:.3rem .6rem;font-size:.85rem;white-space:nowrap}
+.nowall .nowico{display:none}
+.nowall[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+@media (max-width:359px){.nowall{width:2.75rem;padding:0}.nowall .nowtxt{display:none}.nowall .nowico{display:block}}
+.placerow{display:flex;align-items:center;gap:.6rem;margin:0 0 .8rem}
+.placerow .chip{flex:none;min-height:2.3rem}
+#tab-sys .placerow .sub{flex:1;min-width:0;margin:0;text-align:right;color:var(--muted);font-size:.95rem}   /* lieu : même style partout, calé à droite */
+#sky>.placerow{grid-column:1/-1}
+
+.evico{display:inline-block;margin-right:.3rem;vertical-align:-3px}
+.evico svg{display:block}
+.efcase.sel{border:2px solid var(--accent)}
+.callcsvg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.calnoir .calsw{margin-top:4px}   /* centrée sur la première ligne du texte */   /* même correction optique que le titre de la nuit */
+/* Lever-coucher : tableau de la nuit resserré (titre sur la ligne de « début » et « fin ») */
+#calLCnuit .calrow{padding:.2rem 0}
+#calLCnuit .calrow.calth{padding:0 0 .15rem;align-items:end}
+#calLCnuit .lchead .lctitre{grid-column:1/3;margin:0;line-height:1.15;align-self:end;color:var(--ink)}   /* le titre garde la couleur du texte, pas celle grisée de l'en-tête */
+#calLCnuit .calth.lclune{margin-top:.3rem}
+#calLCnuit .calnoir{margin-top:.4rem;padding:.4rem .6rem}
+[data-night="red"] .calpill{background:var(--accent)!important}
+[data-night="red"] .calap{color:var(--accent);border-color:var(--accent)}
 .cardbtns{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
 .logbtn{min-height:2.3rem;padding:.2rem .8rem;font-size:.9rem}
 #featLogBox{flex:none;align-self:center;display:flex}
@@ -203,6 +343,7 @@ main{max-width:44rem;margin:0 auto;padding:.9rem 1rem 5.5rem}
 .subfilter .chips button{padding:.15rem .32rem}
 #deepSubAmas .chips button[data-sf="all"]{padding:.3rem .8rem}   /* « Tous » des amas : mêmes dimensions que le « Tous » du filtre général (rectangle arrondi, pas une pastille ronde) */   /* boutons un peu moins larges, police inchangée : l'intitulé et les trois choix tiennent sur une ligne, même avec un texte système agrandi */
 #deepConsBox{align-items:center}#deepConsBox .eyehint{min-height:0}
+#issMinWarn{color:var(--accent);font-weight:600}   /* avertissement de la hauteur minimale des transits (sous 2°) : en doré, comme les autres alertes */
 .subfilter .dd-pill{flex:0 1 auto;min-width:0}.subfilter[hidden]{display:none}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:5.2rem;max-width:min(92vw,26rem);padding:.6rem .9rem;background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:.7rem;font-size:.9rem;z-index:50;box-shadow:0 .3rem 1rem rgba(0,0,0,.4)}
 .toast[hidden]{display:none}
@@ -412,7 +553,7 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
 .bwarn{color:#ff9a8a}
 .objact{display:flex;flex-direction:column;gap:.45rem;align-items:stretch;flex:none}   /* la colonne a la largeur de « Maintenant » (comme dans l'onglet Ciel profond) ; le bouton du carnet prend la même largeur : son texte est court */
 .objact .nowbtn,.objact .logbtn,#mapNow{white-space:nowrap;min-height:0;padding:.35rem .7rem;font-size:.85rem;line-height:1.2}   /* mêmes caractéristiques que le bouton « Maintenant » de l'onglet Ciel profond (.finderbox .findhead .nowbtn) : À l'oculaire (Maintenant et carnet) et Lune (Maintenant) */
-.objact .logbtn{width:0;min-width:100%;overflow:hidden}
+.objact .logbtn{white-space:nowrap}   /* seul bouton de la colonne (le « Maintenant » est dans la barre de date) */
 @media (max-width:400px){.objact .nowbtn,.objact .logbtn,#mapNow{padding:.3rem .5rem;font-size:.76rem}}
 @media (max-width:340px){.objact .nowbtn,.objact .logbtn,#mapNow{padding:.25rem .4rem;font-size:.68rem}}
 #eyeLog{display:contents}
@@ -560,12 +701,12 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
   #sky>.legend{grid-column:1;grid-row:5}
   #sky>#sunmoon{grid-column:2;grid-row:3;margin-top:0}
   #sky>#nightInfo{grid-column:2;grid-row:4}
-  #tab-det article.planet:has(#moonLists):not([hidden]){display:grid;grid-template-columns:minmax(0,40rem) minmax(0,60rem);justify-content:start;column-gap:2.5rem;align-items:start}
+  #tab-det article.planet:has(#moonLists):not([hidden]){display:grid;grid-template-columns:minmax(0,34rem) minmax(0,38rem);grid-template-rows:repeat(12,auto) 1fr;justify-content:start;column-gap:2.5rem;align-items:start}   /* colonne de gauche calée en haut : la dernière rangée prend la place restante */
   #tab-det article.planet:has(#moonLists)>*{grid-column:1}
-  #tab-det article.planet:has(#moonLists)>#moonLists{grid-column:2;grid-row:1/span 7}
-  #tab-det article.planet:not(:has(#moonLists)):not([hidden]){display:grid;grid-template-columns:minmax(0,34rem) minmax(0,38rem);justify-content:start;column-gap:2.5rem;align-items:start}
+  #tab-det article.planet:has(#moonLists)>#moonLists{grid-column:2;grid-row:1/span 13}
+  #tab-det article.planet:not(:has(#moonLists)):not([hidden]){display:grid;grid-template-columns:minmax(0,34rem) minmax(0,38rem);grid-template-rows:repeat(12,auto) 1fr;justify-content:start;column-gap:2.5rem;align-items:start}
   #tab-det article.planet:not(:has(#moonLists))>*{grid-column:1}
-  #tab-det article.planet:not(:has(#moonLists))>.finderbox{grid-column:2;grid-row:1/span 8}
+  #tab-det article.planet:not(:has(#moonLists))>.finderbox{grid-column:2;grid-row:1/span 13}
   #deepList{columns:2;column-gap:2.5rem}
   #deepList>.dso{break-inside:avoid}
   #deepList>.deepsub,#deepList>.deeplists{column-span:all}
@@ -616,7 +757,7 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
 
 /* Alignements verticaux mesurés sur l'encre des lettres (captures agrandies 4 fois) : icônes de la barre d'onglets à la même hauteur, flèches, titres, textes et boutons d'une même ligne sur le même axe */
 .tabbar button{justify-content:flex-start;padding-top:.5rem}
-#tab-sys .nightbar .arrow{position:relative;top:-1.7px}
+#tab-sys .nightbar .arrow,#tab-sys .nightbar .nowall{position:relative;top:-1.7px}
 .rise{align-items:baseline}
 .rise .t{top:0}
 .phead .rise{position:relative;top:-2.1px}
@@ -827,6 +968,10 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
       <p class="eyehint">Coche la position GPS et les lieux dont tu veux voir les transits (le lieu utilisé est toujours calculé). Les lieux se saisissent et se mémorisent dans <span class="eyelink" data-go="loc">Date et lieu ›</span> Pour changer l'ordre des lieux, fais glisser un lieu par sa poignée ≡, ou touche ⋯ pour le monter, le descendre, le placer en premier ou en dernier ; l'ordre est aussi celui de <span class="eyelink" data-go="loc">« Date et lieu » ›</span>.</p>
       <p id="issOrgMsg" class="eyehint" role="status"></p>
       <ul id="issSitesList" class="sitelist"></ul>
+      <h3 class="subset" id="issMinTitle">Hauteur minimale de l’astre</h3>
+      <p class="eyehint">Un transit n’est retenu que si la Lune ou le Soleil est au moins à cette hauteur au-dessus de l’horizon, pour tes lieux comme pour la zone (5° par défaut). Sous 2°, il y a des risques d’erreur de calcul : un transit très près de l’horizon peut être manqué ou mal placé, surtout sur une zone, et la réfraction n’est pas prise en compte.</p>
+      <label class="sitefld">Hauteur minimale (°) <input id="issMinAlt" type="text" inputmode="decimal" autocomplete="off" maxlength="4" data-min="0" data-max="45" placeholder="5"></label>
+      <p id="issMinWarn" class="eyehint issalert" role="status" hidden>Attention : sous 2°, risques d’erreur de calcul (transits manqués ou mal placés, surtout sur une zone).</p>
       <h3 class="subset" id="issZoneTitle">Transits sur une zone</h3>
       <p class="eyehint">Cherche tous les passages de l'ISS devant la Lune ou le Soleil dont le couloir de transit traverse une zone (un cercle autour d'un centre), sur une période donnée. Le calcul se fait sur ton téléphone, avec l'altitude du centre ; les résultats s'affichent dans l'onglet « Système solaire », avec une carte. Au-delà de quelques jours après l'époque du TLE, les heures et les couloirs sont indicatifs.</p>
       <label class="sitefld">Centre de la zone <select id="iszCenter"></select></label>
@@ -879,13 +1024,28 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
     <div class="nightbar">
       <button id="prev2" class="ghost arrow" aria-label="Nuit précédente">‹</button>
       <h2 id="nightTitle">Cette nuit</h2>
-      <button id="next2" class="ghost arrow" aria-label="Nuit suivante">›</button>
+      <button id="next2" class="ghost arrow" aria-label="Nuit suivante">›</button><button class="ghost nowall" aria-label="Maintenant : nuit en cours et heure actuelle dans tous les onglets" aria-pressed="false"><svg class="nowico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="nowtxt">Maintenant</span></button>
     </div>
-    <p class="sub" id="skyPlace"></p>
+    <div class="placerow"><button id="calOpen" class="ghost chip">Vue mois</button><p class="sub" id="skyPlace"></p></div>
     <div class="chart" id="chart"></div>
     <p class="legend expl"><b></b>observable &nbsp; <b class="dim"></b>levée mais en plein jour ou trop basse<br>Trait gris : l'heure actuelle ; noms dorés : observables en ce moment. Touche une ligne pour voir les détails de l'objet.</p>
     <p id="sunmoon"></p>
     <div id="nightInfo"></div>
+  </section>
+  <section id="cal" hidden>
+    <div class="nightbar">
+      <button id="calPrev" class="ghost arrow" aria-label="Mois précédent">‹</button>
+      <h2 id="calTitle"></h2>
+      <button id="calNext" class="ghost arrow" aria-label="Mois suivant">›</button><button class="ghost nowall" aria-label="Maintenant : nuit en cours et heure actuelle dans tous les onglets" aria-pressed="false"><svg class="nowico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="nowtxt">Maintenant</span></button>
+    </div>
+    <div class="placerow"><button id="calBack" class="ghost chip">‹ Nuit</button><p class="sub" id="calPlace"></p></div>
+    <div class="caltabs" aria-label="Calendrier du mois">
+      <button class="ghost chip" data-cal="mois" aria-pressed="true">Mois</button>
+      <button class="ghost chip" data-cal="lc" aria-pressed="false">Lever-coucher</button>
+      <button class="ghost chip" data-cal="lune" aria-pressed="false">Phases lunaires</button>
+      <button class="ghost chip" data-cal="ef" aria-pressed="false">Étoiles filantes</button>
+    </div>
+    <div id="calBody"></div>
   </section>
   <p class="poweredby"><a href="https://www.netlify.com" target="_blank" rel="noopener">This site is powered by Netlify</a></p>
   </div>
@@ -896,9 +1056,9 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
     <div class="nightbar">
       <button id="prev3" class="ghost arrow" aria-label="Jour précédent">‹</button>
       <p id="eyeDate" class="eyedate"></p>
-      <button id="next3" class="ghost arrow" aria-label="Jour suivant">›</button>
+      <button id="next3" class="ghost arrow" aria-label="Jour suivant">›</button><button class="ghost nowall" aria-label="Maintenant : nuit en cours et heure actuelle dans tous les onglets" aria-pressed="false"><svg class="nowico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="nowtxt">Maintenant</span></button>
     </div>
-    <div class="objrow"><div class="objname"><h3 id="eyeObj" class="eyeobj"></h3><button id="eyePoi" class="ghost poibtn" aria-pressed="true" hidden>Repères</button></div><div class="objact"><button id="eyeNow" class="ghost nowbtn" aria-pressed="false">Maintenant</button><span id="eyeLog"></span></div></div>
+    <div class="objrow"><div class="objname"><h3 id="eyeObj" class="eyeobj"></h3><button id="eyePoi" class="ghost poibtn" aria-pressed="true" hidden>Repères</button></div><div class="objact"><span id="eyeLog"></span></div></div>
     <p id="eyeAltaz" class="altaz"></p>
     <div class="epchips" id="epChips" aria-label="Oculaire ou Telrad"></div>
     <div class="eyeview"><svg id="eyeSvg" viewBox="0 0 300 300" role="img" aria-label="Vue simulée dans l'oculaire"></svg></div>
@@ -930,14 +1090,14 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
   <div class="nightbar">
     <button id="prev4" class="ghost arrow" aria-label="Jour précédent">‹</button>
     <p id="moonDate" class="eyedate"></p>
-    <button id="next4" class="ghost arrow" aria-label="Jour suivant">›</button>
+    <button id="next4" class="ghost arrow" aria-label="Jour suivant">›</button><button class="ghost nowall" aria-label="Maintenant : nuit en cours et heure actuelle dans tous les onglets" aria-pressed="false"><svg class="nowico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="nowtxt">Maintenant</span></button>
   </div>
   <div class="nightbar timebar">
     <button id="tPrev" class="ghost arrow" aria-label="Une demi-heure plus tôt">‹</button>
     <div class="timemid"><input id="moonTime" type="range" min="0" max="192" step="1" aria-label="Heure de la carte"></div>
     <button id="tNext" class="ghost arrow" aria-label="Une demi-heure plus tard">›</button>
   </div>
-  <div class="timerow"><p id="moonTimeLbl" class="timelbl" aria-live="polite"></p><p id="moonDayLbl" class="daylbl" aria-live="polite"></p><button id="mapNow" class="ghost nowbtn" aria-pressed="false">Maintenant</button></div>
+  <div class="timerow"><p id="moonTimeLbl" class="timelbl" aria-live="polite"></p><p id="moonDayLbl" class="daylbl" aria-live="polite"></p><button id="moonCalBtn" class="ghost moonph" aria-label="Phases lunaires du mois (vue mois)"><span class="phl">Phases lunaires</span><span class="phc">Phases</span></button></div>
   <div class="mapbox" id="mapBox"><canvas id="mapCanvas" aria-label="Carte de la Lune telle qu'on la voit ce jour-là"></canvas><canvas id="mapHi" aria-hidden="true"></canvas><div id="mapLabels"></div><div id="featCard" class="featcard" hidden role="dialog" aria-live="polite"><div class="feathead"><h3 id="featName"></h3><span id="featLogBox"></span><button id="featClose" class="ghost" aria-label="Fermer">×</button></div><p id="featText"></p><div id="featData" class="featdata"></div><p id="featMeta" class="featmeta"></p></div></div>
   <div class="mapctl">
     <button id="zoomOut" class="ghost" aria-label="Dézoomer">−</button>
@@ -954,13 +1114,13 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
   <div class="nightbar">
     <button id="prev5" class="ghost arrow" aria-label="Nuit précédente">‹</button>
     <p id="deepDate" class="eyedate"></p>
-    <button id="next5" class="ghost arrow" aria-label="Nuit suivante">›</button>
+    <button id="next5" class="ghost arrow" aria-label="Nuit suivante">›</button><button class="ghost nowall" aria-label="Maintenant : nuit en cours et heure actuelle dans tous les onglets" aria-pressed="false"><svg class="nowico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="nowtxt">Maintenant</span></button>
   </div>
   <p id="deepInfo" class="eyehint"></p>
   <div class="chips" id="deepFilter">
     <button class="ghost chip" data-f="all">Tous</button><button class="ghost chip" data-f="gal">Galaxies</button><button class="ghost chip" data-f="amas">Amas</button><button class="ghost chip" data-f="neb">Nébuleuses</button><button class="ghost chip" data-f="dbl">Doubles</button><button class="ghost chip" data-f="com">Comètes</button><button class="ghost chip" data-f="ast">Petites planètes</button>
   </div>
-  <div class="subfilter" id="deepSubAmas" hidden><span class="eyehint">Amas</span><div class="chips" role="group" aria-label="Type d'amas"><button class="ghost chip" data-sf="all" aria-label="Tous les amas">Tous</button><button class="ghost chip" data-sf="open" aria-label="Amas ouverts et groupes">Ouvert/Groupe</button><button class="ghost chip" data-sf="glob" aria-label="Amas globulaires">Globulaire</button></div></div>
+  <div class="subfilter" id="deepSubAmas" hidden><span class="eyehint">Amas</span><div class="chips" role="group" aria-label="Type d'amas"><button class="ghost chip" data-sf="all" aria-label="Tous les amas">Tous</button><button class="ghost chip" data-sf="open" aria-label="Amas ouverts">Ouvert</button><button class="ghost chip" data-sf="glob" aria-label="Amas globulaires">Globulaire</button><button class="ghost chip" data-sf="astr" aria-label="Astérismes">Astérisme</button></div></div>
   <div class="subfilter" id="deepSubNeb" hidden><span class="eyehint">Nébuleuses</span><div class="chips" role="group" aria-label="Type de nébuleuses"><button class="ghost chip" data-sf="all" aria-label="Toutes les nébuleuses">Toutes</button><button class="ghost chip" data-sf="pn" aria-label="Nébuleuses planétaires">Planétaire</button><button class="ghost chip" data-sf="dif" aria-label="Nébuleuses diffuses et rémanents">Diffuse/Rémanent</button></div></div>
   <div class="subfilter" id="deepConsBox"><label class="eyehint" for="deepCons">Constellations</label><select id="deepCons" aria-label="Constellations" data-dd-default="all" data-dd-sep="1"></select></div>
   <div class="chips" id="deepSort" aria-label="Ordre de la liste">
@@ -973,7 +1133,7 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
   <div class="nightbar">
     <button id="prev6" class="ghost arrow" aria-label="Nuit précédente">‹</button>
     <p id="detDate" class="eyedate"></p>
-    <button id="next6" class="ghost arrow" aria-label="Nuit suivante">›</button>
+    <button id="next6" class="ghost arrow" aria-label="Nuit suivante">›</button><button class="ghost nowall" aria-label="Maintenant : nuit en cours et heure actuelle dans tous les onglets" aria-pressed="false"><svg class="nowico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="nowtxt">Maintenant</span></button>
   </div>
   <section id="list" aria-label="Détail par objet"></section>
   </div>
@@ -991,6 +1151,10 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--muted)}
 /* Version installée (page ouverte hors du site de publication) : relief fin, ombres échantillonnées deux fois plus serré et mise à jour directe depuis le MPC.
    La version en ligne n'a accès ni au fichier du relief fin ni au site du MPC : les deux options y restent visibles, avec une explication. */
 window.ONLINE_PREVIEW=/claude|anthropic/.test(location.hostname);
+/* Première installation (aucun service worker en service) : le relief fin (31 Mo) n'est pas téléchargé par la page, mais lu dans le stockage du service worker
+   quand celui-ci a fini de tout installer et prend la main ; sans service worker au bout de 5 minutes, la page le télécharge elle-même (1.0.1 : un seul téléchargement). */
+window.__swPret=('serviceWorker' in navigator&&location.protocol==='https:'&&!window.ONLINE_PREVIEW&&!navigator.serviceWorker.controller)
+  ?new Promise(res=>{ navigator.serviceWorker.addEventListener('controllerchange',()=>res(true),{once:true}); setTimeout(()=>res(false),300000) }):null;
 if(!window.ONLINE_PREVIEW){
   window.RELIEF_SUB=2; window.RELIEF_FINE_URL='img/relief-fin.bin.gz'; window.FIELD_URL='img/etoiles.bin.gz'; window.ISS_LIVE='https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE';
   window.SB_LIVE={com:'https://minorplanetcenter.net/iau/Ephemerides/Comets/Soft00Cmt.txt',ast:[0,-1].map(d=>'https://minorplanetcenter.net/iau/Ephemerides/Bright/'+(new Date().getFullYear()+d)+'/Soft00Bright.txt')};   /* l'année courante, sinon la précédente */
@@ -1294,16 +1458,28 @@ if(!window.ONLINE_PREVIEW){
     return false;
   }
 
-  // Nuit en cours : avant midi, on observe encore la nuit qui a commencé la veille au soir
-  const nightIso=()=>{const d=new Date(); if(d.getHours()<12) d.setDate(d.getDate()-1); return iso(d)};
+  // Nuit en cours (règle générale de l'application) : une nuit datée J va du lever du Soleil du jour J au lever du Soleil du jour J+1 ;
+  // avant le lever du Soleil, on est donc encore dans la nuit de la veille. Sans lever ce jour-là (jour ou nuit polaire) : bascule à 6 h.
+  let _leverJour={k:null,t:null};
+  const nightIso=()=>{
+    const d=new Date(); let avant=d.getHours()<6;
+    try{
+      const A=Astronomy, k=d.toDateString()+'|'+pos.lat.toFixed(3)+'|'+pos.lon.toFixed(3);
+      if(_leverJour.k!==k){ const r=A.SearchRiseSet('Sun',new A.Observer(pos.lat,pos.lon,0),+1,new Date(d.getFullYear(),d.getMonth(),d.getDate()),1); _leverJour={k,t:r?r.date:null} }
+      if(_leverJour.t) avant=d<_leverJour.t;
+    }catch(e){}
+    if(avant) d.setDate(d.getDate()-1); return iso(d);
+  };
   $('date').value=nightIso();
   // Date de la nuit, écrite de la même façon partout : « 16–17 octobre 2026 » (« 31 oct.–1er nov. 2026 », « 31 déc. 2026–1er janv. 2027 » aux changements de mois et d'année)
   function nightLabel(day){
     // Jour abrégé du soir seulement, tout sur une ligne : « lun. 19–20 octobre 2026 », « sam. 31 oct.–1er nov. 2026 », « jeu. 31 déc.–1er janv. 2027 »
     const d2=new Date(day); d2.setDate(d2.getDate()+1);
     const dn=d=>d.getDate()===1?'1er':String(d.getDate()), wd=day.toLocaleDateString('fr-FR',{weekday:'short'}), mo=d=>d.toLocaleDateString('fr-FR',{month:'long'}), ab=d=>d.toLocaleDateString('fr-FR',{month:'short'});
-    return day.getMonth()===d2.getMonth() ? wd+' '+dn(day)+'–'+dn(d2)+' '+mo(d2)+' '+d2.getFullYear()
-      : wd+' '+dn(day)+' '+ab(day)+'–'+dn(d2)+' '+ab(d2)+' '+d2.getFullYear();
+    // forme compacte (place du bouton « Maintenant ») : mois abrégé, année seulement si ce n'est pas l'année en cours
+    const an=d2.getFullYear()!==new Date().getFullYear()||day.getFullYear()!==d2.getFullYear()?' '+d2.getFullYear():'';
+    return day.getMonth()===d2.getMonth() ? wd+' '+dn(day)+'–'+dn(d2)+' '+ab(d2)+an
+      : wd+' '+dn(day)+' '+ab(day)+'–'+dn(d2)+' '+ab(d2)+an;
   }
   function selDate(){
     const v=$('date').value;
@@ -1510,6 +1686,47 @@ if(!window.ONLINE_PREVIEW){
   const SKY_CONS=@@DATA:SKY_CONS@@;
   // ---------- Plan de recherche : la constellation de la planète, comme à l'œil nu (nord en haut, est à gauche) ----------
   // Étoiles jusqu'à la magnitude 6, lignes et limites des constellations : d3-celestial (O. Frohn, licence BSD), J2000
+  // ---------- Bandeau d'azimut (1.0.1) : direction de l'horizon sous une vue orientée zénith en haut (carte « Pour trouver l'objet », Telrad) ----------
+  // xOf(az) : abscisse dans le dessin d'un point de l'horizon visé à l'azimut az (ou null s'il est hors de la vue) ; W : largeur du dessin ; y0 : haut du bandeau ;
+  // objX, objAz : position et azimut de l'objet (repère doré et étiquette). Graduations adaptées à l'échelle ; points cardinaux avec leurs degrés.
+  const AZB=34;
+  // Points (azimut, x) de part et d'autre de la direction centrale, tant qu'ils restent dans le cadre et défilent dans le même sens (une projection large peut replier le cercle)
+  function azXs(xOf,W,azC){
+    const x0=xOf(azC), xs=x0==null?[]:[[azC,x0]];
+    if(x0!=null) [1,-1].forEach(sg=>{ let px=x0, dir=0; for(let k=1;k<=200;k++){ const a=azC+sg*k, x=xOf(a); if(x==null||x<-40||x>W+40) break; const dd=Math.sign(x-px); if(dir&&dd&&dd!==dir) break; if(dd) dir=dd; px=x; xs.push([a,x]) } });
+    return xs.sort((p,q)=>p[0]-q[0]);
+  }
+  // Hauteur de lecture des directions : celle de l'objet (60° au plus), abaissée de 5° en 5° jusqu'à ce que le bandeau couvre toute la largeur
+  // (près du zénith, le cercle de même hauteur se replie et ne remplit qu'une partie de la carte). xOfH(h,az) → x, ou null.
+  function azLecture(xOfH,h0,W,azC){
+    for(let h=Math.min(h0,60);h>=-10;h-=5){ const xOf=a=>xOfH(h,a), xs=azXs(xOf,W,azC); if(xs.length>1&&Math.min(...xs.map(p=>p[1]))<=2&&Math.max(...xs.map(p=>p[1]))>=W-2) return xOf }
+    return a=>xOfH(Math.min(h0,60),a);
+  }
+  function azBand(xOf,W,y0,azC,objX,objAz,quand){
+    const xs=azXs(xOf,W,azC);
+    let g='<g class="azband"><rect x="0" y="'+y0+'" width="'+W+'" height="'+(AZB-6)+'" rx="8" fill="var(--sky3)" stroke="var(--line)"/>';
+    if(xs.length<2) return g+'</g>';
+    let ppd=0; for(let i=1;i<xs.length;i++) ppd=Math.max(ppd,Math.abs(xs[i][1]-xs[i-1][1])/(xs[i][0]-xs[i-1][0]));
+    const lab=[5,10,15,30,45].find(v=>v*ppd>=40)||45, minor=[1,2,5,10,15].find(v=>v*ppd>=6&&lab%v===0)||lab;
+    const n360=a=>((Math.round(a)%360)+360)%360, card=['N','NE','E','SE','S','SO','O','NO'], DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+    const n=((objAz%360)+360)%360, txt=DIRS[Math.round(n/22.5)%16]+' '+Math.round(n)%360+'°'+(quand?' à '+quand:''), lw=Math.round(txt.length*5.9+14), hw=lw/2;
+    const ox=objX!=null&&objX>=0&&objX<=W?objX:null, tx=Math.min(W-hw-2,Math.max(hw+2,ox!=null?ox:W/2)), ty=y0+18.5;
+    const xAt=a=>{ for(let i=1;i<xs.length;i++){ const [a0,x0]=xs[i-1],[a1,x1]=xs[i]; if(a>=a0&&a<=a1) return x0+(x1-x0)*(a-a0)/(a1-a0) } return null };
+    const cardX=[]; for(let a=Math.ceil(xs[0][0]/45)*45;a<=xs[xs.length-1][0];a+=45){ const x=xAt(a); if(x!=null) cardX.push(x) }   // les degrés trop près d'un point cardinal ne sont pas écrits
+    let lastX=null;
+    for(let a=Math.ceil(xs[0][0]/minor)*minor;a<=xs[xs.length-1][0];a+=minor){
+      const x=xAt(a); if(x==null||x<1||x>W-1) continue; const n=n360(a), c=n%45===0, big=n%lab===0;
+      if(!c&&!big&&lastX!=null&&Math.abs(x-lastX)<4) continue; lastX=x;
+      g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+y0+'" y2="'+(y0+(c?9:big?7:4))+'" stroke="'+(c?'var(--ink)':'var(--muted)')+'" stroke-width="'+(c?1.3:.8)+'"/>';
+      if((c||(big&&cardX.every(q=>Math.abs(q-x)>34)))&&Math.abs(x-tx)>hw+14&&x>14&&x<W-14) g+='<text x="'+x.toFixed(1)+'" y="'+ty+'" text-anchor="middle" font-size="'+(c?10.5:9)+'" font-weight="'+(c?700:400)+'" fill="'+(c?'var(--ink)':'var(--muted)')+'">'+(c?card[n/45]+' ':'')+n+'°</text>';
+    }
+    if(ox!=null) g+='<path d="M'+(ox-5).toFixed(1)+' '+y0+' L'+(ox+5).toFixed(1)+' '+y0+' L'+ox.toFixed(1)+' '+(y0+7)+' Z" fill="var(--accent)"/>';
+    g+='<rect x="'+(tx-hw).toFixed(1)+'" y="'+(ty-10.5)+'" width="'+lw+'" height="14" rx="7" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-opacity=".55" stroke-width=".8"/><text x="'+tx.toFixed(1)+'" y="'+ty+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">'+txt+'</text>';
+    return g+'</g>';
+  }
+  // Repère horizontal du lieu : vecteur équatorial J2000 (unitaire) d'un point visé à la hauteur alt et à l'azimut az, et inverse
+  function horVec(A,obs,t,alt,az){ const v=A.RotateVector(A.Rotation_HOR_EQJ(t,obs),A.VectorFromHorizon(new A.Spherical(alt,az,1),t,'normal')), l=Math.hypot(v.x,v.y,v.z); return [v.x/l,v.y/l,v.z/l] }
+  function vecHor(A,obs,t,w){ const h=A.HorizonFromVector(A.RotateVector(A.Rotation_EQJ_HOR(t,obs),new A.Vector(w[0],w[1],w[2],A.MakeTime(t))),'normal'); return {alt:h.lat,az:h.lon} }
   function finderChart(key,name,ra,dec,abbr,trk,vw,eye,logH,above){
     const ck=key==='sb'?'dso':key;   // comètes et petites planètes : le même repère que Messier et les objets classiques
     const C=SKY_CONS[abbr]; if(!C) return '';
@@ -1550,7 +1767,8 @@ if(!window.ONLINE_PREVIEW){
       }
       return d+(close&&d?'Z':'');
     };
-    let svg='<svg class="finder" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Plan de la constellation '+C.n+' avec la position de '+name+'">'
+    const avecAz=!!(vw&&vw.A&&vw.az);
+    let svg='<svg class="finder" viewBox="0 0 '+W+' '+(avecAz?H+AZB:H)+'" role="img" aria-label="Plan de la constellation '+C.n+' avec la position de '+name+'">'
       +'<rect width="'+W+'" height="'+H+'" rx="10" fill="var(--sky4)"/>';
     // Écliptique : la route des planètes
     let ec='', pen=false;
@@ -1604,7 +1822,13 @@ if(!window.ONLINE_PREVIEW){
         return '<path d="M'+cx0+' '+cy0+'l'+f1(N[0]*L)+' '+f1(N[1]*L)+'M'+cx0+' '+cy0+'l'+f1(E[0]*L)+' '+f1(E[1]*L)+'" stroke="var(--muted)" stroke-width="1.2"/>'
           +'<text x="'+f1(cx0+N[0]*(L+7))+'" y="'+f1(cy0+N[1]*(L+7)+3)+'" class="tk" text-anchor="middle">N</text>'
           +'<text x="'+f1(cx0+E[0]*(L+7))+'" y="'+f1(cy0+E[1]*(L+7)+3)+'" class="tk" text-anchor="middle">E</text>'})()
-      +'<text x="12" y="16" class="tk">↑ zénith</text></svg>';
+      +'<text x="12" y="16" class="tk">↑ zénith</text>'
+      // Bandeau d'azimut sous la carte (Détail planète, Ciel profond) : directions de l'horizon lues à la hauteur de l'objet (60° au plus, moins si besoin pour couvrir toute la largeur), à l'heure de la vue
+      +(avecAz?(()=>{ try{
+        const Ah=vw.A, ob=vecHor(Ah,vw.obs,vw.t,vec(ra,dec));
+        const xOf=azLecture((h,a)=>{ const w=horVec(Ah,vw.obs,vw.t,h,a), q=P(Math.atan2(w[1],w[0])/rd,Math.asin(w[2])/rd); return q?XY(q)[0]:null },ob.alt,W,ob.az);
+        return azBand(xOf,W,H+4,ob.az,xOf(ob.az),ob.az) }catch(e){ return '' } })():'')
+      +'</svg>';
     const multi=trk.length>1;
     return '<div class="finderbox"><div class="findhead"><h4>Pour trouver l\'objet</h4>'+(eye||'')+(logH||'')+'<button class="ghost nowbtn" aria-pressed="'+mapNow+'">Maintenant</button></div>'+(above||'')+svg
       +'<p class="finderhelp">'+(multi?'Position à '+fmt(trk[4][2])+(mapNow?' (maintenant)':'')+'. ':'')+'Constellation : '+C.n+'. Vue comme à l\'œil nu en regardant vers l\'objet'+(vw&&vw.t?' à '+fmt(vw.t):'')+' : le haut du plan est dirigé vers le zénith. Étoiles jusqu\'à la magnitude 6, '
@@ -1652,7 +1876,7 @@ if(!window.ONLINE_PREVIEW){
     // Mode « Maintenant » (commun aux onglets Détails, À l'oculaire et Lune) : seulement pour la date du jour
     if(mapNow&&$('date').value!==nightIso()) mapNow=false;
     const nowT=mapNow?new Date():null;
-    document.querySelectorAll('#eyeNow,#mapNow').forEach(b=>b.setAttribute('aria-pressed',String(mapNow)));
+    document.querySelectorAll('.nowall').forEach(b=>b.setAttribute('aria-pressed',String(mapNow&&followToday)));
     // Fenêtre du tableau de la nuit : de 16 h à 8 h le lendemain
     const t0=new Date(day.getFullYear(),day.getMonth(),day.getDate(),16);
     const t1=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1,8);
@@ -1698,7 +1922,8 @@ if(!window.ONLINE_PREVIEW){
     html+='<span class="nowmark"'+(nowP===null?' hidden':'')+' style="left:'+(nowP||0).toFixed(2)+'%" aria-hidden="true">▼</span></div>';
 
     const listParts=[], goodBy={};
-    const dayEnd=new Date(day.getTime()+86400000);
+    // Levers, passages et couchers rapportés à la nuit (règle générale) : recherchés à partir du lever du Soleil du jour choisi, sur 24 heures
+    const jour0=(()=>{ try{ return leverSoleil(A,obs,day) }catch(e){ return day } })(), dayEnd=new Date(jour0.getTime()+86400000);
 
     PLANETS.forEach(([b,name,key])=>{
       const alts=times.map(t=>altOf(b,t));
@@ -1712,10 +1937,10 @@ if(!window.ONLINE_PREVIEW){
       const row='<div class="pname" data-k="'+key+'" data-good="'+good.map(([s0,e0])=>times[s0].getTime()+'-'+times[e0].getTime()).join(',')+'" role="button" tabindex="0" aria-label="Détails de '+name+'" style="--c:var(--c-'+key+')"><span class="dot"></span>'+name+'</div>'
           +'<div class="track" data-k="'+key+'" style="--sky:'+sky+';--c:var(--c-'+key+')" role="img" aria-label="'+name+' : '+(good.length?'observable '+good.map(([s,e])=>'de '+fmt(times[s])+' à '+fmt(times[e])).join(' et '):'pas observable cette nuit')+'">'+segs+'</div>';
 
-      // Détails pour la date choisie (de minuit à minuit)
-      const rise=A.SearchRiseSet(b,obs,+1,day,1);
-      const set=A.SearchRiseSet(b,obs,-1,day,1);
-      const tr=A.SearchHourAngle(b,obs,0,day);
+      // Détails pour la nuit choisie (du lever du Soleil au lever suivant)
+      const rise=A.SearchRiseSet(b,obs,+1,jour0,1);
+      const set=A.SearchRiseSet(b,obs,-1,jour0,1);
+      const tr=A.SearchHourAngle(b,obs,0,jour0);
       const trOk=tr&&tr.time.date<dayEnd;
       const mag=A.Illumination(b,t0).mag;
       const eq=A.Equator(b,t0,obs,true,true);
@@ -1740,7 +1965,7 @@ if(!window.ONLINE_PREVIEW){
       const tC=nowT||pref; // instant du plan : maintenant, ou moment de la vue conseillée
       const eqJ=A.Equator(b,tC,obs,false,true), abbr=A.Constellation(eqJ.ra,eqJ.dec).symbol;
       const trk=[-28,-21,-14,-7,0,7,14,21,28].map(dd=>{const tt=new Date(tC.getTime()+dd*864e5), e=A.Equator(b,tt,obs,false,true);return [e.ra*15,e.dec,tt]});
-      const chartHtml=finderChart(key,name,eqJ.ra*15,eqJ.dec,abbr,trk,{A,obs,t:tC},'<span class="eyelink">Voir à l\'oculaire ›</span>');
+      const chartHtml=finderChart(key,name,eqJ.ra*15,eqJ.dec,abbr,trk,{A,obs,t:tC,az:true},'<span class="eyelink">Voir à l\'oculaire ›</span>');
       listParts.push({row, key, name, body:b, ref:nowT||pref, ok:good.length>0, grsTxt, start:good.length?good[0][0]:Infinity, setT:set?set.date.getTime():Infinity, html:
         '<article class="planet" data-k="'+key+'" tabindex="0" style="--c:var(--c-'+key+')">'
         +'<div class="phead">'+pnavBtn(-1)+'<h3><span class="dot"></span>'+name+'</h3>'
@@ -1771,8 +1996,8 @@ if(!window.ONLINE_PREVIEW){
     listParts.forEach(p=>{html+=p.row});
 
     // Lune : fiche détaillée avec la position du terminateur
-    const mr=A.SearchRiseSet('Moon',obs,+1,day,1), ms=A.SearchRiseSet('Moon',obs,-1,day,1);
-    const mt=A.SearchHourAngle('Moon',obs,0,day), mtOk=mt&&mt.time.date<dayEnd;
+    const mr=A.SearchRiseSet('Moon',obs,+1,jour0,1), ms=A.SearchRiseSet('Moon',obs,-1,jour0,1);
+    const mt=A.SearchHourAngle('Moon',obs,0,jour0), mtOk=mt&&mt.time.date<dayEnd;
     // Valeur du terminateur calculée au coucher du Soleil
     const sset=A.SearchRiseSet('Sun',obs,-1,day,1);
     const ref=sset?sset.date:new Date(day.getFullYear(),day.getMonth(),day.getDate(),22);
@@ -1797,7 +2022,8 @@ if(!window.ONLINE_PREVIEW){
     const moonCard='<article class="planet" data-k="moon" tabindex="0" style="--c:var(--c-moon)">'
       +'<div class="phead">'+pnavBtn(-1)+'<h3><span class="dot"></span>Lune<span class="jday" aria-label="Jour lunaire J+'+Math.floor(moonAge(ref))+'"> J+'+Math.floor(moonAge(ref))+'</span></h3>'
       +'<div class="rise"><span class="d">lever à</span><span class="t">'+fmt(mr&&mr.date)+'</span><span class="d">'+(mr?au(dir(azOf('Moon',mr.date))):'')+'</span></div>'+pnavBtn(1)+'</div>'
-      +'<p class="meta">'+pname+', éclairée à '+Math.round(il.phase_fraction*100)+' %, diamètre apparent '+num(mDiam)+'′.</p>'
+      +'<p class="meta">'+pname+', éclairée à '+Math.round(il.phase_fraction*100)+' % '+refTxt+(sset?' et à '+Math.round(A.Illumination('Moon',new Date(day.getFullYear(),day.getMonth(),day.getDate(),22)).phase_fraction*100)+' % à 22 h (valeur de la nuit)':'')+', diamètre apparent '+num(mDiam)+'′.</p>'   // option B : instant de la carte et valeur de la nuit
+      +'<div class="detph"><button class="ghost moonph detcal" aria-label="Phases lunaires du mois (vue mois)"><span class="phl">Phases lunaires</span><span class="phc">Phases</span></button></div>'
       +'<dl class="facts">'
       +'<div><dt>Plus haut</dt><dd>'+(mtOk?fmt(mt.time.date)+' ('+Math.round(mt.hor.altitude)+'°)':'—')+'</dd></div>'
       +'<div><dt>Coucher</dt><dd>'+(ms?fmt(ms.date)+' ('+dir(azOf('Moon',ms.date))+')':'—')+'</dd></div>'
@@ -1810,7 +2036,7 @@ if(!window.ONLINE_PREVIEW){
 
     $('chart').innerHTML=html;
     updateNowLine();
-    $('sky').hidden=false; $('skyEmpty').hidden=true;
+    $('sky').hidden=!$('cal').hidden; $('skyEmpty').hidden=true;   // le calendrier du mois ouvert reste seul affiché (les rafraîchissements réguliers ne réaffichent pas la nuit)
     $('list').innerHTML=moonCard+listParts.map(p=>p.html).join('');
     drawMoonLists(A,ref,{times,mAlt,sunAlt,moonView});
     // Un seul objet à la fois : celui choisi dans l'onglet Système solaire ; au lancement, la Lune (comme à l'oculaire)
@@ -1820,7 +2046,6 @@ if(!window.ONLINE_PREVIEW){
     // Vue à l'oculaire : Lune puis planètes dans l'ordre d'apparition
     // Onglet Lune : contexte de la carte (même instant que la fiche : coucher du Soleil)
     if(mapNow&&$('date').value!==nightIso()) mapNow=false; // autre jour choisi : retour au coucher du Soleil
-    $('mapNow').setAttribute('aria-pressed',String(mapNow));
     mapCtx={A, obs, t:ref, tOr:moonView, tLon, info:pname+', éclairée à '+Math.round(il.phase_fraction*100)+' %. '
       +(il.phase_fraction<0.03?'Lune trop fine : la carte montre surtout la lumière cendrée.':'Terminateur à '+lonTxt(tLon)+' '+refTxt+'.')
       +(mBest?' Image orientée comme dans ton télescope à '+fmt(moonView)+', au milieu de sa période d\'observation.':' La Lune n\'est pas observable de nuit ce jour-là.')};
@@ -1911,6 +2136,14 @@ if(!window.ONLINE_PREVIEW){
   $('next4').onclick=()=>shiftDay(1);
   $('next3').onclick=()=>shiftDay(1);
   $('next2').onclick=()=>shiftDay(1);
+  $('calOpen').onclick=()=>calOuvrir('mois');
+  $('moonCalBtn').onclick=()=>{ showTab('sys'); calOuvrir('lune') };
+  // même bouton sur la fiche de la Lune de Détail planète (seulement la Lune)
+  document.addEventListener('click',e=>{ const b=e.target.closest('.detcal'); if(!b) return; e.stopPropagation(); showTab('sys'); calOuvrir('lune') },true);
+  $('calBack').onclick=()=>{ calFermer(); window.scrollTo(0,0) };
+  $('calPrev').onclick=()=>{ calJourLC=null; const [a,m]=calMoisCourant; calMoisCourant=m?[a,m-1]:[a-1,11]; calRendu() };
+  $('calNext').onclick=()=>{ calJourLC=null; const [a,m]=calMoisCourant; calMoisCourant=m<11?[a,m+1]:[a+1,0]; calRendu() };
+  document.querySelectorAll('.caltabs .chip').forEach(b=>b.onclick=()=>{ calOnglet=b.dataset.cal; calRendu() });
   $('next').onclick=()=>shiftDay(1);
   $('today').onclick=()=>{$('date').value=nightIso();followToday=true;render()};
   $('date').onchange=()=>{followToday=($('date').value===nightIso());render()};
@@ -2124,7 +2357,10 @@ if(!window.ONLINE_PREVIEW){
     const url=window.RELIEF_FINE_URL; if(!url||typeof DecompressionStream==='undefined'){fineState='error'; fineUi(); return}
     if(fineState==='loading'||fineState==='ready') return;
     fineState='loading'; fineUi();
-    decodeFineWorker(url).catch(()=>fetch(url).then(r=>{ if(!r.ok) throw new Error('absent'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(decodeFineBuf)).then(fineFinish).catch(()=>{fineState='error'; fineUi()});
+    const source=window.__swPret
+      ?window.__swPret.then(ok=>ok?fetch(url).then(r=>{ if(!r.ok) throw new Error('absent'); return r.blob() }).then(b=>URL.createObjectURL(b)):url).catch(()=>url)
+      :Promise.resolve(url);
+    source.then(src=>decodeFineWorker(src).finally(()=>{ if(src!==url) URL.revokeObjectURL(src) })).catch(()=>fetch(url).then(r=>{ if(!r.ok) throw new Error('absent'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(decodeFineBuf)).then(fineFinish).catch(()=>{fineState='error'; fineUi()});
   }
   if(window.RELIEF_FINE_URL){
     $('fineBtn').onclick=()=>{
@@ -2528,7 +2764,7 @@ if(!window.ONLINE_PREVIEW){
     // Champ : oculaire (focales et champ apparent) ou Telrad (champ de 10°, 20° ou 40°, sans grossissement)
     const M=telrad?1:finder?FC.mag:eyeCfg.fTel*barMul()/eyeCfg.fOc, tf=telrad?36000*TEL_Z[telZ()]:finder?FC.fov*3600:eyeCfg.afov/M*3600, R=140, s=R/(tf/2); // s : pixels par seconde d'arc
     if(eyePan.key!==String(eyeSel)) eyePan={x:0,y:0,key:String(eyeSel)};
-    const fr=telrad?eyeFrame():null, asp=fr?fr.W/fr.H:1, CX=150*asp, CY=150; let objOff=[0,0];   // Telrad : cadre rectangulaire de 300 unités de haut
+    const fr=telrad?eyeFrame():null, asp=fr?fr.W/(fr.H*300/(300+AZB)):1, CX=150*asp, CY=150;   // Telrad : la hauteur du cadre comprend le bandeau d'azimut let objOff=[0,0];   // Telrad : cadre rectangulaire de 300 unités de haut
     const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
     let g, dist, figNames=[];
     if(isDso){const r0=o.ra*Math.PI/180, d0=o.dec*Math.PI/180; dist=1e9; g=[Math.cos(d0)*Math.cos(r0)*dist,Math.cos(d0)*Math.sin(r0)*dist,Math.sin(d0)*dist]}
@@ -2754,10 +2990,10 @@ if(!window.ONLINE_PREVIEW){
       }
       found.sort((a,b)=>a[2]-b[2]);
       starSelCheck(o); starHits=starHitsOf(found,FS);
-      // Astérisme (type « groupe d'étoiles ») : ses étoiles sont cerclées de doré ; la liste explicite d'ASTERISMS est toujours dessinée (même sous la limite du catalogue),
+      // Astérisme (type « astérisme ») : ses étoiles sont cerclées de doré ; la liste explicite d'ASTERISMS est toujours dessinée (même sous la limite du catalogue),
       // sinon ce sont les étoiles du catalogue dans l'empreinte de l'objet ; un tracé schématique relie les étoiles quand l'ordre est connu
       let astMem=[], astLine='', astContour='', astSerre=false;
-      if(isDso&&(o.type==='pos'||ASTERISMS[o.id])&&o.id!=='M24'){
+      if(isDso&&(o.type==='astr'||o.type==='pos'||ASTERISMS[o.id])&&o.id!=='M24'){
         const ast=ASTERISMS[o.id];
         if(ast){
           ast.stars.forEach(([ra,de,m],i)=>{
@@ -2815,7 +3051,7 @@ if(!window.ONLINE_PREVIEW){
     const showZ=wide||['dob','telrad','coude','zmirud'].includes(oriMode());
     // La Lune (carte et relief) est calculée en arrière-plan : on affiche d'abord sa phase, puis l'image dès qu'elle est prête
     const sv2=$('eyeSvg'), evb=document.querySelector('.eyeview'); evb.classList.toggle('telradview',telrad);
-    if(telrad&&fr){sv2.setAttribute('viewBox','0 0 '+f(2*CX)+' 300'); sv2.style.width=fr.W+'px'; sv2.style.height=fr.H+'px'; evb.style.width=fr.W+'px'; evb.style.marginLeft=fr.W>fr.cont?'calc(50% - '+(fr.W/2)+'px)':''; }
+    if(telrad&&fr){sv2.setAttribute('viewBox','0 0 '+f(2*CX)+' '+(300+AZB)); sv2.style.width=fr.W+'px'; sv2.style.height=fr.H+'px'; evb.style.width=fr.W+'px'; evb.style.marginLeft=fr.W>fr.cont?'calc(50% - '+(fr.W/2)+'px)':''; }
     else{sv2.setAttribute('viewBox','0 0 300 300'); sv2.style.width=''; sv2.style.height=''; evb.style.width=''; evb.style.marginLeft=''}
     const shape=at=>telrad?'<rect x="0" y="0" width="'+f(2*CX)+'" height="300" '+at+'/>':'<circle cx="150" cy="150" r="'+R+'" '+at+'/>';
     // Quand l'objet est sorti du champ (après avoir fait glisser le ciel), une flèche dorée au bord indique sa direction, avec son nom et sa distance au centre de la vue
@@ -2862,6 +3098,12 @@ if(!window.ONLINE_PREVIEW){
       +'<text x="'+f(CX+cN[0]*124)+'" y="'+f(CY+4+cN[1]*124)+'" text-anchor="middle">N</text>'
       +'<text x="'+f(CX+cE[0]*124)+'" y="'+f(CY+4+cE[1]*124)+'" text-anchor="middle">E</text>'
       +(showZ?'<text x="'+f(CX+cZ[0]*108)+'" y="'+f(CY+4+cZ[1]*108)+'" text-anchor="middle" class="zen">Z</text>':'');
+    // Telrad : bandeau d'azimut sous le cadre, à la hauteur du centre de la vue (60° au plus, moins si besoin pour couvrir toute la largeur) (il suit le glissement du ciel et les champs de 10°, 20° et 40°)
+    if(telrad){ try{
+      const hc=vecHor(A,obs,t,uc);
+      const xOf=azLecture((h,a)=>{ const w=horVec(A,obs,t,h,a), c=dot(w,uc); if(c<.05) return null; const q=T(-dot(w,ec)/c*kk,-dot(w,nc)/c*kk); return CX+q[0] },hc.alt,2*CX,hc.az);
+      $('eyeSvg').insertAdjacentHTML('beforeend',azBand(xOf,2*CX,304,hc.az,CX,hc.az,Math.abs(t-Date.now())>3e5?fmt(t):''));   // heure de la vue quand ce n'est pas maintenant
+    }catch(e){} }
     // Détail agrandi : l'objet seul, à grande échelle, même orientation
     $('eyeDetail').innerHTML='<defs><clipPath id="dclip"><circle cx="50" cy="50" r="49"/></clipPath>'+redDef+'</defs><circle cx="50" cy="50" r="49" fill="var(--sky4)"/>'
       +'<g id="mDetSlot" clip-path="url(#dclip)"><g transform="translate(50 50) '+tr+'">'+(dDet||draw(o.key==='saturn'?18:38,'b'))+'</g></g>';
@@ -2949,7 +3191,7 @@ if(!window.ONLINE_PREVIEW){
     svg.addEventListener('pointermove',e=>{
       if(!drag||e.pointerId!==drag.id) return;
       if(!active()){drag=null; return}
-      const r=svg.getBoundingClientRect(), un=300/Math.max(r.height,1);       // unités du dessin par pixel d'écran
+      const r=svg.getBoundingClientRect(), un=svg.viewBox.baseVal.height/Math.max(r.height,1);       // unités du dessin par pixel d'écran
       const dx=(e.clientX-drag.x)*un, dy=(e.clientY-drag.y)*un; drag.dist+=Math.hypot(e.clientX-drag.x,e.clientY-drag.y); drag.x=e.clientX; drag.y=e.clientY;
       const ph=oPhi*Math.PI/180, c=Math.cos(ph), sn=Math.sin(ph), tx0=dx*c+dy*sn, tx=oMir?-tx0:tx0, ty=-dx*sn+dy*c;   // retour dans le repère du ciel (avant rotation et miroir : l'image du renvoi coudé est inversée de gauche à droite)
       eyePan.x-=tx/eyeScale; eyePan.y-=ty/eyeScale;                         // le ciel suit le doigt : le centre de la vue se déplace en sens inverse
@@ -3247,7 +3489,7 @@ if(!window.ONLINE_PREVIEW){
   // Positions J2000, type, magnitude et dimensions : d3-celestial (O. Frohn, licence BSD), d'après le catalogue de Messier
   // Données : donnees/ciel-profond/types.json (assemblées à la construction)
   const DSO_TYPE=@@DATA:DSO_TYPE@@;
-  const DSO_GROUP={gc:'amas',oc:'amas',pos:'amas',pn:'neb',snr:'neb',sfr:'neb',rn:'neb',bn:'neb',en:'neb',s:'gal',e:'gal',i:'gal',s0:'gal',sd:'gal',g:'gal',ds:'dbl',ast:'ast',com:'com'};
+  const DSO_GROUP={gc:'amas',oc:'amas',pos:'amas',astr:'amas',pn:'neb',snr:'neb',sfr:'neb',rn:'neb',bn:'neb',en:'neb',s:'gal',e:'gal',i:'gal',s0:'gal',sd:'gal',g:'gal',ds:'dbl',ast:'ast',com:'com'};
   // Petits corps : éléments importés par l'utilisateur, lignes de la nuit au format du ciel profond
   let SB_EL={com:[],ast:[]}, SB_ROWS=[];
   const deepAll=()=>SB_ROWS.length?DSO_ALL.concat(SB_ROWS):DSO_ALL;
@@ -3433,7 +3675,7 @@ if(!window.ONLINE_PREVIEW){
           +'<circle r="'+f(rx*1.25)+'" fill="url(#'+id+'c)"/><circle r="'+f(Math.max(1.4,rx*.1))+'" fill="var(--c-moon)" fill-opacity=".95"/>';
       }
       case 'gc': return grad(1)+'<circle r="'+f(rx)+'" fill="url(#'+id+')"/><circle r="'+f(Math.max(1.6,rx*.18))+'" fill="var(--c-moon)" fill-opacity=".9"/>';
-      case 'oc': case 'pos': return '<circle r="'+f(rx)+'" fill="var(--c-dso)" fill-opacity=".06" stroke="var(--c-dso)" stroke-opacity=".9" stroke-width="1.3" stroke-dasharray="5 4"/>';
+      case 'oc': case 'pos': case 'astr': return '<circle r="'+f(rx)+'" fill="var(--c-dso)" fill-opacity=".06" stroke="var(--c-dso)" stroke-opacity=".9" stroke-width="1.3" stroke-dasharray="5 4"/>';
       case 'pn': return '<circle r="'+f(rx*1.5)+'" fill="var(--c-dso)" fill-opacity=".14"/><circle r="'+f(rx)+'" fill="var(--c-dso)" fill-opacity=".5" stroke="var(--c-dso)" stroke-width="1.2"/>';
       case 's': case 'e': case 'i': return grad(.95)+'<ellipse rx="'+f(rx)+'" ry="'+f(ry)+'" fill="url(#'+id+')"/><ellipse rx="'+f(rx*.28)+'" ry="'+f(Math.max(1.6,ry*.28))+'" fill="var(--c-moon)" fill-opacity=".55"/>';
       default: return grad(.6)+'<ellipse rx="'+f(rx)+'" ry="'+f(ry)+'" fill="url(#'+id+')"/><ellipse rx="'+f(rx)+'" ry="'+f(ry)+'" fill="none" stroke="var(--c-dso)" stroke-opacity=".6" stroke-dasharray="4 3"/>';
@@ -3526,7 +3768,7 @@ if(!window.ONLINE_PREVIEW){
   function sbChart(d,abbr,st,A,obs,eye,logH,above){
     const tC=mapNow?new Date():(st.best||new Date()), el=d[8].el, p0=SB.position(el,tC,A,obs);
     const trk=[-28,-21,-14,-7,0,7,14,21,28].map(dd=>{const tt=new Date(tC.getTime()+dd*864e5), p=SB.position(el,tt,A,obs); return [p.ra*15,p.dec,tt]});
-    return finderChart('sb',d[7],p0.ra*15,p0.dec,abbr,trk,{A,obs,t:tC},eye,logH,above);
+    return finderChart('sb',d[7],p0.ra*15,p0.dec,abbr,trk,{A,obs,t:tC,az:true},eye,logH,above);
   }
   function sbEyePatch(o,d){
     const {A,obs}=eyeCtx, x=d[8], p=SB.position(x.el,o.ref,A,obs);
@@ -3940,7 +4182,7 @@ if(!window.ONLINE_PREVIEW){
       +'<span class="dbest">'+(st.best&&st.alt>0?fmt(st.best)+', '+Math.round(st.alt)+'°':'trop bas')+'</span></div>'
       +'<p class="dmeta">'+(d[8]&&d[8].sb?sbMeta(d):d[3]==='ds'?(d[7]?(d[8].c.length>1?'système multiple, ':'étoile double, '):'')+dblTxt(d):(d[7]?(DSO_TYPE[d[3]]||'objet')+', ':'')+(d[4]!=null?'magnitude '+num(d[4]):'magnitude non précisée')+(d[5]?', '+dsoSize(d):''))+(C?', dans '+C.n:'')+'.</p>';
     if(open){
-      const logH=(d[8]&&d[8].sb?logBtn('petit corps',d[8].lab+' '+d[7],false,true):logBtn('ciel profond',d[0]+(d[7]?' ('+d[7]+')':''),false,true)), eyeH='<span class="eyelink" data-eye="'+d[0]+'">Voir à l\'oculaire ›</span>', fcH=(d[8]&&d[8].sb?sbChart(d,abbr,st,A,obs,'',logH,'<div class="findeye">'+eyeH+'</div>'):finderChart('dso',d[0],d[1],d[2],abbr,[[d[1],d[2],st.best||new Date()]],{A,obs,t:mapNow?new Date():(st.best||new Date())},'',logH,'<div class="findeye">'+eyeH+'</div>'));
+      const logH=(d[8]&&d[8].sb?logBtn('petit corps',d[8].lab+' '+d[7],false,true):logBtn('ciel profond',d[0]+(d[7]?' ('+d[7]+')':''),false,true)), eyeH='<span class="eyelink" data-eye="'+d[0]+'">Voir à l\'oculaire ›</span>', fcH=(d[8]&&d[8].sb?sbChart(d,abbr,st,A,obs,'',logH,'<div class="findeye">'+eyeH+'</div>'):finderChart('dso',d[0],d[1],d[2],abbr,[[d[1],d[2],st.best||new Date()]],{A,obs,t:mapNow?new Date():(st.best||new Date()),az:true},'',logH,'<div class="findeye">'+eyeH+'</div>'));
       h+=(d[3]==='ds'?dblInfoHtml(d):'')+'<p class="obs">'+(st.ok?'Au mieux vers '+fmt(st.best)+', à '+Math.round(st.alt)+'° de hauteur vers le '+dir(st.az)+(st.hrs>0.2?' ; plus de 30° de hauteur pendant '+n1(Math.round(st.hrs*2)/2)+' h':'')+'.'
         :'Trop bas cette nuit (au mieux '+Math.round(st.alt)+'°).')+(st.moonNote?' '+st.moonNote:'')+'</p>'
         +(d[8]&&d[8].sb?'<p class="dmeta">'+sbNote(d)+'</p>':'')
@@ -3954,7 +4196,7 @@ if(!window.ONLINE_PREVIEW){
   function drawDeep(){
     if(!eyeCtx) return;
     const {A,obs}=eyeCtx;
-    const act=LISTS.filter(l=>deepLists.includes(l.id)), subOk=d=>deepSub==='all'||(deepFilter==='amas'?(deepSub==='glob'?d[3]==='gc':d[3]!=='gc'):deepFilter==='neb'?(deepSub==='pn'?d[3]==='pn':d[3]!=='pn'):true), inF0=d=>(deepFilter==='all'||DSO_GROUP[d[3]]===deepFilter)&&subOk(d);
+    const act=LISTS.filter(l=>deepLists.includes(l.id)), subOk=d=>deepSub==='all'||(deepFilter==='amas'?(deepSub==='glob'?d[3]==='gc':deepSub==='astr'?d[3]==='astr':d[3]!=='gc'&&d[3]!=='astr'):deepFilter==='neb'?(deepSub==='pn'?d[3]==='pn':d[3]!=='pn'):true), inF0=d=>(deepFilter==='all'||DSO_GROUP[d[3]]===deepFilter)&&subOk(d);
     // Boutons de filtre de type : seulement ceux qu'une liste cochée peut alimenter ; s'il n'y a qu'un type possible (ou aucune liste), la ligne disparaît
     const avail=new Set(); act.forEach(l=>l.kinds.forEach(k=>avail.add(k)));
     if(deepFilter!=='all'&&!avail.has(deepFilter)){ const was=({gal:'Galaxies',amas:'Amas',neb:'Nébuleuses',dbl:'Doubles',com:'Comètes',ast:'Petites planètes'})[deepFilter]||deepFilter; deepFilter='all'; deepSub='all'; consNote=(consNote?consNote+' ':'')+'Le filtre « '+was+' » n\'est plus proposé : aucune liste cochée n\'en fournit. Tous les objets sont affichés.' }
@@ -4145,13 +4387,16 @@ if(!window.ONLINE_PREVIEW){
     if(e.transit) return 'Transit de l\'ISS devant '+issName(e.body)+' à '+fmtS(e.t)+' : durée d\'environ '+num(e.dur,1)+' s, '+issCap(e.body)+' à '+Math.round(e.bodyAlt)+'° de hauteur, ISS à '+Math.round(e.issEl)+'°.'+(e.body==='Sun'?' Filtre solaire obligatoire.':'')+issRely(e);
     return 'Passage de l\'ISS à '+num(e.sep,2)+'° du centre de la Lune à '+fmtS(e.t)+' : pas de transit à ton lieu, mais il serait visible à environ '+num(e.offsetKm,1)+' km, perpendiculairement à la trajectoire de l\'ISS.'+issRely(e);
   }
+  // Hauteur minimale de l'astre pour retenir un transit (Paramètres › Transits de l'ISS) : 5° par défaut, de 0 à 45°
+  const issMinAlt=()=>{ const v=store.get('issMinAlt'); return typeof v==='number'&&isFinite(v)?Math.min(45,Math.max(0,v)):5 };
+  const issHaut=e=>e.bodyAlt>=issMinAlt();
   function issNightEvents(t0,t1){
     if(!issRes||!issTle) return [];
     const now=Date.now();
-    return issRes.events.filter(e=>e.t>=t0&&e.t<=t1&&(e.transit||(e.body==='Moon'&&e.sep<=1&&e.t<now+5*864e5&&e.t>now-12*36e5))).map(e=>[new Date(e.t),issEventText(e)]);
+    return issRes.events.filter(e=>e.t>=t0&&e.t<=t1&&(e.transit||(e.body==='Moon'&&e.sep<=1&&e.t<now+5*864e5&&e.t>now-12*36e5))&&issHaut(e)).map(e=>[new Date(e.t),issEventText(e)]);
   }
   // Les deux prochains transits devant la Lune et devant le Soleil (400 jours de recherche)
-  const issPick=b=>issRes?issRes.events.filter(e=>e.body===b&&e.transit&&e.t>Date.now()).sort((a,c)=>a.t-c.t).slice(0,2):[];
+  const issPick=b=>issRes?issRes.events.filter(e=>e.body===b&&e.transit&&issHaut(e)&&e.t>Date.now()).sort((a,c)=>a.t-c.t).slice(0,2):[];
   // Export vers le calendrier du téléphone : fichier .ics avec les quatre prochains transits au plus, rappels 30 et 5 minutes avant
   function issIcsText(evs,site){
     const ev=(evs||issPick('Moon').concat(issPick('Sun'))).slice().sort((a,b)=>a.t-b.t); if(!ev.length) return '';
@@ -4202,7 +4447,7 @@ if(!window.ONLINE_PREVIEW){
   const gpsEntry=()=>{ const g=store.get('lastGps'); return g&&isFinite(g.lat)&&isFinite(g.lon)?{id:'gps',name:'Position GPS',lat:g.lat,lon:g.lon,kind:'pos',alt:gpsAlt(),on:store.get('gpsOn')!==false}:null };
   const issOthers=()=>{ const g=gpsEntry(), out=[]; if(g&&g.on&&pos&&pos.src==='lieu') out.push(g); return out.concat(issSites.filter(x=>x.on!==false&&!(pos&&pos.src==='lieu'&&pos.id===x.id))) };
   const issSiteKey=x=>(issTle?issTle.l1+issTle.l2:'')+'|'+x.lat.toFixed(3)+'|'+x.lon.toFixed(3)+'|'+issAlt(x)+'|'+new Date().toISOString().slice(0,10);
-  const issSitePick=(x,b)=>{ const r=issSiteRes[x.id]; return r&&r.key===issSiteKey(x)?r.events.filter(e=>e.body===b&&e.transit&&e.t>Date.now()).sort((a,c)=>a.t-c.t).slice(0,2):null };
+  const issSitePick=(x,b)=>{ const r=issSiteRes[x.id]; return r&&r.key===issSiteKey(x)?r.events.filter(e=>e.body===b&&e.transit&&issHaut(e)&&e.t>Date.now()).sort((a,c)=>a.t-c.t).slice(0,2):null };
   const issDay=ms=>{ const d=new Date(ms); return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'') };
   function issSitesEnsure(){
     if(!issTle||typeof satellite==='undefined'||issSitesBusy) return;
@@ -4249,7 +4494,7 @@ if(!window.ONLINE_PREVIEW){
     cross+='</div>';
     const age=Math.max(0,(Date.now()-issTle.epoch)/864e5), old='';   // l'invitation à mettre à jour le TLE est sous le titre « Transits de l\'ISS »
     return '<p class="nightq" id="issSitesProg">'+issEsc(wait?(issBusy||issSitesBusy?issSitesProg||'Recherche des prochains transits…':'Calcul en attente…'):'')+'</p>'+cards+cross
-      +'<p class="nightq eyehint"><span class="expl">En doré : le transit le plus proche dans le temps. * Au-delà de 3 jours après l\'époque du TLE, les dates sont indicatives : l\'orbite de l\'ISS change. </span><b>Soleil : filtre solaire obligatoire.</b>'+old+(issSites.length?'':' Ajoute d\'autres lieux dans <span class="eyelink" data-go="loc">Date et lieu ›</span>.')+' <span id="issSitesMsg"></span></p>';
+      +'<p class="nightq eyehint"><span class="expl">En doré : le transit le plus proche dans le temps. Transits avec l\'astre à '+String(issMinAlt()).replace('.',',')+'° ou plus au-dessus de l\'horizon (réglable dans '+goSites+'). * Au-delà de 3 jours après l\'époque du TLE, les dates sont indicatives : l\'orbite de l\'ISS change. </span><b>Soleil : filtre solaire obligatoire.</b>'+old+(issSites.length?'':' Ajoute d\'autres lieux dans <span class="eyelink" data-go="loc">Date et lieu ›</span>.')+' <span id="issSitesMsg"></span></p>';
   }
   function issSitesHtml(){
     if(typeof satellite==='undefined') return '';
@@ -4400,7 +4645,7 @@ if(!window.ONLINE_PREVIEW){
   // l'astre (≈ 7 km de large avec un astre haut, davantage avec un astre bas). On suit P(t) (SGP4 de satellite.js, Lune et Soleil d'Astronomy Engine) et on retient les passages dont
   // le couloir traverse la zone choisie : un cercle de rayon R autour d'un centre.
   const ISZ={a:6378.137,f:1/298.257223563}; ISZ.b=ISZ.a*(1-ISZ.f); ISZ.e2=ISZ.f*(2-ISZ.f); ISZ.k=ISZ.a/ISZ.b;
-  const ISZ_AU=149597870.7, ISZ_MINEL=5*issRD;     // hauteur minimale de l'astre pour retenir un transit : 5°
+  const ISZ_AU=149597870.7, ISZ_MINEL=5*issRD;     // hauteur minimale de l'astre par défaut : 5° (réglable : C.minEl, en degrés) ; le couloir est estimé avec au moins 0,5°
   const iszGeo2Ecef=(la,lo,h)=>{ h=h||0; const s=Math.sin(la), c=Math.cos(la), N=ISZ.a/Math.sqrt(1-ISZ.e2*s*s); return [(N+h)*c*Math.cos(lo),(N+h)*c*Math.sin(lo),(N*(1-ISZ.e2)+h)*s] };
   const iszEll=hm=>{ const a=ISZ.a+hm/1000, b=ISZ.b+hm/1000; return {a,b,k:a/b} };   // surface à l'altitude du lieu (ellipsoïde relevé de h : écart de moins d'un mètre avec la surface parallèle exacte)
   function iszEcef2Geo(p){
@@ -4424,7 +4669,7 @@ if(!window.ONLINE_PREVIEW){
     return ms=>{ const q=ms/STEP, k=Math.floor(q), f=q-k, a=knot(k), b=knot(k+1); return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f] };
   }
   // État à l'instant ms : point P du couloir (repère terrestre), distance à l'ISS, demi-largeur w, hauteur de l'astre ; null si la droite ne rencontre pas la Terre
-  function iszState(rec,bodyPos,Rb,ms,Cp,E){
+  function iszState(rec,bodyPos,Rb,ms,Cp,E,mn){
     const d=new Date(ms), p=satellite.propagate(rec,d); if(!p.position||typeof p.position!=='object') return null;
     const g=satellite.gstime(d), I=satellite.eciToEcf(p.position,g), bp=bodyPos(ms), B=satellite.eciToEcf({x:bp[0],y:bp[1],z:bp[2]},g);
     const ux=I.x-B.x, uy=I.y-B.y, uz=I.z-B.z, L=Math.hypot(ux,uy,uz), u=[ux/L,uy/L,uz/L], k=E.k;
@@ -4435,12 +4680,13 @@ if(!window.ONLINE_PREVIEW){
     const P=[I.x+s*u[0],I.y+s*u[1],I.z+s*u[2]];
     const nrm=[P[0]/(E.a*E.a),P[1]/(E.a*E.a),P[2]/(E.b*E.b)], nl=Math.hypot(nrm[0],nrm[1],nrm[2]), el=Math.asin(-(u[0]*nrm[0]+u[1]*nrm[1]+u[2]*nrm[2])/nl);
     const rho=Math.asin(Rb/Math.hypot(B.x-P[0],B.y-P[1],B.z-P[2])), w0=s*Math.tan(rho);
-    return {t:ms,P,I:[I.x,I.y,I.z],u,s,rho,w0,hmax:w0/Math.sin(Math.max(el,ISZ_MINEL)),el,dist:Math.hypot(P[0]-Cp[0],P[1]-Cp[1],P[2]-Cp[2])};
+    return {t:ms,P,I:[I.x,I.y,I.z],u,s,rho,w0,hmax:w0/Math.sin(Math.max(el,mn==null?ISZ_MINEL:mn,0.5*issRD)),el,dist:Math.hypot(P[0]-Cp[0],P[1]-Cp[1],P[2]-Cp[2])};
   }
   // Recherche pour un astre (« Moon » ou « Sun ») : générateur qui rend la main de temps en temps
   function* iszGen(A,sat,C,R,t0,t1,name,out){
     const rec=sat.rec, bodyPos=iszBodyKnots(A,name), Rb=name==='Moon'?1737.4:695700, Cp=iszGeo2Ecef(C.lat*issRD,C.lon*issRD,(C.alt||0)/1000), enu=iszEnu(C.lat*issRD,C.lon*issRD), E=iszEll(C.alt||0);
-    const st=ms=>iszState(rec,bodyPos,Rb,ms,Cp,E), VMAX=25;           // le point P avance de 8 à 20 km/s selon la hauteur de l'astre : 25 km/s est une borne prudente
+    const MINEL=C.minEl!=null&&isFinite(C.minEl)?C.minEl*issRD:ISZ_MINEL;
+    const st=ms=>iszState(rec,bodyPos,Rb,ms,Cp,E,MINEL), VMAX=25;           // le point P avance de 8 à 20 km/s selon la hauteur de l'astre : 25 km/s est une borne prudente
     const thr=s=>R+s.hmax+5;                                           // distance à partir de laquelle un couloir peut toucher la zone
     const rel=P=>{ const v=[P[0]-Cp[0],P[1]-Cp[1],P[2]-Cp[2]]; return [iszDot(v,enu.e),iszDot(v,enu.n)] };
     let t=t0, n=0;
@@ -4460,12 +4706,13 @@ if(!window.ONLINE_PREVIEW){
       const gr=(Math.sqrt(5)-1)/2; let x1=b-gr*(b-a), x2=a+gr*(b-a), f1=f(x1), f2=f(x2);
       for(let i=0;i<22;i++){ if(f1<f2){ b=x2; x2=x1; f2=f1; x1=b-gr*(b-a); f1=f(x1) } else { a=x1; x1=x2; f1=f2; x2=a+gr*(b-a); f2=f(x2) } }
       const tm=(a+b)/2, s=st(tm), sA=st(tm-500), sB=st(tm+500);
-      if(s&&sA&&sB&&s.el>=ISZ_MINEL){
+      if(s&&sA&&sB&&s.el>=Math.max(0.2*issRD,MINEL-issRD)){                // tri fin plus bas : hauteur vue du centre quand le couloir le couvre
         const [pe,pn]=rel(s.P), d=Math.hypot(pe,pn);
         const [ae,an]=rel(sA.P), [be,bn]=rel(sB.P), ve=be-ae, vn=bn-an, v=Math.hypot(ve,vn), de=v>0?ve/v:0, dn=v>0?vn/v:1;   // sens de la trajectoire de P
         const [la,lo]=iszEcef2Geo(s.P), loc=iszEnu(la,lo), az=Math.atan2(-iszDot(s.u,loc.e),-iszDot(s.u,loc.n));
         const cg=-dn*Math.sin(az)+de*Math.cos(az), h=s.w0*Math.sqrt(1+cg*cg/Math.pow(Math.tan(s.el),2));   // demi-largeur du couloir, perpendiculairement à sa trajectoire
-        if(d<=R+h){
+        const elC=Math.asin(-iszDot(s.u,enu.u)), elRet=d<=h?elC:s.el;      // couloir sur le centre : même hauteur que le tableau de ce lieu ; sinon, hauteur au point du couloir le plus proche
+        if(d<=R+h&&elRet>=MINEL){
           // durée au centre du couloir : 2ρ / vitesse angulaire de l'ISS vue de P (l'ISS se déplace de 1 s entre les deux états)
           const v1=[sA.I[0]-s.P[0],sA.I[1]-s.P[1],sA.I[2]-s.P[2]], v2=[sB.I[0]-s.P[0],sB.I[1]-s.P[1],sB.I[2]-s.P[2]];
           const om=Math.acos(Math.max(-1,Math.min(1,iszDot(v1,v2)/Math.hypot(v1[0],v1[1],v1[2])/Math.hypot(v2[0],v2[1],v2[2]))));   // rad pour 1 s
@@ -4504,13 +4751,13 @@ if(!window.ONLINE_PREVIEW){
     const t0=par.start===issZoneToday()?Date.now():new Date(par.start+'T00:00:00').getTime();
     if(!isFinite(t0)){ say('Date de début non valide.'); return }
     store.set('issZone',par);
-    const t1=t0+par.days*864e5, events=[], sat=issTle, gens=bodies.map(b=>iszGen(Astronomy,sat,{lat:c.lat,lon:c.lon,alt:c.alt},par.radius,t0,t1,b,events));
+    const t1=t0+par.days*864e5, events=[], sat=issTle, minEl=issMinAlt(), gens=bodies.map(b=>iszGen(Astronomy,sat,{lat:c.lat,lon:c.lon,alt:c.alt,minEl},par.radius,t0,t1,b,events));
     issZoneBusy=true; issZoneCancel=false; issZoneRes=null; $('iszRun').hidden=true; $('iszCancel').hidden=false; render();
     let gi=0, frac=0;
     const end=ok=>{
       issZoneBusy=false; $('iszRun').hidden=false; $('iszCancel').hidden=true;
       if(ok){
-        events.sort((a,b)=>a.t-b.t); issZoneRes={par,center:c,t0,t1,events,epoch:sat.epoch}; issZoneView={k:1,x:150,y:150};
+        events.sort((a,b)=>a.t-b.t); issZoneRes={par,center:c,t0,t1,events,epoch:sat.epoch,minEl}; issZoneView={k:1,x:150,y:150};
         say(events.length?events.length+' transit'+(events.length>1?'s':'')+' dans la zone : résultats dans l’onglet « Système solaire ».':'Aucun transit dans cette zone sur cette période.');
       } else say('Calcul annulé.');
       render();
@@ -4722,11 +4969,13 @@ if(!window.ONLINE_PREVIEW){
     if(typeof satellite==='undefined'||!issTle) return '';
     const head='<h3 class="evtitle" id="issZoneOut">Transits de l’ISS sur la zone</h3>';
     if(issZoneBusy) return head+'<p class="nightq">Calcul en cours…</p>';
+    // éléments orbitaux changés depuis le calcul (mise à jour automatique au démarrage, collage, CelesTrak) : la zone est recalculée, comme les tableaux des lieux
+    if(issZoneRes&&issZoneRes.epoch!==issTle.epoch){ setTimeout(()=>{ if(!issZoneBusy&&issZoneRes&&issTle&&issZoneRes.epoch!==issTle.epoch) issZoneRun() },0); return head+'<p class="nightq">Éléments orbitaux mis à jour : nouveau calcul de la zone…</p>' }
     const r=issZoneRes; if(!r) return '';
     const ev=r.events, nM=ev.filter(e=>e.body==='Moon').length, nS=ev.length-nM, p=r.par;
     const when=r.t0, to=r.t1-1;
     let h=head+'<p class="nightq">Zone de '+num(p.radius,0)+' km autour de « '+issEsc(r.center.name)+' » ('+issLatLon(r.center.lat,r.center.lon)+', altitude '+r.center.alt+' m), du '+issDay(when)+' au '+issDay(to)+' : '
-      +(ev.length?ev.length+' transit'+(ev.length>1?'s':'')+' ('+nM+' devant la Lune, '+nS+' devant le Soleil).':'aucun transit.')+'</p>';
+      +(ev.length?ev.length+' transit'+(ev.length>1?'s':'')+' ('+nM+' devant la Lune, '+nS+' devant le Soleil)':'aucun transit')+', astre à '+String(r.minEl!=null?r.minEl:5).replace('.',',')+'° ou plus.</p>';
     if(ev.length){
       h+=issZoneMap(r);
       h+=ev.map((e,i)=>{
@@ -4750,6 +4999,15 @@ if(!window.ONLINE_PREVIEW){
     $('iszRun').onclick=issZoneRun; $('iszCancel').onclick=()=>{ issZoneCancel=true };
     $('issSitesBox').addEventListener('toggle',()=>{ if($('issSitesBox').open) issZoneUi() });
     issZoneUi();
+    // Hauteur minimale de l'astre : appliquée aussitôt aux tableaux des lieux et aux phénomènes de la nuit (filtre, sans nouveau calcul) ; la zone l'applique à son prochain calcul
+    const minUi=()=>{ const v=issMinAlt(), f=$('issMinAlt'); if(f&&document.activeElement!==f) f.value=v===5?'':String(v).replace('.',','); $('issMinWarn').hidden=!(v<2) };
+    $('issMinAlt').addEventListener('change',()=>{
+      const r=parseFloat(String($('issMinAlt').value).replace(',','.'));
+      store.set('issMinAlt',isFinite(r)?Math.round(Math.min(45,Math.max(0,r))*10)/10:null); minUi(); issSitesRefresh(); render();
+      if(issZoneRes&&issZoneRes.minEl!==issMinAlt()){ const m=$('iszMsg'); if(m) m.textContent='Hauteur minimale changée : relance le calcul de la zone pour l’appliquer.' }
+    });
+    $('issSitesBox').addEventListener('toggle',()=>{ if($('issSitesBox').open) minUi() });
+    minUi();
     // Calcul des transits sur la zone à l'ouverture de l'outil (derniers réglages de la zone), quand les éléments orbitaux de l'ISS sont présents
     setTimeout(()=>{ if(issTle&&!issZoneBusy&&!issZoneRes) issZoneRun() },2500);
     document.addEventListener('click',e=>{
@@ -4839,27 +5097,488 @@ if(!window.ONLINE_PREVIEW){
   ddInit($('deepCons'),'pill'); ['iszCenter','iszDays','orient','fiInv','orgList','telOri'].forEach(id=>ddInit($(id),'field'));
 
   // ---------- Qualité de la nuit et phénomènes ----------
+  // ---------- Calculs du calendrier (1.0.1) : éclipses, apsides de la Lune, saisons, crépuscules ----------
+  // Tous ces calculs viennent d'Astronomy Engine (Don Cross, MIT), déjà utilisé pour le reste du ciel.
+  const _jourTxt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const _hautLune=(A,obs,d)=>{ const e=A.Equator('Moon',d,obs,true,true); return A.Horizon(d,obs,e.ra,e.dec,'normal').altitude };
+  // Éclipse de Lune dont une partie a lieu entre d0 et d1, Lune levée ; null sinon
+  function eclipseLune(A,obs,d0,d1){
+    const e=A.SearchLunarEclipse(new Date(d0.getTime()-5*3600e3)), pk=e.peak.date, m=60e3;
+    const a=new Date(pk.getTime()-e.sd_penum*m), b=new Date(pk.getTime()+e.sd_penum*m);
+    if(b<d0||a>d1) return null;
+    let vue=false;
+    for(let t=Math.max(a,d0);t<=Math.min(b,d1);t+=5*m) if(_hautLune(A,obs,new Date(t))>0){ vue=true; break }
+    if(!vue) return null;
+    return {kind:e.kind,peak:pk,a,b,
+      partiel:e.sd_partial>0?[new Date(pk.getTime()-e.sd_partial*m),new Date(pk.getTime()+e.sd_partial*m)]:null,
+      total:e.sd_total>0?[new Date(pk.getTime()-e.sd_total*m),new Date(pk.getTime()+e.sd_total*m)]:null,
+      obscuration:e.obscuration||0, hauteur:_hautLune(A,obs,pk)};
+  }
+  // Éclipse de Soleil vue du lieu, dont le maximum a lieu entre d0 et d1, Soleil levé au maximum ; null sinon
+  function eclipseSoleil(A,obs,d0,d1){
+    const e=A.SearchLocalSolarEclipse(d0,obs), pk=e.peak.time.date;
+    if(e.partial_begin.time.date>d1||e.peak.altitude<=0) return null;
+    return {kind:e.kind,peak:pk,debut:e.partial_begin.time.date,fin:e.partial_end.time.date,
+      centrale:e.total_begin?[e.total_begin.time.date,e.total_end.time.date]:null,
+      obscuration:e.obscuration||0,hauteur:e.peak.altitude,azimut:(()=>{ const q=A.Equator('Sun',e.peak.time,obs,true,true); return A.Horizon(e.peak.time,obs,q.ra,q.dec,'normal').azimuth })()};
+  }
+  // Périgées et apogées de la Lune entre d0 et d1
+  function apsidesLune(A,d0,d1){
+    const r=[]; let x=A.SearchLunarApsis(d0);
+    while(x.time.date<=d1){ r.push({type:x.kind===0?'perigee':'apogee',date:x.time.date,km:Math.round(x.dist_km)}); x=A.NextLunarApsis(x) }
+    return r;
+  }
+  // Équinoxes et solstices d'une année
+  function saisons(A,an){ const s=A.Seasons(an); return [['equinoxe-mars',s.mar_equinox],['solstice-juin',s.jun_solstice],['equinoxe-septembre',s.sep_equinox],['solstice-decembre',s.dec_solstice]].map(([k,t])=>({type:k,date:t.date})) }
+  // Crépuscules d'une nuit (soir du jour d, matin suivant) : coucher et lever du Soleil, Soleil à −6°, −12° et −18°
+  function crepuscules(A,obs,soir){
+    const d=new Date(soir.getFullYear(),soir.getMonth(),soir.getDate(),12), f=(dir,alt)=>{ const t=alt===null?A.SearchRiseSet('Sun',obs,dir,d,1):A.SearchAltitude('Sun',obs,dir,d,1,alt); return t?t.date:null };
+    return {coucher:f(-1,null),civilFin:f(-1,-6),nautiqueFin:f(-1,-12),astroFin:f(-1,-18),astroDebut:f(+1,-18),nautiqueDebut:f(+1,-12),civilDebut:f(+1,-6),lever:f(+1,null)};
+  }
+  const _pct=x=>Math.round(x*100);
+  // Lignes des « Phénomènes de la nuit » pour les éclipses
+  function eclipsesNuit(A,obs,d0,d1){
+    const ev=[];
+    try{
+      const l=eclipseLune(A,obs,d0,d1);
+      if(l){
+        const lieu=l.hauteur>0?', Lune à '+Math.round(l.hauteur)+'° de hauteur':' (Lune encore sous l’horizon au maximum)';
+        const ico='<span class="evico">'+svgEclLun()+'</span>';
+        if(l.kind==='penumbral') ev.push([l.a,ico+'Éclipse de Lune par la pénombre : maximum à '+fmt(l.peak)+lieu+'. Assombrissement léger, difficile à voir.']);
+        else if(l.kind==='partial') ev.push([l.partiel[0],ico+'Éclipse partielle de Lune : phase partielle de '+fmt(l.partiel[0])+' à '+fmt(l.partiel[1])+', maximum à '+fmt(l.peak)+' ('+_pct(l.obscuration)+' % du disque dans l’ombre)'+lieu+'.']);
+        else ev.push([l.partiel[0],ico+'Éclipse totale de Lune : totalité de '+fmt(l.total[0])+' à '+fmt(l.total[1])+' (maximum à '+fmt(l.peak)+'), phase partielle de '+fmt(l.partiel[0])+' à '+fmt(l.partiel[1])+lieu+'.']);
+      }
+    }catch(e){}
+    try{
+      const s=eclipseSoleil(A,obs,new Date(d0.getTime()-6*3600e3),d1);   // éclipse de Soleil dont une partie a lieu dans le créneau du jour
+      if(s){
+        const nom=s.kind==='total'?'Éclipse totale de Soleil':s.kind==='annular'?'Éclipse annulaire de Soleil':'Éclipse partielle de Soleil';
+        const dirs=['nord','nord-nord-est','nord-est','est-nord-est','est','est-sud-est','sud-est','sud-sud-est','sud','sud-sud-ouest','sud-ouest','ouest-sud-ouest','ouest','ouest-nord-ouest','nord-ouest','nord-nord-ouest'];
+        ev.push([s.debut,'<span class="evico">'+svgEclSol+'</span>'+nom+' '+_jourTxt(s.peak)+' : début à '+fmt(s.debut)+', maximum à '+fmt(s.peak)+' ('+_pct(s.obscuration)+' % du disque masqué, Soleil à '+Math.round(s.hauteur)+'° '+(d=>/^[eo]/.test(d)?'à l’'+d:'au '+d)(dirs[Math.round(s.azimut/22.5)%16])+'), fin à '+fmt(s.fin)+'. Filtre solaire obligatoire : ne jamais regarder le Soleil sans protection, ni à l’œil nu, ni avec un instrument.']);
+      }
+    }catch(e){}
+    return ev;
+  }
+  // ---------- Calendrier du mois (1.0.1) ----------
+  // Étoiles filantes (Stellarium, GPL) : [code, nom, début, pic, fin (longitudes solaires), THZ, THZ variable min, max, AD, Déc, dérive AD, dérive Déc, vitesse, corps parent, couleur, diurne, n° IAU, indice de population]
+  const ESSAIMS=@@DATA:ESSAIMS@@, PALETTE_ESSAIMS=@@DATA:PALETTE_ESSAIMS@@;
+  const essaimFort=e=>(e[5]!=null&&e[5]>=10)||(e[7]!=null&&e[7]>=10);
+  const essaimVisible=(e,lat)=>!e[15]&&90-Math.abs(lat)+(lat>=0?e[9]:-e[9])>=10;
+  const COURT={GEM:'Gémin.',PER:'Perséi.',QUA:'Quadr.',LYR:'Lyrides',ETA:'η-Aqu.',SDA:'δ-Aqu. S',CAP:'α-Cap.',DRA:'Draco.',ORI:'Orion.',STA:'Taur. S',NTA:'Taur. N',LEO:'Léon.',URS:'Ursides',AUR:'Auri.',JBO:'Boot.',KCG:'κ-Cyg.',AND:'Andro.'};
+  let calMoisCourant=null, calOnglet='mois', calCache={};
+  const _calNuit=d=>{ const x=new Date(d.getTime()-12*3600e3); return new Date(x.getFullYear(),x.getMonth(),x.getDate()) };   // nuit (date du soir) d'un instant
+  const _cle=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  // Pictogrammes (dessins de l'application, couleurs du thème)
+  function svgLune(phase,r){   // phase en degrés : 0 nouvelle, 180 pleine ; croissante éclairée à droite
+    const c=Math.cos(phase*Math.PI/180), rx=Math.abs(c)*r, wax=phase<180, s1=wax?1:0, st=wax?(c>0?0:1):(c>0?1:0);
+    return '<svg width="'+2*r+'" height="'+2*r+'" viewBox="0 0 '+2*r+' '+2*r+'" aria-hidden="true"><circle cx="'+r+'" cy="'+r+'" r="'+r+'" fill="var(--line)"></circle><path d="M'+r+',0 A'+r+','+r+' 0 0 '+s1+' '+r+','+2*r+' A'+rx.toFixed(2)+','+r+' 0 0 '+st+' '+r+',0 Z" fill="var(--ink)"></path></svg>';
+  }
+  const svgSoleil='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="var(--accent)"></circle><path d="M7 .5v2M7 11.5v2M.5 7h2M11.5 7h2M2.4 2.4l1.4 1.4M10.2 10.2l1.4 1.4M2.4 11.6l1.4-1.4M10.2 3.8l1.4-1.4" stroke="var(--accent)" stroke-width="1.2"></path></svg>';
+  const svgPaire='<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="var(--ink)"></circle><circle cx="12.5" cy="5" r="2.4" fill="var(--accent)"></circle></svg>';
+  const svgEclSol='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1"></circle><circle cx="11.2" cy="5.6" r="4.6" fill="var(--bg)" stroke="var(--ink)" stroke-width=".9"></circle></svg>';
+  const svgEclLun=()=>'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--ink)"></circle><circle cx="3.1" cy="10.1" r="7.7" fill="var(--muted)" opacity=".75"></circle></svg>';   // un seul dessin pour toutes les éclipses de Lune
+  // Calcul d'un mois : événements datés (jour du calendrier) ou nocturnes (nuit = date du soir) ; heures de nuit noire sans Lune de chaque nuit
+  function calCalcul(A,obs,an,mo){
+    const cle=an+'-'+mo+'-'+obs.latitude.toFixed(2)+'-'+obs.longitude.toFixed(2);
+    if(calCache.cle===cle) return calCache.val;
+    const d0=new Date(an,mo,1), d1=new Date(an,mo+1,1), n=Math.round((d1-d0)/864e5), ev=[];
+    // Chaque événement est rangé dans la nuit qui commence au coucher du Soleil précédent (date du soir)
+    // Règle des créneaux : un jour va du lever du Soleil au lever suivant (la journée puis la nuit qui la suit) ;
+    // un événement d'avant l'aube appartient à la veille, un événement de la journée à son jour
+    const jourDe=t=>jourLever(A,obs,t), _calNuit=jourDe;
+    const ajoute=(t,jour,type,txt,o)=>{ if(jour>=d0&&jour<d1) ev.push(Object.assign({t,jour:jour.getDate(),type,txt},o||{})) };
+    const fin=new Date(d1.getTime()+1.5*864e5);
+    // événement à cheval sur un lever du Soleil : placé dans les deux créneaux concernés
+    const ajouteSpan=(t,a,b,type,txt,o)=>{ const ja=jourDe(a), jb=jourDe(b); ajoute(t,ja,type,txt,o); if(jb.getTime()!==ja.getTime()) ajoute(t,jb,type,txt,Object.assign({suite:true},o||{})) };
+    try{ let q=A.SearchMoonQuarter(d0); while(q.time.date<fin){ const t=q.time.date; ajoute(t,jourDe(t),'phase',['Nouvelle Lune','Premier quartier','Pleine Lune','Dernier quartier'][q.quarter],{q:q.quarter}); q=A.NextMoonQuarter(q) } }catch(e){}
+    try{ apsidesLune(A,d0,fin).forEach(a=>ajoute(a.date,jourDe(a.date),'apside',(a.type==='perigee'?'Lune au périgée':'Lune à l’apogée')+' ('+a.km.toLocaleString('fr-FR')+' km)',{p:a.type==='perigee'})) }catch(e){}
+    try{ saisons(A,an).concat(saisons(A,an+1)).forEach(x=>ajoute(x.date,jourDe(x.date),'saison',{'equinoxe-mars':'Équinoxe de printemps','solstice-juin':'Solstice d’été','equinoxe-septembre':'Équinoxe d’automne','solstice-decembre':'Solstice d’hiver'}[x.type])) }catch(e){}
+    try{   // éclipses de Lune : nuit de l'éclipse ; grisée si invisible d'ici
+      let e=A.SearchLunarEclipse(new Date(d0.getTime()-864e5));
+      while(e.peak.date<fin){ const pk=e.peak.date, v=eclipseLune(A,obs,new Date(pk.getTime()-6*3600e3),new Date(pk.getTime()+6*3600e3));
+        ajouteSpan(pk,new Date(pk.getTime()-e.sd_penum*6e4),new Date(pk.getTime()+e.sd_penum*6e4),'ecll',(e.kind==='penumbral'?'Éclipse de Lune par la pénombre':e.kind==='partial'?'Éclipse partielle de Lune':'Éclipse totale de Lune')+(v?' (maximum à '+fmt(pk)+')':' : invisible d’ici, Lune sous l’horizon'),{pen:e.kind==='penumbral',vue:!!v});
+        e=A.NextLunarEclipse(e.peak) }
+    }catch(e){}
+    try{   // éclipses de Soleil vues du lieu : jour du calendrier
+      let e=A.SearchLocalSolarEclipse(new Date(d0.getTime()-864e5),obs);
+      while(e.peak.time.date<fin){ const pk=e.peak.time.date; if(e.peak.altitude>0) ajouteSpan(pk,e.partial_begin.time.date,e.partial_end.time.date,'ecls',(e.kind==='total'?'Éclipse totale de Soleil':e.kind==='annular'?'Éclipse annulaire de Soleil':'Éclipse partielle de Soleil')+' : maximum à '+fmt(pk)+', '+Math.round((e.obscuration||0)*100)+' % du disque masqué ; filtre solaire obligatoire'); e=A.NextLocalSolarEclipse(e.peak.time,obs) }
+    }catch(e){}
+    try{   // pics des essaims forts visibles d'ici : nuit du pic
+      ESSAIMS.forEach(x=>{ if(!essaimFort(x)||!essaimVisible(x,obs.latitude)) return;
+        const t=A.SearchSunLongitude(x[3],new Date(d0.getTime()-2*864e5),n+4); if(!t) return; const pk=t.date;
+        ajoute(pk,_calNuit(pk),'pic','Pic des '+x[1]+' (THZ '+(x[5]!=null?x[5]:x[6]+' à '+x[7])+')',{code:x[0],coul:x[14]}) });
+    }catch(e){}
+    try{   // rapprochements : même calcul que la page de la nuit, nuit par nuit (16 h → 8 h)
+      // Lune et planète : chaque nuit concernée ; deux planètes (rapprochement lent, plusieurs semaines) : seulement la nuit où l'écart est le plus petit
+      const paires={};
+      for(let j=-1;j<=n+1;j++){ const t0=new Date(an,mo,j,16), t1=new Date(an,mo,j+1,8);
+        rapprochements(A,obs,t0,t1).forEach(x=>{ const txt=(x.lune?'Lune et ':x.a[2]+' et ')+x.b[2]+' à '+num(x.sep,1)+'°';
+          if(x.lune) ajoute(x.t,jourDe(x.t),'rappr',txt); else (paires[x.a[0]+'-'+x.b[0]]=paires[x.a[0]+'-'+x.b[0]]||{})[j]={x,txt} }) }
+      Object.values(paires).forEach(P=>Object.keys(P).map(Number).forEach(j=>{ const v=P[j].x.sep, av=P[j-1]?P[j-1].x.sep:Infinity, ap=P[j+1]?P[j+1].x.sep:Infinity;
+        if(v<=av&&v<ap) ajoute(P[j].x.t,jourDe(P[j].x.t),'rappr',P[j].txt+' (le plus proche)') }));
+    }catch(e){}
+    ev.sort((a,b)=>a.t-b.t);
+    // nuits : pas de 10 min de 12 h à 12 h ; classes de ciel (jour, civil, nautique, astronomique, nuit) et Lune levée
+    const nuits=[];
+    for(let j=1;j<=n;j++){
+      const t0=new Date(an,mo,j,12), seg=[], lune=[];
+      for(let k=0;k<=144;k++){ const t=new Date(t0.getTime()+k*6e5), es=A.Equator('Sun',t,obs,true,true), hs=A.Horizon(t,obs,es.ra,es.dec,'normal').altitude, em=A.Equator('Moon',t,obs,true,true), hm=A.Horizon(t,obs,em.ra,em.dec,'normal').altitude;
+        seg.push(hs>-.833?0:hs>-6?1:hs>-12?2:hs>-18?3:4); lune.push(hm>0) }
+      let noir=0; for(let k=0;k<144;k++) if(seg[k]===4&&!lune[k]) noir++;
+      nuits.push({j,seg,lune,noir:noir/6});
+    }
+    const val={an,mo,n,d0,ev,nuits};
+    calCache={cle,val}; return val;
+  }
+  function calCellMois(x,M,j){
+    const ev=M.ev.filter(e=>e.jour===j), marks=[]; let pill='';
+    ev.forEach(e=>{
+      if(e.type==='phase') marks.push(svgLune([0,90,180,270][e.q],7));
+      else if(e.type==='apside') marks.push('<span class="calap">'+(e.p?'P':'A')+'</span>');
+      else if(e.type==='saison') marks.push(svgSoleil);
+      else if(e.type==='rappr') marks.push(svgPaire);
+      else if(e.type==='ecls') marks.push(svgEclSol);
+      else if(e.type==='ecll') marks.push('<span'+(e.vue?'':' class="caldim"')+'>'+svgEclLun(e.pen)+'</span>');
+      else if(e.type==='pic'&&!pill) pill='<span class="calpill" style="background:'+(e.coul!=null?PALETTE_ESSAIMS[e.coul]:'var(--accent)')+'">'+(COURT[e.code]||e.txt.replace('Pic des ','').slice(0,6)+'.')+'</span>';
+    });
+    const nn=M.nuits[j-1], w=Math.min(100,Math.round(nn.noir/14*100));
+    const titre=ev.map(e=>e.txt).join(' ; ');
+    return '<button class="calcell'+(x?' sel':'')+'" data-nuit="'+j+'" aria-label="Nuit du '+j+(titre?' : '+esc(titre):'')+'"><span class="calnum">'+j+'</span><span class="calmarks">'+marks.join('')+'</span>'+pill+'<span class="caljauge"><i style="width:'+w+'%"></i></span></button>';
+  }
+  // Onglet Lever-coucher : une colonne par nuit, de 16 h (haut) à 9 h (bas) ; le cœur de la nuit noire commun à tout le mois est resserré (au quart) ; détail de la nuit choisie
+  let calJourLC=null;
+  function calRenduLC(A,obs,M,an,mo,body){
+    // plage horaire adaptée au mois : du coucher du Soleil le plus précoce moins 30 min au lever le plus tardif plus 30 min (heures pleines)
+    let p0=144, p1=0; M.nuits.forEach(x=>{ const a=x.seg.findIndex(v=>v>0), b=x.seg.length-1-[...x.seg].reverse().findIndex(v=>v>0); if(a>=0){ p0=Math.min(p0,a); p1=Math.max(p1,b) } });
+    const I0=Math.max(0,Math.floor((p0-3)/6)*6), I1=Math.min(144,Math.ceil((p1+3)/6)*6), K=.25, W=318, H=230, G=26, n=M.n, cw=W/n;
+    let zA=-1, zB=1e9;
+    M.nuits.forEach(x=>{ const a=x.seg.indexOf(4), b=x.seg.lastIndexOf(4); if(a<0){ zA=1e9 } else { zA=Math.max(zA,a); zB=Math.min(zB,b) } });
+    zA+=3; zB-=3; const comp=zA<zB&&zA>I0&&zB<I1;
+    const u=i=>!comp||i<=zA?i-I0:i<=zB?(zA-I0)+(i-zA)*K:(zA-I0)+(zB-zA)*K+(i-zB), UT=u(I1), PT=18, y=i=>PT+u(i)/UT*H;
+    const COUL=['var(--sky0)','var(--sky1)','var(--sky2)','var(--sky3)','var(--sky4)'];
+    const sel=selDate(), cs=calCeSoir(); if(calJourLC===null||calJourLC>n) calJourLC=(cs.getFullYear()===an&&cs.getMonth()===mo)?cs.getDate():(sel.getFullYear()===an&&sel.getMonth()===mo)?sel.getDate():1;
+    let r='';
+    M.nuits.forEach((x,k)=>{ const X=G+k*cw;
+      for(let i=I0;i<I1;){ let j=i; while(j<I1&&x.seg[j]===x.seg[i]) j++; r+='<rect x="'+X.toFixed(2)+'" y="'+y(i).toFixed(2)+'" width="'+(cw+.3).toFixed(2)+'" height="'+(y(j)-y(i)+.3).toFixed(2)+'" fill="'+COUL[x.seg[i]]+'"/>'; i=j }
+      for(let i=I0;i<I1;){ if(!x.lune[i]){ i++; continue } let j=i; while(j<I1&&x.lune[j]) j++; r+='<rect x="'+(X+cw*.3).toFixed(2)+'" y="'+y(i).toFixed(2)+'" width="'+(cw*.4).toFixed(2)+'" height="'+(y(j)-y(i)).toFixed(2)+'" fill="var(--accent)" opacity=".85"/>'; i=j }
+    });
+    if(comp){ const zh=y(zB)-y(zA); [zA,zB].forEach(z=>{ r+='<line x1="'+G+'" x2="'+(G+W)+'" y1="'+y(z).toFixed(1)+'" y2="'+y(z).toFixed(1)+'" stroke="var(--muted)" stroke-width=".8" stroke-dasharray="3 3"/>' });
+      if(zh>=18) r+='<text x="'+(G+W/2)+'" y="'+((y(zA)+y(zB))/2+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-style="italic" fill="var(--muted)">nuit noire (échelle réduite)</text>' }
+    r+='<rect id="lcSel" x="'+(G+(calJourLC-1)*cw).toFixed(2)+'" y="'+PT+'" width="'+cw.toFixed(2)+'" height="'+H+'" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
+    let dernier=-99;
+    for(let i=I0;i<=I1;i+=6){ const h=(12+i/6)%24, yy=y(i); if(comp&&i>zA&&i<zB&&(h%3)) continue; if(yy-dernier<12) continue; dernier=yy;
+      r+='<text x="'+(G-3)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="10.5" fill="var(--muted)">'+h+' h</text>' }
+    [1,5,10,15,20,25,30].filter(j=>j<=n).forEach(j=>{ r+='<text x="'+(G+(j-.5)*cw).toFixed(1)+'" y="12" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+j+'</text>' });   // numéros des jours en haut
+    const svg='<svg class="callcsvg" viewBox="0 0 '+(G+W+2)+' '+(PT+H+4)+'" role="img" aria-label="Jour, crépuscules et nuit noire de chaque nuit du mois, avec la présence de la Lune">'+r+'</svg>';
+    const sw=c=>'<span class="calsw" style="background:'+c+'"></span>';
+    const leg='<div class="callegend">'+[['jour','var(--sky0)'],['crépuscule civil','var(--sky1)'],['nautique','var(--sky2)'],['astronomique','var(--sky3)'],['nuit noire','var(--sky4)'],['Lune levée','var(--accent)']].map(([t,c])=>'<span>'+sw(c)+t+'</span>').join('')+'</div>';
+    body.innerHTML='<div class="lcwrap"><div id="calLCnuit"></div><p class="calhint expl lch">Une colonne par nuit, de '+((12+I0/6)%24)+' h (en haut) à '+((12+I1/6)%24)+' h (en bas)'+(comp?' ; le cœur de la nuit noire est resserré pour laisser la place aux crépuscules':'')+'. Fais glisser le doigt sur le graphique pour changer de nuit.</p><div class="lcg">'+svg+'</div>'+leg+'</div>';
+    // glisser le doigt (ou la souris) sur le graphique : la nuit suit le doigt ; le défilement vertical de la page reste possible
+    const sv=body.querySelector('.callcsvg'), VBW=G+W+2;
+    const choisir=ev=>{ const b=sv.getBoundingClientRect(), xv=(ev.clientX-b.left)/b.width*VBW, j=Math.max(1,Math.min(n,Math.floor((xv-G)/cw)+1));
+      if(j!==calJourLC){ calJourLC=j; $('lcSel').setAttribute('x',(G+(j-1)*cw).toFixed(2)); calTableLC(A,obs,an,mo); calAligne() } };
+    let appui=false;
+    sv.addEventListener('pointerdown',ev=>{ appui=true; try{ sv.setPointerCapture(ev.pointerId) }catch(e){} choisir(ev) });
+    sv.addEventListener('pointermove',ev=>{ if(appui) choisir(ev) });
+    ['pointerup','pointercancel','pointerleave'].forEach(t=>sv.addEventListener(t,()=>{ appui=false }));
+    calTableLC(A,obs,an,mo); requestAnimationFrame(calAligne);
+  }
+  // tableau de la nuit choisie (onglet Lever-coucher)
+  function calTableLC(A,obs,an,mo){
+    const sw=c=>'<span class="calsw" style="background:'+c+'"></span>';
+    const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], soir=new Date(an,mo,calJourLC), matin=new Date(an,mo,calJourLC+1), jt=d=>J[d.getDay()]+' '+(d.getDate()===1?'1er':d.getDate());
+    const c=crepuscules(A,obs,soir), t0=new Date(an,mo,calJourLC,12), t1=new Date(t0.getTime()+864e5);
+    // Lune : si elle est levée au coucher du Soleil, son dernier lever avant et son coucher après ; sinon son lever pendant la nuit et le coucher qui suit
+    let ml=null, mc=null;
+    try{
+      const cs=c.coucher||t0, em=A.Equator('Moon',cs,obs,true,true), haute=A.Horizon(cs,obs,em.ra,em.dec,'normal').altitude>0;
+      if(haute){ let r=A.SearchRiseSet('Moon',obs,+1,new Date(cs.getTime()-1.2*864e5),1.3); while(r){ const q=A.SearchRiseSet('Moon',obs,+1,new Date(r.date.getTime()+6e4),1.3); if(!q||q.date>cs) break; r=q } ml=r?r.date:null; const x=A.SearchRiseSet('Moon',obs,-1,cs,1.3); mc=x?x.date:null }
+      else { const r=A.SearchRiseSet('Moon',obs,+1,cs,1); if(r&&r.date<t1){ ml=r.date; const x=A.SearchRiseSet('Moon',obs,-1,r.date,1.3); mc=x?x.date:null } }
+    }catch(e){}
+    const illum=Math.round(A.Illumination('Moon',new Date(an,mo,calJourLC,22)).phase_fraction*100);
+    const cel=d=>d?fmt(d)+'<small>'+jt(d)+'</small>':'—';
+    const ligne=(c0,t,a,b)=>'<div class="calrow">'+sw(c0)+'<span class="callab">'+t+'</span><span class="calt">'+a+'</span><span class="calt">'+b+'</span></div>';
+    // nuit noire sans Lune : intervalles entre les instants remarquables
+    const pts=[c.astroFin,c.astroDebut,ml,mc].filter(Boolean).filter(d=>!c.astroFin||!c.astroDebut||(d>=c.astroFin&&d<=c.astroDebut)).sort((a,b)=>a-b), seg=[];
+    const noir=t=>{ const es=A.Equator('Sun',t,obs,true,true), em=A.Equator('Moon',t,obs,true,true); return A.Horizon(t,obs,es.ra,es.dec,'normal').altitude<-18&&A.Horizon(t,obs,em.ra,em.dec,'normal').altitude<0 };
+    for(let i=0;i+1<pts.length;i++){ const m=new Date((pts[i].getTime()+pts[i+1].getTime())/2); if(noir(m)){ if(seg.length&&seg[seg.length-1][1].getTime()===pts[i].getTime()) seg[seg.length-1][1]=pts[i+1]; else seg.push([pts[i],pts[i+1]]) } }
+    const duree=seg.reduce((s,[a,b])=>s+(b-a),0)/6e4, dtx=Math.floor(duree/60)+' h '+String(Math.round(duree%60)).padStart(2,'0');
+    // phrase courte, sur une ligne autant que possible (demande de l'utilisateur) : les dates sont déjà dans l'en-tête
+    const noirTxt=!c.astroFin?'<b>Pas de nuit complète</b> (Soleil jamais à −18°)':seg.length?'<b>Nuit sans Lune</b> : '+seg.map(([a,b])=>fmt(a)+'–'+fmt(b)).join(' et ')+' ('+dtx+')':'<b>Pas de nuit sans Lune</b> (Lune levée)';   // libellés choisis par l'utilisateur (sans le mot « noire »)
+    // titre de la nuit sur la ligne de « début » et « fin » (tableau resserré)
+    $('calLCnuit').innerHTML='<div class="calcard">'
+      +'<div class="calrow calth lchead"><h3 class="evtitle lctitre">Nuit du '+jt(soir)+' au '+jt(matin)+'</h3><span class="calt">début<small>'+jt(soir)+'</small></span><span class="calt">fin<small>'+jt(matin)+'</small></span></div>'
+      +ligne('var(--sky0)','Nuit',fmt(c.coucher),fmt(c.lever))
+      +ligne('var(--sky1)','Crépuscule civil (−6°)',fmt(c.civilFin),fmt(c.civilDebut))
+      +ligne('var(--sky2)','Crépuscule nautique (−12°)',fmt(c.nautiqueFin),fmt(c.nautiqueDebut))
+      +ligne('var(--sky3)','Crépuscule astronomique (−18°)',fmt(c.astroFin),fmt(c.astroDebut))
+      +'<div class="calrow calth lclune"><span></span><span class="callab"></span><span class="calt">lever</span><span class="calt">coucher</span></div>'
+      +ligne('var(--accent)','Lune ('+illum+' %)',cel(ml),cel(mc))
+      +'<p class="calnoir">'+sw('var(--sky4)')+'<span>'+noirTxt+'</span></p></div>';
+  }
+  // Onglet Phase lunaire : aspect et éclairement de la Lune chaque soir à 22 h, phases principales cerclées ; toucher une nuit ouvre la carte de la Lune à cette date
+  function calRenduLune(A,obs,M,an,mo,body){
+    const sel=selDate(), dec=(new Date(an,mo,1).getDay()+6)%7, J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], AB=['NL','PQ','PL','DQ'];
+    const ph=M.ev.filter(e=>e.type==='phase'), ap=M.ev.filter(e=>e.type==='apside');
+    let h='<div class="calgrid">'+['L','M','M','J','V','S','D'].map(x=>'<span class="calhd">'+x+'</span>').join('')+'<span></span>'.repeat(dec);
+    for(let j=1;j<=M.n;j++){
+      const t=new Date(an,mo,j,22), phase=A.MoonPhase(t), ill=Math.round(A.Illumination('Moon',t).phase_fraction*100), q=ph.find(e=>e.jour===j);
+      const disque=svgLune(phase,13), sl=calEstCeSoir(an,mo,j);
+      h+='<button class="calcell callune'+(sl?' sel':'')+'" data-nuit="'+j+'" aria-label="Nuit du '+j+' : Lune éclairée à '+ill+' %'+(q?', '+q.txt+' à '+fmt(q.t):'')+'"><span class="calnum calnumg">'+j+'</span><span class="'+(q?'calphase':'')+'">'+disque+'</span><span class="calill">'+ill+' %</span></button>';
+    }
+    h+='</div><p class="calhint">Aspect et éclairement de la Lune à 22 h ; cercle doré : nuit d’une phase principale.<span class="expl"> Touche une nuit pour ouvrir la carte de la Lune à cette date ; le bouton « Phases lunaires » de l’onglet Lune ramène ici.</span></p>';
+    h+='<div class="calphases">'+ph.map(e=>{ const nj=new Date(an,mo,e.jour); return '<div>'+svgLune([0,90,180,270][e.q],11)+'<b>'+AB[e.q]+'</b><span>'+J[nj.getDay()]+' '+(e.jour===1?'1er':e.jour)+'</span><span>'+fmt(e.t)+(e.t.getDate()!==e.jour?' (le '+e.t.getDate()+')':'')+'</span></div>' }).join('')+'</div>';
+    if(ap.length) h+='<div class="calaps">'+ap.map(e=>{ const nj=new Date(an,mo,e.jour); return '<div><span>'+(e.p?'Périgée':'Apogée')+'</span><b>'+J[nj.getDay()]+' '+(e.jour===1?'1er':e.jour)+' · '+fmt(e.t)+(e.t.getDate()!==e.jour?' (le '+e.t.getDate()+')':'')+'</b><span>'+esc(e.txt.replace(/^.*\(/,'').replace(')',''))+'</span></div>' }).join('')+'</div>';
+    // pleine Lune à moins d'un jour d'un périgée : diamètre apparent
+    ph.filter(e=>e.q===2).forEach(e=>{ const p=ap.find(a=>a.p&&Math.abs(a.t-e.t)<864e5); if(!p) return;
+      const v=A.GeoMoon(e.t), km=Math.hypot(v.x,v.y,v.z)*A.KM_PER_AU, diam=2*Math.atan(1737.4/km)*180/Math.PI*60, ec=Math.round(Math.abs(p.t-e.t)/36e5);
+      h+='<p class="calhint">La pleine Lune a lieu '+ec+' h '+(p.t>e.t?'avant':'après')+' le périgée : diamètre apparent de '+num(diam,1)+'′.</p>' });
+    { const iP=h.indexOf('<div class="calphases">'); if(iP>0) h='<div class="calcols"><div class="calmain">'+h.slice(0,iP)+'</div><div class="calside">'+h.slice(iP)+'</div></div>' }
+    body.innerHTML=h; requestAnimationFrame(calAligne);
+    body.querySelectorAll('.callune').forEach(b=>b.onclick=()=>{ const d=new Date(an,mo,+b.dataset.nuit); $('date').value=iso(d); followToday=($('date').value===nightIso()); calFermer(); render(); showTab('moon'); window.scrollTo(0,0) });
+  }
+  // ---------- Onglet Étoiles filantes ----------
+  // Lever du Soleil d'un jour (mémorisé par jour et par lieu) ; déclaration de fonction autonome : utilisable dès le premier affichage
+  function leverSoleil(A,obs,j){ const c=leverSoleil.c||(leverSoleil.c={}), k=j.getFullYear()+'-'+j.getMonth()+'-'+j.getDate()+'|'+obs.latitude.toFixed(2)+'|'+obs.longitude.toFixed(2);
+    if(!(k in c)){ const r=A.SearchRiseSet('Sun',obs,+1,new Date(j.getFullYear(),j.getMonth(),j.getDate()),1); c[k]=r?r.date:new Date(j.getFullYear(),j.getMonth(),j.getDate(),7) } return c[k] }
+  function jourLever(A,obs,t){   // créneau d'un instant : du lever du Soleil au lever suivant (date du jour)
+    const j=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    return t>=leverSoleil(A,obs,j)?j:new Date(j.getFullYear(),j.getMonth(),j.getDate()-1);
+  }
+  const nuitCoucher=jourLever;
+  // Périodes d'activité d'un essaim qui touchent [d0, d1[ : dates de début, de pic et de fin (Astronomy Engine, longitudes solaires)
+  function essaimPeriodes(A,e,d0,d1){
+    const r=[]; let t=new Date(d0.getTime()-130*864e5);
+    for(let k=0;k<3;k++){
+      const s=A.SearchSunLongitude(e[2],t,400); if(!s||s.date>=d1) break;
+      const f=A.SearchSunLongitude(e[4],s,200), p=A.SearchSunLongitude(e[3],s,200);
+      if(f&&f.date>=d0) r.push({s:s.date,p:p?p.date:null,f:f.date});
+      t=new Date((f?f.date:s.date).getTime()+864e5);
+    }
+    return r;
+  }
+  const NOM_PARENT=t=>t?t.replace(/Minor planet /g,'astéroïde ').replace(/Comet /g,'comète ').replace(/ and /g,' et '):null;
+  const _vitTxt=v=>v==null?'—':v+' km/s ('+(v<=35?'lents':v<=55?'moyens':'rapides')+')';
+  const _thzTxt=e=>e[5]!=null?String(e[5]):e[6]+' à '+e[7]+' (variable)';
+  // Hauteur du radiant (dérive comprise) et du Soleil, heure par heure de 18 h à 7 h, pour la nuit du soir « soir »
+  function essaimNuit(A,obs,e,soir,pic){
+    const hs=[], J=pic?(pic-0)/864e5:0;
+    for(let h=18;h<=31;h++){ const t=new Date(soir.getFullYear(),soir.getMonth(),soir.getDate(),h), dj=pic?(t-pic)/864e5:0;
+      const ra=(e[8]+(e[10]||0)*dj+360)%360, de=e[9]+(e[11]||0)*dj, hz=A.Horizon(t,obs,ra/15,de,'normal'), es=A.Equator('Sun',t,obs,true,true), em=A.Equator('Moon',t,obs,true,true);
+      hs.push({h:h%24,t,alt:hz.altitude,az:hz.azimuth,ra,de,sol:A.Horizon(t,obs,es.ra,es.dec,'normal').altitude,lune:A.Horizon(t,obs,em.ra,em.dec,'normal').altitude>0}) }
+    return hs;
+  }
+  function essaimConditions(A,obs,e,occ){
+    const soir=nuitCoucher(A,obs,occ.p), H=essaimNuit(A,obs,e,soir,occ.p), nuit=H.filter(x=>x.sol<-12&&x.alt>0);
+    const libre=nuit.filter(x=>!x.lune), choix=(libre.length?libre:nuit).slice().sort((a,b)=>b.alt-a.alt)[0]||null;
+    const ill=Math.round(A.Illumination('Moon',occ.p).phase_fraction*100);
+    const cs=A.SearchRiseSet('Sun',obs,-1,new Date(soir.getFullYear(),soir.getMonth(),soir.getDate(),12),1), t0=cs?cs.date:soir;
+    const em=A.Equator('Moon',t0,obs,true,true), haute=A.Horizon(t0,obs,em.ra,em.dec,'normal').altitude>0, ev=A.SearchRiseSet('Moon',obs,haute?-1:+1,t0,1);
+    const lune='Lune éclairée à '+ill+' %'+(ev&&ev.date-t0<15*36e5?(haute?', couchée à '+fmt(ev.date):', levée à '+fmt(ev.date)):(haute?', levée toute la nuit':', absente de la nuit'));
+    // qualité : nombre d'heures de ciel noir (Soleil sous −12°), sans Lune, radiant à plus de 20°
+    const nl=H.filter(x=>x.sol<-12&&!x.lune&&x.alt>20).length, haut=H.some(x=>x.sol<-12&&x.alt>20);
+    const qual=!haut?'défavorables (radiant trop bas)':nl>=3?'bonnes':nl>=1?'moyennes (courte fenêtre sans Lune)':(ill>=60?'difficiles (Lune très lumineuse)':'moyennes (Lune levée)');
+    // heure de la vue « Où regarder » : la première heure sombre sans Lune où le radiant dépasse 40°, sinon la meilleure heure
+    const vue=H.find(x=>x.sol<-12&&!x.lune&&x.alt>=40)||choix;
+    return {soir,H,choix,ill,lune,qual,vue};
+  }
+  function calRenduEF(A,obs,M,an,mo,body){
+    const d0=new Date(an,mo,1), d1=new Date(an,mo+1,1), n=M.n, dec=(d0.getDay()+6)%7, J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+    const nuitJ=d=>{ const x=nuitCoucher(A,obs,d); return x<d0?0:x>=d1?n+1:x.getDate() };
+    const L=[]; let invisibles=0;
+    ESSAIMS.forEach(e=>{ if(e[15]) return; const per=essaimPeriodes(A,e,d0,d1); if(!per.length) return;
+      if(!essaimVisible(e,obs.latitude)){ invisibles++; return }
+      per.forEach(o=>L.push({e,o,a:Math.max(1,nuitJ(o.s)),b:Math.min(n,nuitJ(o.f)),pk:o.p&&o.p>=d0&&o.p<d1?nuitJ(o.p):null,fort:essaimFort(e)})) });
+    // grille : semaines de lundi à dimanche ; voies recalculées pour chaque semaine
+    const cases=Array(dec).fill(0).concat(Array.from({length:n},(_,i)=>i+1)); while(cases.length%7) cases.push(0);
+    let h='<div class="calgrid">'+['L','M','M','J','V','S','D'].map(x=>'<span class="calhd">'+x+'</span>').join('')+'</div><div class="efsem">';
+    for(let w=0;w<cases.length;w+=7){
+      const sem=cases.slice(w,w+7), jours=sem.filter(Boolean), r0=jours[0], r1=jours[jours.length-1];
+      const ici=L.filter(x=>x.a<=r1&&x.b>=r0).sort((x,y)=>Math.max(x.a,r0)-Math.max(y.a,r0)||y.b-x.b), voies=[];
+      ici.forEach(x=>{ const a=Math.max(x.a,r0); let i=voies.findIndex(f=>f<a); if(i<0){ i=voies.length; voies.push(0) } voies[i]=Math.min(x.b,r1); x.v=i });
+      const RH=24+Math.max(1,voies.length)*15+4;
+      h+='<div class="efrow" style="height:'+RH+'px">'+sem.map((j,i)=>'<span class="efcase'+(j?(calEstCeSoir(an,mo,j)?' sel':''):' vide')+'" style="left:calc((100% + 3px) * '+i+' / 7);height:'+RH+'px">'+(j||'')+'</span>').join('');
+      ici.forEach(x=>{ const a=Math.max(x.a,r0), b=Math.min(x.b,r1), ca=sem.indexOf(a), cb=sem.indexOf(b), span=cb-ca+1, col=x.e[14]!=null?PALETTE_ESSAIMS[x.e[14]]:'var(--muted)';
+        const nom=span>=2?x.e[1]:(COURT[x.e[0]]||x.e[1].slice(0,6)+'.'), top=22+x.v*15;
+        const cp=x.pk&&x.pk>=a&&x.pk<=b?sem.indexOf(x.pk)-ca:-1, just=cp<0||span<2?'center':(cp<=(span-1)/2?'flex-end':'flex-start');   // le nom évite le point du pic
+        h+='<button class="efbande'+(x.fort?' fort':'')+'" data-code="'+x.e[0]+'" style="left:calc((100% + 3px) * '+ca+' / 7 + 2px);width:calc((100% + 3px) * '+span+' / 7 - 7px);top:'+top+'px;justify-content:'+just+';background:'+(x.fort?col:col+'59')+'" aria-label="'+esc(x.e[1])+' : touche pour ouvrir la fiche"><span>'+esc(nom)+'</span></button>';
+        if(x.pk&&x.pk>=r0&&x.pk<=r1) h+='<span class="efpic" style="left:calc((100% + 3px) * '+sem.indexOf(x.pk)+' / 7 + (100% + 3px) / 14 - 6.5px);top:'+top+'px"></span>' });
+      h+='</div>';
+    }
+    h+='</div><div class="callegend"><span><span class="efpic" style="position:static"></span> pic</span><span><span class="efech fort"></span> essaim fort (THZ de 10 et plus)</span><span><span class="efech"></span> essaim faible</span><span class="expl">couleur fixe par essaim, toute l’année</span>'+(invisibles?'<span>'+invisibles+' essaim'+(invisibles>1?'s':'')+' invisible'+(invisibles>1?'s':'')+' d’ici, masqué'+(invisibles>1?'s':'')+'</span>':'')+'</div><p class="calhint expl">Touche une bande pour ouvrir la fiche de l’essaim.</p>';
+    const forts=L.filter(x=>x.fort&&x.pk);
+    if(forts.length){ h+='<h3 class="evtitle">À ne pas manquer</h3>';
+      forts.forEach(x=>{ const c=essaimConditions(A,obs,x.e,x.o), nj=c.soir;
+        h+='<button class="efcarte" data-code="'+x.e[0]+'"><span class="efcoul" style="background:'+(x.e[14]!=null?PALETTE_ESSAIMS[x.e[14]]:'var(--muted)')+'"></span><span class="eftxt"><span class="eftit"><b>'+esc(x.e[1])+'</b><span>THZ '+_thzTxt(x.e)+'</span></span><span class="efsub">Pic : '+J[nj.getDay()]+' '+(nj.getDate()===1?'1er':nj.getDate())+' '+nj.toLocaleDateString('fr-FR',{month:'long'})+' · '+fmt(x.o.p)+(x.o.p.getDate()!==nj.getDate()?' (le '+(x.o.p.getDate()===1?'1er':x.o.p.getDate())+(x.o.p.getMonth()!==nj.getMonth()?' '+x.o.p.toLocaleDateString('fr-FR',{month:'long'}):'')+')':'')+'</span><span>Conditions '+c.qual+' : '+c.lune+(c.choix?' ; radiant au plus haut vers '+c.choix.h+' h ('+Math.round(c.choix.alt)+'°)':'')+'.</span></span></button>' }) }
+    { const iA=h.indexOf('<h3 class="evtitle">À ne pas manquer</h3>'); if(iA>0) h='<div class="calcols efcal"><div class="calmain">'+h.slice(0,iA)+'</div><div class="calside">'+h.slice(iA)+'</div></div>' }
+    h+='<p class="calhint expl">THZ : taux horaire zénithal, nombre de météores par heure pour un radiant au zénith sous un ciel parfait. Données des essaims : Stellarium (GPL).</p>';
+    body.innerHTML=h; requestAnimationFrame(calAligne);
+    body.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{ const x=L.find(y=>y.e[0]===b.dataset.code); calFicheEssaim(A,obs,x.e,x.o,body); window.scrollTo(0,$('cal').offsetTop) });
+  }
+  // Graine stable par essaim pour le dessin des traînées
+  const _alea=g=>()=>{ g=(g*1103515245+12345)%2147483648; return g/2147483648 };
+  // Vue du ciel vers le radiant : étoiles et figures de l'application, horizon, 16 traînées dessinées le long de grands cercles issus du radiant
+  function vueRadiant(A,obs,e,x){
+    const W=358,H=280,F=150,AZ0=x.az,ALT0=Math.max(20,Math.min(45,x.alt-16)),rd=Math.PI/180;
+    const vec=(al,az)=>[Math.cos(al*rd)*Math.sin(az*rd),Math.cos(al*rd)*Math.cos(az*rd),Math.sin(al*rd)];
+    const c0=vec(ALT0,AZ0), dr=[Math.cos(AZ0*rd),-Math.sin(AZ0*rd),0], up=[c0[1]*dr[2]-c0[2]*dr[1],c0[2]*dr[0]-c0[0]*dr[2],c0[0]*dr[1]-c0[1]*dr[0]].map((v,i,a)=>a[2]<0?-v:v);
+    const pr=(al,az)=>{ const v=vec(al,az), d=v[0]*c0[0]+v[1]*c0[1]+v[2]*c0[2]; if(d<=-.3) return null; const k=2/(1+d); return [W/2+k*(v[0]*dr[0]+v[1]*dr[1]+v[2]*dr[2])*F, H*.56-k*(v[0]*up[0]+v[1]*up[1]+v[2]*up[2])*F] };
+    const ok=p=>p&&p[0]>-10&&p[0]<W+10&&p[1]>-10&&p[1]<H+10, t=x.t, hz=(ra,de)=>{ const q=A.Horizon(t,obs,ra/15,de,'normal'); return [q.altitude,q.azimuth] };
+    let o='';
+    Object.values(SKY_CONS).forEach(c=>c.l.forEach(l=>{ let pp=null; for(let i=0;i<l.length;i+=2){ const p=pr(...hz(l[i]/20,l[i+1]/20)); if(ok(p)&&ok(pp)&&Math.abs(p[0]-pp[0])<200) o+='<line x1="'+pp[0].toFixed(1)+'" y1="'+pp[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--sky1)" stroke-width=".8" opacity=".8"/>'; pp=p } }));
+    // étiquettes sans chevauchement : noms des constellations d'abord ; noms des étoiles brillantes seulement sur une grande carte, s'ils ne chevauchent rien
+    const etiq=[], libre=(x,y,w,h)=>!etiq.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h), grande=(($('calBody')||{}).clientWidth||0)>=500, noms=[];
+    SKY_STARS.forEach(sv=>{ const m=sv[2]/10; if(m>4.8) return; const [al,az]=hz(sv[0]/20,sv[1]/20); if(al<0) return; const p=pr(al,az); if(!ok(p)) return;
+      o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+Math.max(.6,3.2-.55*m).toFixed(1)+'" fill="var(--ink)"/>';
+      if(grande&&sv[3]&&m<1.7) noms.push([p,sv[3]]) });
+    Object.values(SKY_CONS).forEach(c=>{ const [al,az]=hz(c.d[0],c.d[1]), p=pr(al,az); if(!(al>3&&ok(p)&&p[0]>20&&p[0]<W-40)) return;
+      const w=c.n.length*6.3, x=p[0], y=p[1]-10; if(!libre(x,y,w,13)) return; etiq.push([x,y,w,13]);
+      o+='<text x="'+x.toFixed(1)+'" y="'+p[1].toFixed(1)+'" font-size="11.5" font-style="italic" fill="var(--sky0)" style="font-family:var(--serif)">'+esc(c.n)+'</text>' });
+    noms.forEach(([p,n])=>{ const x=p[0]+5, y=p[1]-13, w=n.length*5.6; if(!libre(x,y,w,12)) return; etiq.push([x,y,w,12]);
+      o+='<text x="'+x.toFixed(1)+'" y="'+(p[1]-4).toFixed(1)+'" font-size="10.5" fill="var(--muted)">'+esc(n)+'</text>' });
+    const dest=(al,az,b,d)=>{ const a1=al*rd,z1=az*rd,bb=b*rd,dd=d*rd, a2=Math.asin(Math.sin(a1)*Math.cos(dd)+Math.cos(a1)*Math.sin(dd)*Math.cos(bb)); return [a2/rd,((z1+Math.atan2(Math.sin(bb)*Math.sin(dd)*Math.cos(a1),Math.cos(dd)-Math.sin(a1)*Math.sin(a2)))/rd+360)%360] };
+    const R=_alea([...e[0]].reduce((s,c)=>s*31+c.charCodeAt(0),7)), ch=[5,9,13,18]; let defs='', tr='';
+    for(let k=0;k<16;k++){ const b=k*22.5+(R()-.5)*9, d0=ch[Math.floor(R()*4)]+R()*4, L=10+d0*(.7+R()*.3); let a1=dest(x.alt,x.az,b,d0), a2=dest(x.alt,x.az,b,d0+L);
+      if(a1[0]<1) continue; if(a2[0]<1){ let lo=d0,hi=d0+L; for(let i=0;i<20;i++){ const m=(lo+hi)/2; if(dest(x.alt,x.az,b,m)[0]<1) hi=m; else lo=m } a2=dest(x.alt,x.az,b,lo) }
+      const p=pr(...a1), q=pr(...a2); if(!ok(p)||!ok(q)) continue; const w=.9+d0/30, id='efg'+k;
+      defs+='<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".6" style="stop-color:var(--accent);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.75"/></linearGradient>';
+      tr+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="url(#'+id+')" stroke-width="'+(w*2.5).toFixed(1)+'" stroke-linecap="round" opacity=".08"/><line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="url(#'+id+')" stroke-width="'+w.toFixed(1)+'" stroke-linecap="round"/><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(w*.6).toFixed(1)+'" fill="var(--accent)" opacity=".8"/>' }
+    const rp=pr(x.alt,x.az), rad=rp?'<circle cx="'+rp[0].toFixed(1)+'" cy="'+rp[1].toFixed(1)+'" r="8" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><circle cx="'+rp[0].toFixed(1)+'" cy="'+rp[1].toFixed(1)+'" r="1.8" fill="var(--accent)" opacity=".7"/>':'';
+    let sol=''; for(let az=AZ0-80;az<=AZ0+80;az+=2){ const p=pr(.15+.2*Math.sin(az/7)+.1*Math.sin(az/2.3),az); if(p) sol+=(sol?' L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1) }
+    sol+=' L'+(W+20)+','+(H+20)+' L-20,'+(H+20)+' Z';
+    // bandeau d'azimut sous la carte, comme Détail planète et Ciel profond : directions prises sur l'horizon (visible sur la carte), repère doré sous le radiant
+    let band=''; try{ band=azBand(a=>{ const p=pr(0,a); return p?p[0]:null },W,H+4,x.az,rp?rp[0]:null,x.az) }catch(er){}
+    return '<svg class="efvue" viewBox="0 0 '+W+' '+(H+AZB)+'" role="img" aria-label="Ciel vers le radiant des '+esc(e[1])+'"><defs>'+defs+'<clipPath id="efclip"><rect width="'+W+'" height="'+H+'" rx="10"/></clipPath></defs><g clip-path="url(#efclip)"><rect width="'+W+'" height="'+H+'" fill="var(--sky4)"/>'+o+tr+rad+'<path class="efsol" d="'+sol+'"/></g><rect x=".5" y=".5" width="'+(W-1)+'" height="'+(H-1)+'" rx="10" fill="none" stroke="var(--line)"/>'+band+'</svg>';
+  }
+  function calFicheEssaim(A,obs,e,occ,body){
+    const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], c=essaimConditions(A,obs,e,occ), nj=c.soir, lend=new Date(nj.getFullYear(),nj.getMonth(),nj.getDate()+1);
+    const jt=d=>J[d.getDay()]+' '+(d.getDate()===1?'1er':d.getDate()), dt=d=>d.getDate()+(d.getDate()===1?'er':'')+' '+d.toLocaleDateString('fr-FR',{month:'short'});
+    const jm=d=>jt(d)+' '+d.toLocaleDateString('fr-FR',{month:'long'});   // avec le mois : « mar. 17 novembre »
+    const nuitTxt=nj.getMonth()===lend.getMonth()?jt(nj)+' au '+jm(lend):jm(nj)+' au '+jm(lend);   // « sam. 12 au dim. 13 décembre », ou « lun. 30 novembre au mar. 1er décembre »
+    const x=c.choix, pid=e[17]||2.5;   // indice de population de l'essaim (2,5 s'il manque)
+    const cst=A.Constellation(e[8]/15,e[9]), dans=(SKY_CONS[cst.symbol]||{}).n||cst.name;
+    const fac=x?Math.sin(x.alt*Math.PI/180)/Math.pow(pid,6.5-6):0, rnd=v=>v>=20?Math.round(v/5)*5:Math.max(0,Math.round(v));
+    const taux=!x?'—':e[5]!=null?'environ '+rnd(e[5]*fac)+' par heure':'de '+rnd(e[6]*fac)+' à '+rnd(e[7]*fac)+' par heure';
+    const kv=(a,b)=>'<div class="efkv"><span>'+a+'</span><b>'+b+'</b></div>';   // une ligne : libellé à gauche, valeur à droite
+    const hAD=Math.floor(e[8]/15), mAD=Math.round((e[8]/15-hAD)*60);
+    let barres='';
+    const best=c.H.filter(y=>y.sol<-12&&!y.lune&&y.alt>0).sort((a,b)=>b.alt-a.alt).slice(0,4).map(y=>y.h);
+    c.H.forEach(y=>{ const coul=y.sol>-12?'var(--line)':y.lune?'var(--muted)':best.includes(y.h)?'var(--accent)':'var(--sky0)';
+      barres+='<div class="efbar"><div><i style="height:'+Math.max(1,y.alt*.95).toFixed(0)+'px;background:'+coul+'"></i></div><span>'+y.h+'</span></div>' });
+    body.innerHTML='<h2 class="eftitre">'+esc(e[1])+' <span class="efid">'+(e[16]?'essaim IAU n° '+e[16]+' · ':'')+'code '+e[0]+'</span></h2>'
+      +'<div class="efpicc">'+(occ.p.getDate()===nj.getDate()&&occ.p.getHours()>=10&&occ.p.getHours()<16?'Pic : '+jm(nj)+' vers '+fmt(occ.p)+', en journée ; nuit d’observation du '+nuitTxt+'.':'Pic : nuit du '+nuitTxt+', vers '+fmt(occ.p)+'.')+'<br>Conditions '+c.qual+' : '+c.lune+'.</div>'
+      +'<div class="efkvs">'+kv('THZ au pic',_thzTxt(e))+kv('Vitesse',_vitTxt(e[12]))+kv('Activité','du '+dt(occ.s)+' au '+dt(occ.f))+kv('Radiant',hAD+' h '+String(mAD).padStart(2,'0')+' min, '+(e[9]>=0?'+':'−')+Math.abs(Math.round(e[9]))+'° ('+dans+')')+kv('Corps parent',NOM_PARENT(e[13])||'inconnu')+kv('Taux attendu'+(x?' à '+x.h+' h':''),taux)+'</div>'
+      +(c.vue?'<h3 class="evtitle">Où regarder</h3>'+vueRadiant(A,obs,e,c.vue)+'<p class="calhint">Vue vers '+(['le nord','le nord-est','l’est','le sud-est','le sud','le sud-ouest','l’ouest','le nord-ouest'][Math.round(c.vue.az/45)%8])+', '+jt(c.vue.t)+' à '+c.vue.h+' h : le radiant (cercle doré) est à '+Math.round(c.vue.alt)+'° de hauteur. Regarde à 40–50° du radiant.<span class="expl"> Les traînées semblent toutes partir de lui et sont d’autant plus longues qu’elles en sont loin. Traînées dessinées pour l’exemple ; étoiles à leur vraie place.</span></p>':'<p class="calhint">Le radiant reste trop bas cette nuit depuis ton lieu.</p>')
+      +'<h3 class="evtitle">Hauteur du radiant cette nuit</h3><div class="efbars">'+barres+'</div>'
+      +'<div class="callegend"><span><span class="calsw" style="background:var(--muted)"></span>Lune levée</span><span><span class="calsw" style="background:var(--sky0)"></span>ciel noir sans Lune</span><span><span class="calsw" style="background:var(--accent)"></span>meilleures heures</span><span><span class="calsw" style="background:var(--line)"></span>crépuscule ou jour</span></div>'
+      +'<p class="calhint expl">Taux attendu : estimation pour un ciel de magnitude limite 6 (THZ × sinus de la hauteur du radiant ÷ r<sup>6,5 − 6</sup>, r = '+num(pid,1)+' : indice de population de l’essaim). Données de l’essaim : Stellarium (GPL) ; dates calculées pour '+occ.p.getFullYear()+'.</p>';
+    { const k=[...body.children], iv=k.findIndex(x=>x.classList.contains('efvue')), cols=['efc1','efc2','efc3'].map(c=>{ const d=document.createElement('div'); d.className=c; return d });
+      // efc1 : « Où regarder » et la carte ; efc2 : nom, pic, tableau, légende de la carte ; efc3 : hauteur du radiant (sous efc2, ou 3e colonne sur très grand écran)
+      k.forEach((x,n)=>cols[(n===iv||n===iv-1)?0:(n<iv-1||n===iv+1)?1:2].appendChild(x)); const w=document.createElement('div'); w.className='efcols'; cols.forEach(c=>w.appendChild(c)); body.appendChild(w) }
+  }
+  // Grand écran : la colonne de droite commence au niveau des cases et finit avec elles, son contenu réparti sur la hauteur ;
+  // Lever-coucher : tableau de la nuit à la hauteur du graphique ; texte du graphique à taille constante à l'écran (tous formats)
+  function calAligne(){
+    const body=$('calBody'); if(!body) return; const large=matchMedia('(min-width:1000px)').matches;
+    const sv=body.querySelector('.callcsvg');
+    if(sv){ const vb=sv.viewBox.baseVal.width, k=sv.getBoundingClientRect().width/vb; if(k>0) sv.querySelectorAll('text').forEach(t=>{ if(!t.dataset.fs) t.dataset.fs=t.getAttribute('font-size'); t.setAttribute('font-size',(Math.min(+t.dataset.fs,11.5/k)).toFixed(2)) }) }
+    body.querySelectorAll('.calcols').forEach(c=>{
+      const main=c.querySelector('.calmain'), side=c.querySelector('.calside'); if(!main||!side) return;
+      side.style.marginTop=''; side.style.height=''; side.classList.remove('calreparti');
+      if(!large) return;
+      const cells=main.querySelectorAll('.calcell,.efcase:not(.vide)'); if(!cells.length) return;
+      const m=main.getBoundingClientRect(), haut=Math.min(...[...cells].map(x=>x.getBoundingClientRect().top)), bas=Math.max(...[...cells].map(x=>x.getBoundingClientRect().bottom));
+      side.style.marginTop=(haut-m.top)+'px';
+      if(!c.classList.contains('efcal')){ side.style.height=(bas-haut)+'px'; side.classList.add('calreparti') }
+    });
+    const card=body.querySelector('#calLCnuit .calcard');
+    if(card){ card.style.height=''; card.classList.remove('calreparti'); if(large&&sv){ const r=sv.getBoundingClientRect(), t=card.getBoundingClientRect(); if(r.bottom>t.bottom){ card.style.height=(r.bottom-t.top)+'px'; card.classList.add('calreparti') } } }
+  }
+  addEventListener('resize',()=>{ if($('cal')&&!$('cal').hidden) calAligne() });
+  function calRendu(){
+    if(!pos||typeof Astronomy==='undefined'||!calMoisCourant) return;
+    const A=Astronomy, obs=new A.Observer(pos.lat,pos.lon,0), [an,mo]=calMoisCourant;
+    $('calTitle').textContent=new Date(an,mo,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    $('calPlace').textContent=$('skyPlace').textContent;
+    document.querySelectorAll('.caltabs .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cal===calOnglet)));
+    const body=$('calBody');
+    if(calOnglet==='lc'){ body.innerHTML='<p class="calhint">Calcul du mois…</p>'; setTimeout(()=>calRenduLC(A,obs,calCalcul(A,obs,an,mo),an,mo,body),30); return }
+    if(calOnglet==='lune'){ body.innerHTML='<p class="calhint">Calcul du mois…</p>'; setTimeout(()=>calRenduLune(A,obs,calCalcul(A,obs,an,mo),an,mo,body),30); return }
+    if(calOnglet==='ef'){ body.innerHTML='<p class="calhint">Calcul du mois…</p>'; setTimeout(()=>calRenduEF(A,obs,calCalcul(A,obs,an,mo),an,mo,body),30); return }
+    if(calOnglet!=='mois'){ body.innerHTML='<p class="calhint">En préparation.</p>'; return }
+    body.innerHTML='<p class="calhint">Calcul du mois…</p>';
+    setTimeout(()=>{
+      const M=calCalcul(A,obs,an,mo), sel=selDate(), dec=(new Date(an,mo,1).getDay()+6)%7;
+      let h='<div class="calgrid">'+['L','M','M','J','V','S','D'].map(x=>'<span class="calhd">'+x+'</span>').join('')+'<span></span>'.repeat(dec);
+      for(let j=1;j<=M.n;j++) h+=calCellMois(calEstCeSoir(an,mo,j),M,j);
+      h+='</div><div class="callegend"><span>'+svgLune(180,7)+' phase</span><span><span class="calpill" style="background:var(--c-dso)">Gémin.</span> pic d’étoiles filantes</span><span>'+svgPaire+' rapprochement</span><span><span class="calap">P</span> périgée, <span class="calap">A</span> apogée</span><span>'+svgSoleil+' équinoxe, solstice</span><span>'+svgEclSol+' éclipse de Soleil</span><span>'+svgEclLun(false)+' éclipse de Lune</span><span><span class="caljauge" style="width:1.6rem;margin:0"><i style="width:100%"></i></span> heures de nuit noire sans Lune</span></div>'
+        +'<p class="calhint expl">Chaque case va du lever du Soleil au lever suivant : la journée puis la nuit qui la suit (un événement d’avant l’aube appartient à la veille). Touche une case pour ouvrir cette nuit dans le Système solaire.</p>';
+      const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+      h+='<h3 class="evtitle">Ce mois-ci</h3>'+(M.ev.length?'<ul class="events">'+M.ev.map(e=>{ const nj=new Date(an,mo,e.jour), autre=e.t.getDate()!==e.jour||e.t.getMonth()!==mo; return '<li><b>'+J[nj.getDay()]+' '+(e.jour===1?'1er':e.jour)+' · '+fmt(e.t)+(autre?' (le '+(e.t.getDate()===1?'1er':e.t.getDate())+(e.t.getMonth()!==mo?' '+e.t.toLocaleDateString('fr-FR',{month:'short'}):'')+')':'')+'</b> '+esc(e.txt)+(e.suite?' (suite)':'')+'</li>' }).join('')+'</ul>':'<p class="nightq">Rien de particulier ce mois-ci.</p>');
+      { const iL=h.indexOf('<div class="callegend">'), iC=h.indexOf('<h3 class="evtitle">Ce mois-ci</h3>'); if(iL>0&&iC>iL) h='<div class="calcols"><div class="calmain">'+h.slice(0,iL)+'</div><div class="calside">'+h.slice(iL,iC)+'</div></div>'+h.slice(iC) }   // tablette : deux colonnes
+      body.innerHTML=h; requestAnimationFrame(calAligne);
+      body.querySelectorAll('.calcell').forEach(b=>b.onclick=()=>{ const d=new Date(an,mo,+b.dataset.nuit); $('date').value=iso(d); followToday=($('date').value===nightIso()); calFermer(); render(); window.scrollTo(0,0) });
+    },30);
+  }
+  function calOuvrir(onglet){ calJourLC=null; calOnglet=onglet||'mois'; const d=selDate(); calMoisCourant=[d.getFullYear(),d.getMonth()]; $('sky').hidden=true; $('cal').hidden=false; document.querySelector('#tab-sys .poweredby').hidden=true; window.scrollTo(0,0); calRendu() }
+  function calFermer(){ $('cal').hidden=true; $('sky').hidden=false; document.querySelector('#tab-sys .poweredby').hidden=false }
+  // Nuit en cours (date du soir) : encadrée dans les quatre onglets
+  const calCeSoir=()=>{ const [y,m,d]=nightIso().split('-').map(Number); return new Date(y,m-1,d) };
+  const calEstCeSoir=(an,mo,j)=>{ const c=calCeSoir(); return c.getFullYear()===an&&c.getMonth()===mo&&c.getDate()===j };
+  // Prochaines éclipses visibles du lieu (mémorisées par lieu et par jour)
+  let _prochEcl={};
+  function prochainesEclipses(A,obs,d0){
+    const k=d0.toDateString()+'|'+obs.latitude.toFixed(2)+'|'+obs.longitude.toFixed(2); if(_prochEcl.k===k) return _prochEcl.v;
+    const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], jt=d=>J[d.getDay()]+' '+(d.getDate()===1?'1er':d.getDate())+' '+d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    let lune=null, sol=null;
+    try{ let e=A.SearchLunarEclipse(d0); for(let i=0;i<12&&!lune;i++){ const pk=e.peak.date; if(eclipseLune(A,obs,new Date(pk.getTime()-6*3600e3),new Date(pk.getTime()+6*3600e3))) lune={pk,kind:e.kind}; else e=A.NextLunarEclipse(e.peak) } }catch(x){}
+    try{ let e=A.SearchLocalSolarEclipse(d0,obs); for(let i=0;i<12&&!sol;i++){ if(e.peak.altitude>0) sol={pk:e.peak.time.date,kind:e.kind,ob:e.obscuration||0}; else e=A.NextLocalSolarEclipse(e.peak.time,obs) } }catch(x){}
+    const t=[];
+    if(lune){ const n=new Date(lune.pk.getTime()-12*3600e3); t.push('<span class="evico">'+svgEclLun()+'</span>de Lune'+({penumbral:' par la pénombre',partial:' partielle',total:' totale'}[lune.kind]||'')+', nuit du '+jt(n)) }
+    if(sol) t.push('<span class="evico">'+svgEclSol+'</span>de Soleil'+({partial:' partielle',annular:' annulaire',total:' totale'}[sol.kind]||'')+', '+jt(sol.pk)+' ('+Math.round(sol.ob*100)+' % du disque masqué)');
+    const v=t.length?'<p class="nightq proch">Prochaines éclipses visibles d’ici : '+t.join(' ; ')+'.</p>':'';
+    _prochEcl={k,v}; return v;
+  }
+  // Rapprochements vus du lieu, pendant la nuit (Soleil à plus de 6° sous l'horizon, les deux astres à plus de 5° de hauteur) :
+  // Lune – planète à moins de 5°, planètes entre elles à moins de 3° ; minimum cherché toutes les 20 minutes puis affiné à 2 minutes près
+  function rapprochements(A,obs,t0,t1){
+    const rd=Math.PI/180, corps=[['Moon','la Lune','Lune']].concat(PLANETS.filter(p=>p[0]!=='Pluto').map(p=>[p[0],p[1],p[1]]));
+    const vise=(b,t)=>{ const e=A.Equator(b,t,obs,true,true), h=A.Horizon(t,obs,e.ra,e.dec,'normal'), a=e.ra*15*rd, d=e.dec*rd; return {v:[Math.cos(d)*Math.cos(a),Math.cos(d)*Math.sin(a),Math.sin(d)],alt:h.altitude} };
+    const nuit=t=>{ const e=A.Equator('Sun',t,obs,true,true); return A.Horizon(t,obs,e.ra,e.dec,'normal').altitude<=-6 };
+    const ecart=(P,Q)=>P.alt<5||Q.alt<5?null:Math.acos(Math.min(1,P.v[0]*Q.v[0]+P.v[1]*Q.v[1]+P.v[2]*Q.v[2]))/rd;
+    const best={};
+    for(let t=t0.getTime();t<=t1.getTime();t+=20*6e4){ const d=new Date(t); if(!nuit(d)) continue; const P=corps.map(([b])=>vise(b,d));
+      for(let a=0;a<corps.length;a++)for(let b=a+1;b<corps.length;b++){ const s=ecart(P[a],P[b]), lim=a===0?5:3, k=a+'-'+b; if(s!=null&&s<=lim&&(!best[k]||s<best[k].sep)) best[k]={sep:s,t:d,a,b} } }
+    return Object.values(best).map(x=>{ for(let k=-10;k<=10;k++){ const d=new Date(x.t.getTime()+k*12e4); if(d<t0||d>t1||!nuit(d)) continue; const s=ecart(vise(corps[x.a][0],d),vise(corps[x.b][0],d)); if(s!=null&&s<x.sep){ x.sep=s; x.t2=d } }
+      return {t:x.t2||x.t, sep:x.sep, lune:x.a===0, a:corps[x.a], b:corps[x.b]} });
+  }
   function nightReport(c){
     const {A,obs,times,sunAlt,mAlt,goodBy}=c, N=times.length-1, ev=[], rd=Math.PI/180;
     const runsOf=arr=>{const r=[];let s=-1;arr.forEach((v,i)=>{if(v&&s<0)s=i;if(!v&&s>=0){r.push([s,i-1]);s=-1}});if(s>=0)r.push([s,arr.length-1]);return r};
     const cross=(arr,th,i)=>{const a=arr[i-1],b=arr[i];return new Date(times[i-1].getTime()+(times[i]-times[i-1])*(a-th)/(a-b))};
-    // Nuit noire (Soleil à plus de 18° sous l'horizon) et présence de la Lune
-    let dS=null,dE=null;
-    for(let i=1;i<=N;i++){
-      if(!dS&&sunAlt[i-1]>=-18&&sunAlt[i]<-18) dS=cross(sunAlt,-18,i);
-      if(sunAlt[i-1]<-18&&sunAlt[i]>=-18) dE=cross(sunAlt,-18,i);
-    }
-    const ill=A.Illumination('Moon',times[N>>1]).phase_fraction, ip=Math.round(ill*100);
+    // Nuit noire (Soleil à plus de 18° sous l'horizon) et présence de la Lune : instants exacts, mêmes calculs que l'onglet Lever-coucher de la vue mois
+    const soirJ=new Date(times[0].getFullYear(),times[0].getMonth(),times[0].getDate()), crep=crepuscules(A,obs,soirJ);
+    let dS=crep.astroFin, dE=crep.astroDebut;
+    if(dS&&!(dS<times[N])) dS=null;
+    const ill=A.Illumination('Moon',new Date(soirJ.getFullYear(),soirJ.getMonth(),soirJ.getDate(),22)).phase_fraction, ip=Math.round(ill*100);   // à 22 h, comme la vue mois
     let q;
     if(!dS) q='Pas de nuit noire : le Soleil ne descend pas à 18° sous l\'horizon.';
     else {
-      const darkN=sunAlt.filter(a=>a<-18).length, free=runsOf(sunAlt.map((a,i)=>a<-18&&mAlt[i]<0));
-      const freeN=free.reduce((s,[a,b])=>s+b-a+1,0);
-      const mUp=runsOf(sunAlt.map((a,i)=>a<-18&&mAlt[i]>=0)), iv=r=>r.map(([a,b])=>'de '+fmt(times[a])+' à '+fmt(times[b])).join(' et ');
-      q='Nuit noire de '+fmt(dS)+' à '+fmt(dE||times[N])+'. ';
-      if(freeN>=darkN-2) q+='Lune absente : idéal pour le ciel profond.';
+      if(!dE||dE>times[N]) dE=times[N];
+      // levers et couchers de la Lune pendant la nuit noire, puis classement de chaque intervalle (Lune levée ou non)
+      const pts=[dS,dE]; ['+1','-1'].forEach(dir=>{ let t=dS; for(let k=0;k<3;k++){ const r=A.SearchRiseSet('Moon',obs,+dir,t,1); if(!r||r.date>=dE) break; pts.push(r.date); t=new Date(r.date.getTime()+6e4) } });
+      pts.sort((x,y)=>x-y);
+      const haute=t=>{ const e=A.Equator('Moon',t,obs,true,true); return A.Horizon(t,obs,e.ra,e.dec,'normal').altitude>0 };
+      const free=[], mUp=[];
+      for(let i=0;i+1<pts.length;i++){ if(pts[i+1]-pts[i]<6e4) continue; const m=new Date((pts[i].getTime()+pts[i+1].getTime())/2), tab=haute(m)?mUp:free, der=tab[tab.length-1];
+        if(der&&der[1].getTime()===pts[i].getTime()) der[1]=pts[i+1]; else tab.push([pts[i],pts[i+1]]) }
+      const iv=r=>r.map(([x,y])=>'de '+fmt(x)+' à '+fmt(y)).join(' et ');
+      q='Nuit noire de '+fmt(dS)+' à '+fmt(dE)+'. ';
+      if(!mUp.length) q+='Lune absente : idéal pour le ciel profond.';
       else if(!free.length) q+='La Lune (éclairée à '+ip+' %) est levée pendant toute la nuit noire : ciel profond gêné, idéal pour la Lune et les planètes.';
-      else q+='Ciel noir sans Lune '+iv(free)+' ; Lune (éclairée à '+ip+' %'+(ill<0.2?', gêne faible':'')+') présente '+iv(mUp)+'.';
+      else {   // dans l'ordre chronologique : « Ciel noir sans Lune de … à …, puis Lune (…) présente de … à … »
+        const lune='Lune (éclairée à '+ip+' %'+(ill<0.2?', gêne faible':'')+') présente', seg=free.map(r=>[r,'ciel noir sans Lune']).concat(mUp.map(r=>[r,lune])).sort((x,y)=>x[0][0]-y[0][0]);
+        const txt=seg.map(([r,n])=>n+' de '+fmt(r[0])+' à '+fmt(r[1])).join(', puis '); q+=txt.charAt(0).toUpperCase()+txt.slice(1)+'.' }
     }
     const nightOK=t=>{const i=Math.round((t-times[0])/(times[N]-times[0])*N); return i>=0&&i<=N&&sunAlt[i]<-6};
     const visIdx=t=>Math.max(0,Math.min(N,Math.round((t-times[0])/(times[N]-times[0])*N)));
@@ -4944,30 +5663,16 @@ if(!window.ONLINE_PREVIEW){
         }
       }
     }catch(e){}
-    // Rapprochements (Lune – planète à moins de 5°, planètes entre elles à moins de 3°)
-    try{
-      const bodies=[['Moon','la Lune']].concat(PLANETS.filter(p=>p[0]!=='Pluto').map(p=>[p[0],p[1]]));
-      const best={};
-      for(let i=0;i<=N;i+=18){
-        if(sunAlt[i]>-6) continue;
-        const t=times[i], P=bodies.map(([b])=>{const e=A.Equator(b,t,obs,true,true),h=A.Horizon(t,obs,e.ra,e.dec,'normal');const a=e.ra*15*rd,d=e.dec*rd;return {v:[Math.cos(d)*Math.cos(a),Math.cos(d)*Math.sin(a),Math.sin(d)],alt:h.altitude}});
-        for(let a=0;a<bodies.length;a++)for(let b=a+1;b<bodies.length;b++){
-          if(P[a].alt<5||P[b].alt<5) continue;
-          const sep=Math.acos(Math.min(1,P[a].v[0]*P[b].v[0]+P[a].v[1]*P[b].v[1]+P[a].v[2]*P[b].v[2]))/rd;
-          const lim=a===0?5:3, key=a+'-'+b;
-          if(sep<=lim&&(!best[key]||sep<best[key].sep)) best[key]={sep,t,a,b};
-        }
-      }
-      Object.values(best).forEach(x=>{
-        const A1=bodies[x.a][1], B1=bodies[x.b][1];
-        ev.push([x.t,'Rapprochement '+(x.a===0?'de la Lune et de ':'de '+A1+' et de ')+B1+' : '+num(x.sep)+'° d\'écart.']);
-      });
-    }catch(e){}
+    // Éclipses de Lune et de Soleil (1.0.1)
+    { const jj=new Date(times[0].getFullYear(),times[0].getMonth(),times[0].getDate()), lv=leverSoleil(A,obs,jj), lv2=leverSoleil(A,obs,new Date(jj.getFullYear(),jj.getMonth(),jj.getDate()+1));
+      eclipsesNuit(A,obs,lv,lv2).forEach(x=>ev.push(x)) }   // créneau du jour : du lever du Soleil au lever suivant
+    // Rapprochements (fonction commune avec la vue mois)
+    try{ rapprochements(A,obs,times[0],times[N]).forEach(x=>ev.push([x.t,'Rapprochement '+(x.lune?'de la Lune et de ':'de '+x.a[1]+' et de ')+x.b[1]+' : '+num(x.sep)+'° d\'écart.'])) }catch(e){}
     try{ const oi=new A.Observer(obs.latitude,obs.longitude,posAlt()); issObs=oi; issEnsure(oi); issSitesEnsure(); issNightEvents(times[0].getTime(),times[N].getTime()).forEach(x=>ev.push(x)) }catch(e){}
     ev.sort((a,b)=>a[0]-b[0]);
     nightQ=q;
     return '<p class="nightq">'+q+'</p><h3 class="evtitle">Phénomènes de la nuit</h3>'
-      +(ev.length?'<ul class="events">'+ev.map(e=>'<li><b>'+fmt(e[0])+'</b> '+e[1]+'</li>').join('')+'</ul>':'<p class="nightq">Pas de phénomène particulier cette nuit.</p>')+issSitesHtml()+issZoneHtml();
+      +(ev.length?'<ul class="events">'+ev.map(e=>'<li><b>'+fmt(e[0])+'</b> '+e[1]+'</li>').join('')+'</ul>':'<p class="nightq">Pas de phénomène particulier cette nuit.</p>')+(()=>{ try{ return prochainesEclipses(A,obs,times[0]) }catch(e){ return '' } })()+issSitesHtml()+issZoneHtml();
   }
   let nightQ='';
 
@@ -5032,13 +5737,13 @@ if(!window.ONLINE_PREVIEW){
     }
     return inside;
   }
-  // Ligne « Vue depuis » du Système solaire : nom du lieu mémorisé, « Roanne, position par défaut », ou commune de la position du téléphone (application installée), puis les coordonnées
+  // Ligne du lieu du Système solaire (à droite du bouton « Calendrier du mois ») : nom du lieu mémorisé, « Roanne, position par défaut », ou commune de la position du téléphone (application installée), puis les coordonnées
   function skyPlaceText(db){
     const co=coord(pos.lat,'N','S')+', '+coord(pos.lon,'E','O'); let nm=null;
     if(pos.src==='lieu') nm=pos.name;
     else if(pos.src==='defaut') nm='Roanne, position par défaut';
     else if(db){ const i=placeInfo(db,pos.lat,pos.lon); if(i) nm=(i.km>5?'près de ':'')+i.name }
-    return nm?'Vue depuis '+nm+' ('+co+')':'Vue depuis '+co;
+    return nm?nm+' ('+co+')':co;
   }
   function placeLabel(db,la,lo){
     const i=placeInfo(db,la,lo); if(!i) return null;
@@ -5213,6 +5918,13 @@ if(!window.ONLINE_PREVIEW){
     render();
   }
   document.addEventListener('click',e=>{const b=e.target.closest('.nowbtn'); if(b&&b.id!=='mapNow') toggleNow()});
+  // « Maintenant » des barres de date (tous les onglets et le calendrier) : nuit en cours et heure actuelle partout
+  function allerMaintenant(){
+    $('date').value=nightIso(); followToday=true; mapNow=true; moonT=null; mapDirty=true;
+    render();
+    if(!$('cal').hidden){ const c=calCeSoir(); calMoisCourant=[c.getFullYear(),c.getMonth()]; calJourLC=null; calRendu() }
+  }
+  document.addEventListener('click',e=>{ if(e.target.closest('.nowall')) allerMaintenant() });
   let mapInfoNow='';
   let selFeat=null, shownLabels=[], featOpenT=0, featPd=null;
   // Descriptions des formations lunaires (dimensions approximatives)
@@ -5585,7 +6297,6 @@ if(!window.ONLINE_PREVIEW){
     // Un seul bouton : « Pleine largeur » (Lune sur toute la largeur du cadre) ⇄ « Lune entière » ; « Recentrer » quand le cadre est carré
     $('zoomReset').onclick=()=>{moonHL=null; const W=box.clientWidth,H=box.clientHeight,S=mapS||W; mapView=(W/S<1.03)?'entire':(mapView==='entire'?'wide':'entire'); placeMapView(W,H,S); applyMap()};
     // « Maintenant » : la Lune et son terminateur à l'heure exacte (revient sur aujourd'hui si besoin)
-    $('mapNow').onclick=toggleNow;
     // Heure de la carte : curseur (pas de 5 minutes) et flèches (une demi-heure) sous la date ; terminateur, éclairement et orientation suivent
     const moonTimeSet=ms=>{
       if(!mapCtx||!mapCtx.tMin) return;
